@@ -2607,6 +2607,10 @@
                         "type": "boolean",
                         "description": "Indicates whether the call was transferred to a human or another endpoint."
                     },
+                    "isMachineDetected": {
+                        "type": "boolean",
+                        "description": "Indicates whether a machine (answering machine, voicemail or fax) was detected on the call."
+                    },
                     "overallSentiment": {
                         "allOf": [
                             {
@@ -3408,7 +3412,7 @@
                                 "$ref": "#/components/schemas/eLeadStatusView"
                             }
                         ],
-                        "description": "The Status of the lead is the status of the last conversation.\n\nTo determine the definition of 'Success' or 'Not Successful,' please refer to the [Create a Pearl](/pages/create_pearl#pearl-name) page at step 4.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`20 - InCallQueue`\n\n`30 - WrongCountryCode`\n\n`40 - OnCall`\n\n`70 - VoiceMailLeft`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n`150 - Unreachable`\n\n`220 - Blacklisted`\n\n`500 - Error`\n\n"
+                        "description": "The Status of the lead is the status of the last conversation.\n\nTo determine the definition of 'Success' or 'Not Successful,' please refer to the [Create a Pearl](/pages/create_pearl#pearl-name) page at step 4.\n\n`CallbackScheduled`: during a call, the lead asked to be called back later. The lead keeps this status until the callback is due (see `callback` on the lead), then moves to `InCallQueue`.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`15 - CallbackScheduled`\n\n`20 - InCallQueue`\n\n`30 - WrongCountryCode`\n\n`40 - OnCall`\n\n`70 - VoiceMailLeft`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n`150 - Unreachable`\n\n`220 - Blacklisted`\n\n`500 - Error`\n\n"
                     },
                     "created": {
                         "type": "string",
@@ -3436,9 +3440,55 @@
                         "additionalProperties": {},
                         "description": "A dictionary containing all the information collected about the lead during the call.  \r\nThese values are the result of the conversation and reflect the answers or actions taken by the lead.  \r\nThe `key` represents the ID of the variable configured on the platform,  \r\nand the `value` corresponds to the collected data.  \r\n            \r\nThis information can be used to understand user intent, track specific responses, or power further automation.  \r\nFor more details on how variables work, see [Variables](/pages/variables).\r\n            \r\nHere is an example of the JSON format:\r\n`{ \"confirmBooking\": true, \"dropOffLocation\": \"Orly Airport\", \"rideTime\": \"Friday at 12:00\", \"userIntent\": \"Book a taxi to the airport\" }`",
                         "nullable": true
+                    },
+                    "callback": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/LeadCallbackView"
+                            }
+                        ],
+                        "description": "The last callback booked for the lead during a call, or null if none was ever booked. It stays on the lead after the callback is placed or cancelled: the callback is still to be placed only while the lead status is `CallbackScheduled`.",
+                        "nullable": true
                     }
                 },
                 "additionalProperties": false
+            },
+            "LeadCallbackView": {
+                "type": "object",
+                "properties": {
+                    "at": {
+                        "type": "string",
+                        "description": "The date and time the callback is scheduled for, in UTC. The call can be placed later, for example when no line is free.",
+                        "format": "date-time"
+                    },
+                    "timeZoneId": {
+                        "type": "string",
+                        "description": "The time zone the callback time was set in (the lead's time zone), as a time zone ID such as `Pacific Standard Time`.",
+                        "nullable": true
+                    },
+                    "localTime": {
+                        "type": "string",
+                        "description": "The callback time as readable English text in that time zone, whatever the language of the call, for example `Tuesday, November 10 2026 at 6:00 PM`. Use `at` for the exact date and time.",
+                        "nullable": true
+                    },
+                    "note": {
+                        "type": "string",
+                        "description": "What the callback is about, in the lead's own words (max 200 characters). Null when no subject was recorded.",
+                        "nullable": true
+                    },
+                    "requestedAt": {
+                        "type": "string",
+                        "description": "The date and time the lead asked for the callback, in UTC.",
+                        "format": "date-time"
+                    },
+                    "callId": {
+                        "type": "string",
+                        "description": "The unique identifier of the call during which the lead asked for the callback.",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false,
+                "description": "A callback the lead asked for during a call."
             },
             "LeadListApiView": {
                 "type": "object",
@@ -3469,7 +3519,7 @@
                                 "$ref": "#/components/schemas/eLeadStatusView"
                             }
                         ],
-                        "description": "The Status of the lead is the status of the last conversation.\n\nTo determine the definition of 'Success' or 'Not Successful,' please refer to the [Create a Pearl](/pages/create_pearl#pearl-name) page at step 4.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`20 - InCallQueue`\n\n`30 - WrongCountryCode`\n\n`40 - OnCall`\n\n`70 - VoiceMailLeft`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n`150 - Unreachable`\n\n`220 - Blacklisted`\n\n`500 - Error`\n\n"
+                        "description": "The Status of the lead is the status of the last conversation.\n\nTo determine the definition of 'Success' or 'Not Successful,' please refer to the [Create a Pearl](/pages/create_pearl#pearl-name) page at step 4.\n\n`CallbackScheduled`: during a call, the lead asked to be called back later. The lead keeps this status until the callback is due (see `callback` on the lead), then moves to `InCallQueue`.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`15 - CallbackScheduled`\n\n`20 - InCallQueue`\n\n`30 - WrongCountryCode`\n\n`40 - OnCall`\n\n`70 - VoiceMailLeft`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n`150 - Unreachable`\n\n`220 - Blacklisted`\n\n`500 - Error`\n\n"
                     },
                     "created": {
                         "type": "string",
@@ -3619,7 +3669,7 @@
                                 "$ref": "#/components/schemas/eLeadStatusInputApi"
                             }
                         ],
-                        "description": "The new status to assign to the lead.\n\nThis can be used to update the lead's progression or interaction result.\n\nFor example, if you want the outbound campaign to stop calling this lead, you can set the status to `Completed`.\nOr, if the lead already converted successfully in an external CRM, you can mark it directly as `Success`.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n",
+                        "description": "The new status to assign to the lead.\n\nThis can be used to update the lead's progression or interaction result.\n\nFor example, if you want the outbound campaign to stop calling this lead, you can set the status to `Completed`.\nOr, if the lead already converted successfully in an external CRM, you can mark it directly as `Success`.\n\nIf the lead is waiting for a callback it asked for (status `CallbackScheduled`), setting a new status cancels that callback.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n",
                         "nullable": true
                     }
                 },
@@ -3981,17 +4031,17 @@
             },
             "eLeadStatusInputApi": {
                 "type": "integer",
-                "description": "The new status to assign to the lead.\n\nThis can be used to update the lead's progression or interaction result.\n\nFor example, if you want the outbound campaign to stop calling this lead, you can set the status to `Completed`.\nOr, if the lead already converted successfully in an external CRM, you can mark it directly as `Success`.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n",
+                "description": "The new status to assign to the lead.\n\nThis can be used to update the lead's progression or interaction result.\n\nFor example, if you want the outbound campaign to stop calling this lead, you can set the status to `Completed`.\nOr, if the lead already converted successfully in an external CRM, you can mark it directly as `Success`.\n\nIf the lead is waiting for a callback it asked for (status `CallbackScheduled`), setting a new status cancels that callback.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n",
                 "format": "int32"
             },
             "eLeadStatusInputView": {
                 "type": "integer",
-                "description": "The Status of the lead is the status of the last conversation.\n\nTo determine the definition of 'Success' or 'Not Successful,' please refer to the [Create a Pearl](/pages/create_pearl#pearl-name) page at step 4.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`20 - InCallQueue`\n\n`30 - WrongCountryCode`\n\n`40 - OnCall`\n\n`70 - VoiceMailLeft`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n`150 - Unreachable`\n\n`200 - Deleted`\n\n`220 - Blacklisted`\n\n`500 - Error`\n\n",
+                "description": "The Status of the lead is the status of the last conversation.\n\nTo determine the definition of 'Success' or 'Not Successful,' please refer to the [Create a Pearl](/pages/create_pearl#pearl-name) page at step 4.\n\n`CallbackScheduled`: during a call, the lead asked to be called back later. The lead keeps this status until the callback is due (see `callback` on the lead), then moves to `InCallQueue`.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`15 - CallbackScheduled`\n\n`20 - InCallQueue`\n\n`30 - WrongCountryCode`\n\n`40 - OnCall`\n\n`70 - VoiceMailLeft`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n`150 - Unreachable`\n\n`200 - Deleted`\n\n`220 - Blacklisted`\n\n`500 - Error`\n\n",
                 "format": "int32"
             },
             "eLeadStatusView": {
                 "type": "integer",
-                "description": "The Status of the lead is the status of the last conversation.\n\nTo determine the definition of 'Success' or 'Not Successful,' please refer to the [Create a Pearl](/pages/create_pearl#pearl-name) page at step 4.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`20 - InCallQueue`\n\n`30 - WrongCountryCode`\n\n`40 - OnCall`\n\n`70 - VoiceMailLeft`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n`150 - Unreachable`\n\n`220 - Blacklisted`\n\n`500 - Error`\n\n",
+                "description": "The Status of the lead is the status of the last conversation.\n\nTo determine the definition of 'Success' or 'Not Successful,' please refer to the [Create a Pearl](/pages/create_pearl#pearl-name) page at step 4.\n\n`CallbackScheduled`: during a call, the lead asked to be called back later. The lead keeps this status until the callback is due (see `callback` on the lead), then moves to `InCallQueue`.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`15 - CallbackScheduled`\n\n`20 - InCallQueue`\n\n`30 - WrongCountryCode`\n\n`40 - OnCall`\n\n`70 - VoiceMailLeft`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n`150 - Unreachable`\n\n`220 - Blacklisted`\n\n`500 - Error`\n\n",
                 "format": "int32"
             },
             "eOverallSentiment": {
