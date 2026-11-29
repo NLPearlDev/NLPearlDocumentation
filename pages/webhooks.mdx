@@ -126,6 +126,7 @@ The **Call Webhook** is sent when a call ends, and when an outbound call starts.
 | `transcript` | `object[]` | The full conversation transcript as a list of messages. See [Transcript Message](#transcript-message) below. |
 | `summary` | `string` | A concise AI-generated summary of the conversation. |
 | `collectedInfo` | `object[]` | Structured data points collected during the call. See [Collected Info](#collected-info) below. |
+| `callData` | `object` *(key-value)* | Custom variables provided before the call to personalize the Pearl conversation: the lead's call data for a call to one of your leads, or the call data sent with [Make Call](/api-reference/v1/outbound/make-call) or, for a [Realtime API](/pages/realtime/overview) call, [Create Stream Token](/api-reference/v2/stream/create-token). `null` when the call has none, which is always the case for a call received on an inbound Pearl's phone number. |
 | `tags` | `string[]` | Tags or labels triggered during the conversation based on your Pearl configuration. |
 | `isCallTransferred` | `boolean` | Whether the call was transferred to a human agent or external number. |
 | `overallSentiment` | `int (enum)` | The overall emotional tone detected from the client. See [Sentiment Values](#sentiment-values) below. |
@@ -239,6 +240,10 @@ Each entry in the `collectedInfo` array represents a variable captured during th
       "value": "Premium"
     }
   ],
+  "callData": {
+    "firstName": "John",
+    "plan": "Premium"
+  },
   "tags": ["interested", "callback-requested"],
   "isCallTransferred": false,
   "overallSentiment": 4,
@@ -368,6 +373,7 @@ The **Call Webhook** is sent when a call ends, and when an outbound call starts.
 | `Transcript` | `object[]` | The full conversation transcript as a list of messages. See [Transcript Message](#transcript-message-v1) below. |
 | `Summary` | `string` | A concise AI-generated summary of the conversation. |
 | `CollectedInfo` | `object[]` | Structured data points collected during the call. See [Collected Info](#collected-info-v1) below. |
+| `CallData` | `object` *(key-value)* | Custom variables provided before the call to personalize the Pearl conversation: the lead's call data for a call to one of your leads, or the call data sent with [Make Call](/api-reference/v1/outbound/make-call) or, for a [Realtime API](/pages/realtime/overview) call, [Create Stream Token](/api-reference/v2/stream/create-token). `null` when the call has none, which is always the case for a call received on an inbound Pearl's phone number. |
 | `Tags` | `string[]` | Tags or labels triggered during the conversation. |
 | `IsCallTransferred` | `boolean` | Whether the call was transferred to a human agent or external number. |
 | `OverallSentiment` | `int (enum)` | The overall emotional tone detected from the client. See [Sentiment Values](#sentiment-values-v1) below. |
@@ -478,6 +484,10 @@ V1 includes an additional `RelatedId` field referencing the inbound or outbound 
       "Value": "Premium"
     }
   ],
+  "CallData": {
+    "firstName": "John",
+    "plan": "Premium"
+  },
   "Tags": ["interested", "callback-requested"],
   "IsCallTransferred": false,
   "OverallSentiment": 4,

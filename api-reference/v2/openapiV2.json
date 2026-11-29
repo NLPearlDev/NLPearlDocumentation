@@ -4722,7 +4722,7 @@
                     },
                     "generalInstructions": {
                         "type": "string",
-                        "description": "General behavior guidelines applied to the agent across the whole conversation, on top of the\r\nper-node scripts and instructions (for example a tone to keep or rules that always apply).\r\n            \r\nConstraints:\r\n- Max length: 2,500 characters.\r\n- Cannot contain variables.",
+                        "description": "`🧩 May support variables`\r\n            \r\nGeneral behavior guidelines applied to the agent across the whole conversation, on top of the\r\nper-node scripts and instructions (for example a tone to keep or rules that always apply).\r\n            \r\nConstraints:\r\n- Max length: 2,500 characters.",
                         "nullable": true
                     },
                     "knowledgeBase": {
@@ -4863,7 +4863,7 @@
                     },
                     "generalInstructions": {
                         "type": "string",
-                        "description": "General behavior guidelines applied to the agent across the whole conversation, on top of the\r\nper-node scripts and instructions (for example a tone to keep or rules that always apply).\r\n            \r\nConstraints:\r\n- Max length: 2,500 characters.\r\n- Cannot contain variables.",
+                        "description": "`🧩 May support variables`\r\n            \r\nGeneral behavior guidelines applied to the agent across the whole conversation, on top of the\r\nper-node scripts and instructions (for example a tone to keep or rules that always apply).\r\n            \r\nConstraints:\r\n- Max length: 2,500 characters.",
                         "nullable": true
                     },
                     "knowledgeBase": {
@@ -4911,6 +4911,14 @@
                             "$ref": "#/components/schemas/VocabularyEntry"
                         },
                         "description": "Keywords configured to improve speech recognition accuracy (for example product names, acronyms, or domain-specific terms).",
+                        "nullable": true
+                    },
+                    "outputPronunciations": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SpeechReplacementApi"
+                        },
+                        "description": "Output pronunciations: how the agent says words or phrases it would otherwise mispronounce (for example a brand name, an acronym or a person's name).\r\n            \r\n- When the agent speaks, each `from` is replaced with its `to`. The transcript shows the spoken text (the `to`), not the written one.\r\n- When the Pearl is updated, this list replaces the current one: if omitted or null, the existing output pronunciations are removed.\r\n            \r\nConstraints:\r\n- Max 25 entries.",
                         "nullable": true
                     }
                 },
@@ -5456,6 +5464,10 @@
                         "type": "boolean",
                         "description": "Indicates whether the call was transferred to a human or another endpoint."
                     },
+                    "isMachineDetected": {
+                        "type": "boolean",
+                        "description": "Indicates whether a machine (answering machine, voicemail or fax) was detected on the call."
+                    },
                     "overallSentiment": {
                         "allOf": [
                             {
@@ -5619,6 +5631,11 @@
                     "isCallTransferred": {
                         "type": "boolean",
                         "description": "Indicates whether the call was transferred to a human agent or another endpoint.",
+                        "nullable": true
+                    },
+                    "isMachineDetected": {
+                        "type": "boolean",
+                        "description": "Indicates whether a machine (answering machine, voicemail or fax) was detected on the call.",
                         "nullable": true
                     },
                     "queueDuration": {
@@ -5911,6 +5928,33 @@
                 "additionalProperties": false,
                 "description": "Purge selection. When this object is provided, the call is kept and only the parts flagged\r\n`true` are removed (parts left `false` are kept). When it is omitted, the call is\r\nfully deleted: every part is removed and the call is marked as deleted."
             },
+            "CallbackSettings": {
+                "type": "object",
+                "properties": {
+                    "enabled": {
+                        "type": "boolean",
+                        "description": "Indicates whether the lead can ask to be called back. Default: false."
+                    },
+                    "windowMode": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/eCallbackWindowMode"
+                            }
+                        ],
+                        "description": "When a callback may be placed, in the lead's time zone.\n\n`AnyTime`: at the time the lead asked for, even outside the calling hours. A callback that could not be placed within an hour of its time (for example because the Pearl was paused) waits for the calling hours.\n\n`CallingHours`: only inside the calling hours of the outbound.\n\n`Custom`: only inside the hours set in `schedules`.\n\nDefault: `CallingHours`.\n\n`1 - AnyTime`\n\n`2 - CallingHours`\n\n`3 - Custom`\n\n"
+                    },
+                    "schedules": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/DayWorkingHours"
+                        },
+                        "description": "The hours in which a callback may be placed when `windowMode` is `Custom`, in the lead's time zone.\r\nThe other modes do not use them, but they are still validated when sent.\r\n            \r\nConstraints:\r\n- Required (at least one entry) when `enabled` is true and `windowMode` is `Custom`.\r\n- Max 50 entries.\r\n- In each entry, `start` must be before `end`.",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false,
+                "description": "Callback request settings of a voice outbound Pearl.\r\n            \r\nThe time the lead asks for is read in the lead's time zone.\r\nIt must be at least 15 minutes and at most 30 days ahead, and inside the hours allowed by `windowMode`.\r\nWhen that time cannot be used as it is, the Pearl moves it forward to a close allowed time (the same day or the next day) and tells the lead.\r\nOtherwise it offers the lead another time, and nothing is booked until the lead accepts one.\r\n            \r\nUntil the callback is due, the lead has the status `CallbackScheduled`. It then moves to `InCallQueue` and `OnCall` like any lead being called.\r\nA due callback goes ahead of the outbound's other leads waiting to be called, and it starts a new series of call attempts.\r\nChanging the lead status yourself cancels a pending callback.\r\n            \r\nIf callback requests are turned off afterwards, pending callbacks are still placed: in the hours of the current `windowMode`, or inside the calling hours if `callbackSettings` was removed."
+            },
             "CallsAverageTimeLine": {
                 "type": "object",
                 "properties": {
@@ -5989,7 +6033,7 @@
                         "items": {
                             "type": "string"
                         },
-                        "description": "Optional list selecting which additional fields are included in each returned call. Only the requested fields are populated; all others are omitted. Allowed values: Tags, Name, Summary, Recording, Transcript, CollectedInfo, OverallSentiment, IsCallTransferred, QueueDuration, CreditDebited, SmsCreditDebited, LeadId, PearlVersion.",
+                        "description": "Optional list selecting which additional fields are included in each returned call. Only the requested fields are populated; all others are omitted. Allowed values: Tags, Name, Summary, Recording, Transcript, CollectedInfo, OverallSentiment, IsCallTransferred, IsMachineDetected, QueueDuration, TransferCallDuration, CreditDebited, SmsCreditDebited, LeadId, PearlVersion.",
                         "nullable": true
                     }
                 },
@@ -6409,7 +6453,7 @@
                 "properties": {
                     "audio": {
                         "type": "string",
-                        "description": "A recording of one speaker: 5 to 60 seconds of clear speech with no background noise. WAV, MP3, M4A, OGG or WEBM, up to 20 MB.",
+                        "description": "A recording of one speaker: 5 to 90 seconds of clear speech with no background noise. WAV, MP3, M4A or OGG, up to 20 MB.",
                         "format": "binary"
                     },
                     "name": {
@@ -7254,7 +7298,7 @@
                                 "$ref": "#/components/schemas/eLeadStatusView"
                             }
                         ],
-                        "description": "The Status of the lead is the status of the last conversation.\n\nTo determine the definition of 'Success' or 'Not Successful,' please refer to the [Create a Pearl](/pages/create_pearl#pearl-name) page at step 4.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`20 - InCallQueue`\n\n`30 - WrongCountryCode`\n\n`40 - OnCall`\n\n`70 - VoiceMailLeft`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n`150 - Unreachable`\n\n`220 - Blacklisted`\n\n`500 - Error`\n\n"
+                        "description": "The Status of the lead is the status of the last conversation.\n\nTo determine the definition of 'Success' or 'Not Successful,' please refer to the [Create a Pearl](/pages/create_pearl#pearl-name) page at step 4.\n\n`CallbackScheduled`: during a call, the lead asked to be called back later. The lead keeps this status until the callback is due (see `callback` on the lead), then moves to `InCallQueue`.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`15 - CallbackScheduled`\n\n`20 - InCallQueue`\n\n`30 - WrongCountryCode`\n\n`40 - OnCall`\n\n`70 - VoiceMailLeft`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n`150 - Unreachable`\n\n`220 - Blacklisted`\n\n`500 - Error`\n\n"
                     },
                     "created": {
                         "type": "string",
@@ -7282,9 +7326,55 @@
                         "additionalProperties": {},
                         "description": "A dictionary containing all the information collected about the lead during the call.  \r\nThese values are the result of the conversation and reflect the answers or actions taken by the lead.  \r\nThe `key` represents the ID of the variable configured on the platform,  \r\nand the `value` corresponds to the collected data.  \r\n            \r\nThis information can be used to understand user intent, track specific responses, or power further automation.  \r\nFor more details on how variables work, see [Variables](/pages/variables).\r\n            \r\nHere is an example of the JSON format:\r\n`{ \"confirmBooking\": true, \"dropOffLocation\": \"Orly Airport\", \"rideTime\": \"Friday at 12:00\", \"userIntent\": \"Book a taxi to the airport\" }`",
                         "nullable": true
+                    },
+                    "callback": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/LeadCallbackView"
+                            }
+                        ],
+                        "description": "The last callback booked for the lead during a call, or null if none was ever booked. It stays on the lead after the callback is placed or cancelled: the callback is still to be placed only while the lead status is `CallbackScheduled`.",
+                        "nullable": true
                     }
                 },
                 "additionalProperties": false
+            },
+            "LeadCallbackView": {
+                "type": "object",
+                "properties": {
+                    "at": {
+                        "type": "string",
+                        "description": "The date and time the callback is scheduled for, in UTC. The call can be placed later, for example when no line is free.",
+                        "format": "date-time"
+                    },
+                    "timeZoneId": {
+                        "type": "string",
+                        "description": "The time zone the callback time was set in (the lead's time zone), as a time zone ID such as `Pacific Standard Time`.",
+                        "nullable": true
+                    },
+                    "localTime": {
+                        "type": "string",
+                        "description": "The callback time as readable English text in that time zone, whatever the language of the call, for example `Tuesday, November 10 2026 at 6:00 PM`. Use `at` for the exact date and time.",
+                        "nullable": true
+                    },
+                    "note": {
+                        "type": "string",
+                        "description": "What the callback is about, in the lead's own words (max 200 characters). Null when no subject was recorded.",
+                        "nullable": true
+                    },
+                    "requestedAt": {
+                        "type": "string",
+                        "description": "The date and time the lead asked for the callback, in UTC.",
+                        "format": "date-time"
+                    },
+                    "callId": {
+                        "type": "string",
+                        "description": "The unique identifier of the call during which the lead asked for the callback.",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false,
+                "description": "A callback the lead asked for during a call."
             },
             "LeadListApiView": {
                 "type": "object",
@@ -7315,7 +7405,7 @@
                                 "$ref": "#/components/schemas/eLeadStatusView"
                             }
                         ],
-                        "description": "The Status of the lead is the status of the last conversation.\n\nTo determine the definition of 'Success' or 'Not Successful,' please refer to the [Create a Pearl](/pages/create_pearl#pearl-name) page at step 4.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`20 - InCallQueue`\n\n`30 - WrongCountryCode`\n\n`40 - OnCall`\n\n`70 - VoiceMailLeft`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n`150 - Unreachable`\n\n`220 - Blacklisted`\n\n`500 - Error`\n\n"
+                        "description": "The Status of the lead is the status of the last conversation.\n\nTo determine the definition of 'Success' or 'Not Successful,' please refer to the [Create a Pearl](/pages/create_pearl#pearl-name) page at step 4.\n\n`CallbackScheduled`: during a call, the lead asked to be called back later. The lead keeps this status until the callback is due (see `callback` on the lead), then moves to `InCallQueue`.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`15 - CallbackScheduled`\n\n`20 - InCallQueue`\n\n`30 - WrongCountryCode`\n\n`40 - OnCall`\n\n`70 - VoiceMailLeft`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n`150 - Unreachable`\n\n`220 - Blacklisted`\n\n`500 - Error`\n\n"
                     },
                     "created": {
                         "type": "string",
@@ -7465,7 +7555,7 @@
                                 "$ref": "#/components/schemas/eLeadStatusInputApi"
                             }
                         ],
-                        "description": "The new status to assign to the lead.\n\nThis can be used to update the lead's progression or interaction result.\n\nFor example, if you want the outbound campaign to stop calling this lead, you can set the status to `Completed`.\nOr, if the lead already converted successfully in an external CRM, you can mark it directly as `Success`.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n",
+                        "description": "The new status to assign to the lead.\n\nThis can be used to update the lead's progression or interaction result.\n\nFor example, if you want the outbound campaign to stop calling this lead, you can set the status to `Completed`.\nOr, if the lead already converted successfully in an external CRM, you can mark it directly as `Success`.\n\nIf the lead is waiting for a callback it asked for (status `CallbackScheduled`), setting a new status cancels that callback.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n",
                         "nullable": true
                     }
                 },
@@ -7745,7 +7835,7 @@
                     },
                     "budgetTotal": {
                         "type": "integer",
-                        "description": "Total budget allocated for the outbound activity.\r\nIf null, the outbound activity runs without a budget limit.",
+                        "description": "Total budget allocated for the outbound activity.\r\nIf null, the outbound activity runs without a budget limit.\r\n            \r\nWhen the whole budget is used, no new call is started and the Pearl's status becomes `Paused`. Calls already in progress are not cut.\r\nRaising the budget does not restart the Pearl: run it again with [Set Activity State](/api-reference/v2/pearl/set-activity-state).",
                         "format": "int32",
                         "nullable": true
                     },
@@ -7759,7 +7849,7 @@
                         "items": {
                             "$ref": "#/components/schemas/DayWorkingHours"
                         },
-                        "description": "Allowed calling hours for the outbound activity.",
+                        "description": "Allowed calling hours for the outbound activity.\r\nOn a voice Pearl, a callback the lead asked for is placed in the hours set by `callbackSettings`, which may differ from these.",
                         "nullable": true
                     },
                     "callWebhookUrl": {
@@ -7832,7 +7922,7 @@
                                 "$ref": "#/components/schemas/Int32NullableOptionalType"
                             }
                         ],
-                        "description": "Total budget allocated for the outbound activity. Send null to remove the budget limit."
+                        "description": "Total budget allocated for the outbound activity. Send null to remove the budget limit.\r\n            \r\nWhen the whole budget is used, no new call is started and the Pearl's status becomes `Paused`. Calls already in progress are not cut.\r\nRaising the budget does not restart the Pearl: run it again with [Set Activity State](/api-reference/v2/pearl/set-activity-state)."
                     },
                     "timeZone": {
                         "allOf": [
@@ -7848,7 +7938,7 @@
                                 "$ref": "#/components/schemas/DayWorkingHoursListOptionalType"
                             }
                         ],
-                        "description": "Allowed calling hours for the outbound activity. The provided list replaces the current one."
+                        "description": "Allowed calling hours for the outbound activity. The provided list replaces the current one.\r\nOn a voice Pearl, a callback the lead asked for is placed in the hours set by its callback settings, which may differ from these."
                     },
                     "callWebhookUrl": {
                         "allOf": [
@@ -7928,7 +8018,7 @@
                     },
                     "budgetTotal": {
                         "type": "integer",
-                        "description": "Total budget allocated for the outbound activity.\r\nIf null, the outbound activity runs without a budget limit.",
+                        "description": "Total budget allocated for the outbound activity.\r\nIf null, the outbound activity runs without a budget limit.\r\n            \r\nWhen the whole budget is used, no new call is started and the Pearl's status becomes `Paused`. Calls already in progress are not cut.\r\nRaising the budget does not restart the Pearl: run it again with [Set Activity State](/api-reference/v2/pearl/set-activity-state).",
                         "format": "int32",
                         "nullable": true
                     },
@@ -7942,7 +8032,7 @@
                         "items": {
                             "$ref": "#/components/schemas/DayWorkingHours"
                         },
-                        "description": "Allowed calling hours for the outbound activity.",
+                        "description": "Allowed calling hours for the outbound activity.\r\nOn a voice Pearl, a callback the lead asked for is placed in the hours set by `callbackSettings`, which may differ from these.",
                         "nullable": true
                     },
                     "callWebhookUrl": {
@@ -7975,7 +8065,7 @@
                     },
                     "maximumCallAttempts": {
                         "type": "integer",
-                        "description": "Maximum number of call attempts per lead.\r\n            \r\nConstraints:\r\n- Max 5 attempts.",
+                        "description": "Maximum number of call attempts per lead.\r\nWhen a callback is booked for the lead during a call, the count starts over: the callback is the first attempt of a new series.\r\n            \r\nConstraints:\r\n- Max 5 attempts.",
                         "format": "int32"
                     },
                     "minimumRetryIntervalHours": {
@@ -8007,6 +8097,15 @@
                         "description": "Maximum call duration (in minutes). The call is ended when this limit is reached.\r\n            \r\nConstraints:\r\n- Min 1 minute.\r\n- Max 120 minutes.",
                         "format": "int32",
                         "nullable": true
+                    },
+                    "callbackSettings": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/CallbackSettings"
+                            }
+                        ],
+                        "description": "Callback requests: during a call to one of the outbound's leads, the lead can ask to be called back at a time of their choosing.\r\nWhen the call ends normally (it is not transferred), the callback is booked on the lead, and the Pearl calls the lead back once it is due.\r\nCalls made with Make Call do not offer callbacks.\r\n            \r\nIf omitted or null, callback requests are disabled.\r\nThese settings are replaced as a whole: with Update Outbound Settings, omitting this field turns callback requests off, and a field left out of the object takes its default.\r\nUpdate Voice Pearl does not change these settings.",
+                        "nullable": true
                     }
                 },
                 "additionalProperties": false,
@@ -8037,7 +8136,7 @@
                                 "$ref": "#/components/schemas/Int32NullableOptionalType"
                             }
                         ],
-                        "description": "Total budget allocated for the outbound activity. Send null to remove the budget limit."
+                        "description": "Total budget allocated for the outbound activity. Send null to remove the budget limit.\r\n            \r\nWhen the whole budget is used, no new call is started and the Pearl's status becomes `Paused`. Calls already in progress are not cut.\r\nRaising the budget does not restart the Pearl: run it again with [Set Activity State](/api-reference/v2/pearl/set-activity-state)."
                     },
                     "timeZone": {
                         "allOf": [
@@ -8053,7 +8152,7 @@
                                 "$ref": "#/components/schemas/DayWorkingHoursListOptionalType"
                             }
                         ],
-                        "description": "Allowed calling hours for the outbound activity. The provided list replaces the current one."
+                        "description": "Allowed calling hours for the outbound activity. The provided list replaces the current one.\r\nOn a voice Pearl, a callback the lead asked for is placed in the hours set by its callback settings, which may differ from these."
                     },
                     "callWebhookUrl": {
                         "allOf": [
@@ -8101,7 +8200,7 @@
                                 "$ref": "#/components/schemas/Int32OptionalType"
                             }
                         ],
-                        "description": "Maximum number of call attempts per lead.\r\n            \r\nConstraints:\r\n- Max 5 attempts."
+                        "description": "Maximum number of call attempts per lead.\r\nWhen a callback is booked for the lead during a call, the count starts over: the callback is the first attempt of a new series.\r\n            \r\nConstraints:\r\n- Max 5 attempts."
                     },
                     "minimumRetryIntervalHours": {
                         "allOf": [
@@ -8834,6 +8933,23 @@
                     }
                 }
             },
+            "SpeechReplacementApi": {
+                "type": "object",
+                "properties": {
+                    "from": {
+                        "type": "string",
+                        "description": "The word or phrase as written in the agent's text (for example `SQL`). It is matched as a whole word, case-insensitive.\r\n            \r\nConstraints:\r\n- Required.\r\n- Max length: 50 characters.",
+                        "nullable": true
+                    },
+                    "to": {
+                        "type": "string",
+                        "description": "What the agent says instead, written the way it should be pronounced (for example `sequel`).\r\n            \r\nConstraints:\r\n- Required.\r\n- Max length: 50 characters.",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false,
+                "description": "An output pronunciation: a written word or phrase and how the agent should say it."
+            },
             "SpeechRequestApi": {
                 "required": [
                     "text",
@@ -9440,6 +9556,11 @@
                 "description": "Represents the current status of a call.\n\n`3 - InProgress`\n\n`4 - Completed`\n\n`5 - Busy`\n\n`6 - Failed`\n\n`7 - NoAnswer`\n\n`8 - Canceled`\n\n`10 - OnGoingText`\n\n",
                 "format": "int32"
             },
+            "eCallbackWindowMode": {
+                "type": "integer",
+                "description": "When a callback may be placed, in the lead's time zone.\n\n`AnyTime`: at the time the lead asked for, even outside the calling hours. A callback that could not be placed within an hour of its time (for example because the Pearl was paused) waits for the calling hours.\n\n`CallingHours`: only inside the calling hours of the outbound.\n\n`Custom`: only inside the hours set in `schedules`.\n\nDefault: `CallingHours`.\n\n`1 - AnyTime`\n\n`2 - CallingHours`\n\n`3 - Custom`\n\n",
+                "format": "int32"
+            },
             "eChatMessageRoleView": {
                 "type": "integer",
                 "description": "The author of the message in the conversation.\n\n`2 - Pearl`\n\n`3 - Client`\n\n`4 - PlatformUser`\n\n",
@@ -9457,17 +9578,17 @@
             },
             "eLeadStatusInputApi": {
                 "type": "integer",
-                "description": "The new status to assign to the lead.\n\nThis can be used to update the lead's progression or interaction result.\n\nFor example, if you want the outbound campaign to stop calling this lead, you can set the status to `Completed`.\nOr, if the lead already converted successfully in an external CRM, you can mark it directly as `Success`.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n",
+                "description": "The new status to assign to the lead.\n\nThis can be used to update the lead's progression or interaction result.\n\nFor example, if you want the outbound campaign to stop calling this lead, you can set the status to `Completed`.\nOr, if the lead already converted successfully in an external CRM, you can mark it directly as `Success`.\n\nIf the lead is waiting for a callback it asked for (status `CallbackScheduled`), setting a new status cancels that callback.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n",
                 "format": "int32"
             },
             "eLeadStatusInputView": {
                 "type": "integer",
-                "description": "The Status of the lead is the status of the last conversation.\n\nTo determine the definition of 'Success' or 'Not Successful,' please refer to the [Create a Pearl](/pages/create_pearl#pearl-name) page at step 4.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`20 - InCallQueue`\n\n`30 - WrongCountryCode`\n\n`40 - OnCall`\n\n`70 - VoiceMailLeft`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n`150 - Unreachable`\n\n`200 - Deleted`\n\n`220 - Blacklisted`\n\n`500 - Error`\n\n",
+                "description": "The Status of the lead is the status of the last conversation.\n\nTo determine the definition of 'Success' or 'Not Successful,' please refer to the [Create a Pearl](/pages/create_pearl#pearl-name) page at step 4.\n\n`CallbackScheduled`: during a call, the lead asked to be called back later. The lead keeps this status until the callback is due (see `callback` on the lead), then moves to `InCallQueue`.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`15 - CallbackScheduled`\n\n`20 - InCallQueue`\n\n`30 - WrongCountryCode`\n\n`40 - OnCall`\n\n`70 - VoiceMailLeft`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n`150 - Unreachable`\n\n`200 - Deleted`\n\n`220 - Blacklisted`\n\n`500 - Error`\n\n",
                 "format": "int32"
             },
             "eLeadStatusView": {
                 "type": "integer",
-                "description": "The Status of the lead is the status of the last conversation.\n\nTo determine the definition of 'Success' or 'Not Successful,' please refer to the [Create a Pearl](/pages/create_pearl#pearl-name) page at step 4.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`20 - InCallQueue`\n\n`30 - WrongCountryCode`\n\n`40 - OnCall`\n\n`70 - VoiceMailLeft`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n`150 - Unreachable`\n\n`220 - Blacklisted`\n\n`500 - Error`\n\n",
+                "description": "The Status of the lead is the status of the last conversation.\n\nTo determine the definition of 'Success' or 'Not Successful,' please refer to the [Create a Pearl](/pages/create_pearl#pearl-name) page at step 4.\n\n`CallbackScheduled`: during a call, the lead asked to be called back later. The lead keeps this status until the callback is due (see `callback` on the lead), then moves to `InCallQueue`.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`15 - CallbackScheduled`\n\n`20 - InCallQueue`\n\n`30 - WrongCountryCode`\n\n`40 - OnCall`\n\n`70 - VoiceMailLeft`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n`150 - Unreachable`\n\n`220 - Blacklisted`\n\n`500 - Error`\n\n",
                 "format": "int32"
             },
             "eMinimumRetryIntervalHours": {
