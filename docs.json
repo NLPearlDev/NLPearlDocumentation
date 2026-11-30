@@ -270,7 +270,10 @@
                   "api-reference/v2/pearlFlow/update-text-pearl",
                   "api-reference/v2/pearlFlow/update-pearl-inbound",
                   "api-reference/v2/pearlFlow/update-pearl-outbound",
-                  "api-reference/v2/pearlFlow/get-pearl-credentials"
+                  "api-reference/v2/pearlFlow/get-pearl-credentials",
+                  "api-reference/v2/pearlFlow/add-knowledge-base-file",
+                  "api-reference/v2/pearlFlow/download-knowledge-base-file",
+                  "api-reference/v2/pearlFlow/delete-knowledge-base-file"
                 ]
               },
               {
