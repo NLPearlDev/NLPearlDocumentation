@@ -139,9 +139,9 @@ The menu starts with the Pearl's name and ID, which you can copy. From there you
 | **Settings** | Open your workspace settings. |
 | **Duplicate Pearl** | Make a copy of this Pearl. You choose the version to copy, then whether the copy is **Inbound** or **Outbound**. The copy's inbound or outbound settings start from the defaults of a new Pearl: calls end at 30 minutes, and on a text Pearl the message limit is 100 and chats auto-close after 24 hours of inactivity. |
 | **Delete Pearl** | Delete this Pearl. |
-| **Credits** | Your credit balance (shown if you can access billing). |
-| **Appearance** | Theme, palette, and other display preferences. |
+| **Credits** | Your credit balance. Greyed out if you can't access billing. |
 | **Documentation** / **Support & Feedback** | Open this documentation, or send us a message. |
+| **Appearance** | Theme, palette, and other display preferences. |
 
 <div className="block dark:hidden">
   <Frame>
@@ -242,7 +242,7 @@ In the **Create New Version** dialog, pick the existing version to use as the ba
 
 **Copying a version to another Pearl**
 
-To reuse a flow in another Pearl, first copy the version: open the version history and click the version's **copy** icon (*Copy to paste into another Pearl*). It turns into a check mark once the version is copied. You can also use **Copy** in the menu of the **Publish** button, for the version you're on.
+To reuse a flow in another Pearl, first copy the version: open the version history and click the version's **copy** icon (*Copy to paste into another Pearl*). It turns into a check mark once the version is copied. On a new version you haven't published yet, you can also use **Copy** in the menu of the **Publish** button.
 
 <div className="block dark:hidden">
   <Frame>
@@ -286,7 +286,7 @@ The button on the right of the header follows the version you're on:
 
 | Button | When |
 |--------|------|
-| **Publish v36** | You're on a version that isn't live yet. Click it, confirm, and this version becomes the new **Published** version and starts handling calls. |
+| **Publish v36** | You're on a version that isn't live yet. Click it, confirm, and this version becomes the new **Published** version and starts handling calls. PearlVibe then takes you to the Pearl's page. |
 | **Live** | You're on the live version: there is nothing to publish. |
 | **Errors & Tasks (N)** | The version you're editing still has issues to fix (see **Tasks & Errors** below). |
 
@@ -301,11 +301,11 @@ The button on the right of the header follows the version you're on:
   </Frame>
 </div>
 
-The arrow next to it opens the version's other actions:
+On a new version you haven't published yet, the arrow next to it opens the version's other actions:
 
 - **Rename** — give the version a label.
 - **Copy** — copy it to paste into another Pearl.
-- **Discard** — go back to the live version and delete this one, with all its changes.
+- **Discard** — go back to the live version and delete this one, with all its changes. It's unavailable while the Pearl has only two versions, or while PearlVibe is still working on this version.
 
 <div className="block dark:hidden">
   <Frame>
@@ -468,7 +468,7 @@ On **text** Pearls, these controls read **Test Chat** and **Past Chats** instead
 
 **Launching a Test Call**
 
-Click **Test Call** in the header. A panel opens on the right, with two tabs at its top: **Test Call** (test your agent) and **Past Calls** (your call history). The button is unavailable while your Pearl has errors to fix.
+Click **Test Call** in the header. A panel opens on the right, with two tabs at its top: **Test Call** (test your agent) and **Past Calls** (your call history). The button is unavailable while your Pearl's settings or flow have errors to fix, and while knowledge base files are uploading.
 
 <div className="block dark:hidden">
   <Frame>
@@ -482,10 +482,10 @@ Click **Test Call** in the header. A panel opens on the right, with two tabs at 
 </div>
 
 First choose how to call:
+- **From this browser** (*Best performance*) — talk to Pearl through your computer's microphone and speakers (see below). It's the default the first time; after that, the panel remembers your last choice.
 - **From a phone number** — pick the number Pearl calls from (**From phone number**), and enter the number to call (**To phone number**).
-- **From this browser** — talk to Pearl through your computer's microphone and speakers (see below).
 
-Then, optionally, tick **Reset Pearl's memory** for a fresh test, and prefill the **Opening Sentences**, **Lead Variables**, and **Pre-Call API Variables**. Click **Call** with the number: Pearl calls it using the version you're currently editing. When the call ends, a notification lets you open it (**View call**).
+Then, optionally, prefill the **Pre-Call API Variables**, **Opening Sentences**, and **Lead Variables** (each card shows only when your Pearl uses such variables). If your Pearl has memory, you can also tick **Reset Pearl's memory** for a fresh test. Click **Call** with the number: Pearl calls it using the version you're currently editing. Once the call's insights are ready, a notification lets you open it (**View call**).
 
 <Note>
 Without a subscription, test calls are limited to your verified phone number.
@@ -493,7 +493,7 @@ Without a subscription, test calls are limited to your verified phone number.
 
 **Testing from your browser**
 
-You don't need a phone to test a voice Pearl. Choose **From this browser**: you pick your **Microphone**, the phone number becomes optional, and you click **Call in browser**.
+You don't need a phone to test a voice Pearl. Choose **From this browser**: you pick your **Microphone** and click **Call in browser**. There is no number to call. To give the call a lead's number anyway, fill in the optional **Phone number** row of **Lead Variables**.
 
 <div className="block dark:hidden">
   <Frame>
@@ -668,7 +668,7 @@ Type your instruction in the composer — its placeholder reads **Ask Pearl...**
 
 The composer includes a few helpers:
 
-- **Upload** — attach supporting material (FAQs, pricing sheets, policy docs, playbooks…) to enrich the Pearl's knowledge and reference it in node prompts. You can also drop files onto the chat.
+- **Upload** — attach supporting material (FAQs, pricing sheets, policy docs, playbooks…) for PearlVibe to work from in this message: it reads documents, describes images, and transcribes audio. You can also drop files onto the chat. Attachments are not added to your Knowledge Base on their own.
 
 <div className="block dark:hidden">
   <Frame>
@@ -681,7 +681,7 @@ The composer includes a few helpers:
   </Frame>
 </div>
 
-Accepted formats: `.pdf`, `.docx`, `.txt`, `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.mp3`, `.m4a`, `.wav`, `.ogg`, `.webm` — up to **10 files** and 25 MB per message.
+Accepted formats: `.pdf`, `.docx`, `.txt`, `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.mp3`, `.m4a`, `.wav`, `.ogg`, `.webm` — up to **10 files** and 25 MB per message. A document longer than 50,000 characters is refused.
 
 <Tip>
 You can attach a **recording of a real conversation** (e.g. an `.mp3` or `.wav` call, up to 15 minutes) and ask PearlVibe to build the flow from it — in **Build** mode, it turns the exchange into nodes and transitions for you.
@@ -728,7 +728,7 @@ When you click a node on the canvas, it appears as a tile inside the composer. A
   </Frame>
 </div>
 
-To ask about more than nodes, use the selection button in the composer (*Select parts of your flow to ask questions, review issues, or make changes*): pick nodes, settings, variables, credentials, or calls, and ask about them together.
+To ask about more than nodes, use the selection button in the composer (*Select parts of your flow to ask questions, review issues, or make changes*): pick nodes, settings, variables, or credentials, and ask about them together. To bring a test call into the chat, open it from **Past Calls** and click **PearlVibe**.
 
 <div className="block dark:hidden">
   <Frame>
@@ -771,7 +771,7 @@ When Pearl needs a decision, it can present interactive choices right in the cha
 
 While Pearl works, the chat shows what it is doing, and **Stop generation** lets you interrupt it.
 
-Once applied, each batch of edits appears as a card that sums up what changed in a sentence (for example "3 steps and 1 SMS changed"), followed by its first changes and **Show N more**. The card covers the flow and the Pearl's settings alike. Hover a row to highlight its node on the canvas, or click **Show in flow**.
+Once applied, each batch of edits appears as a card that sums up what changed in a sentence (for example "3 steps and 1 SMS changed"), followed by its first changes and **Show N more**. The card covers the flow and the Pearl's settings alike. Hover a row to highlight its node on the canvas, or click **Show in flow** (**Open** for a settings row).
 
 <div className="block dark:hidden">
   <Frame>
@@ -784,7 +784,7 @@ Once applied, each batch of edits appears as a card that sums up what changed in
   </Frame>
 </div>
 
-Open a row to see exactly what changed: the text with its additions and removals marked word by word, or the result alone.
+Open a row to see exactly what changed. A switch on the row picks the view: **Changes** (additions and removals marked word by word) or **Result** (the new text alone) for an edited text, **After** or **Before** for a rewritten text or a changed value.
 
 <div className="block dark:hidden">
   <Frame>
@@ -908,7 +908,7 @@ You can also hover the node on the canvas and click **Edit Manually** in its act
   </Frame>
 </div>
 
-The node then takes the place of the chat. Its header shows its type, its name (click it to rename the node), and the Pearl and version you're editing, with **Show on canvas** and a **More** menu to **Duplicate** or **Delete** the node.
+The node then takes the place of the chat. Its header shows its type icon, its name (click it to rename the node; Opening Sentence and Pre Call API keep their names), and the Pearl and version you're editing, with **Show on canvas** and, on Dialogue, action, post-call, and Pre Call API nodes, a **More** menu to **Duplicate** or **Delete** the node (a Pre Call API node can't be duplicated).
 
 It is split into two tabs: **Edit** and **Transitions**. A node only shows the tabs that apply to it: an End Call node has no Edit tab, and a Transfer Call or Hand-Off node has no Transitions tab.
 
@@ -986,7 +986,7 @@ When you're done, click **Back to chat** (the arrow at the top of the node) to r
 <Info>
 Once saved, a change made by hand shows in the visual flow and is fully understood by Pearl.
 
-You can switch between the chat and a node opened by hand as often as you like — save or discard your changes first.
+You can switch between the chat and a node opened by hand as often as you like. If you go back to the chat with unsaved changes, PearlVibe asks you to confirm, and those changes are lost.
 </Info>
 </Accordion>
 </AccordionGroup>
@@ -1102,12 +1102,19 @@ You choose how it starts, right on the Start node:
 
 | Configuration | Description |
 |---------------|-------------|
-| **Opening Sentence** | A standard greeting and first question, for example: "Hi, you've reached [Company]. How can I help you today?" |
-| **Pre Call API** | Before the Pearl speaks, it can call an external API (for example to fetch order details, check account status, or pre‑qualify the caller). The API response can then change the opening sentence, route the caller toward different branches, or preload variables and context. On text Pearls this is labeled **Pre Chat API**. |
+| **Opening Sentence** | A standard greeting and first question, for example: "Hi, you've reached [Company]. How can I help you today?" Up to 500 characters. |
+| **Pre Call API** | Before the Pearl speaks, it can call an external API (for example to fetch order details, check account status, or pre‑qualify the caller). Store values from the response in variables, then use them in the opening sentence and later in the conversation. The node then leads to the opening sentence (**Success**); turn on **On Error Transition** in its Transitions tab to add a separate **Not Success** branch for when the API call fails. On text Pearls this is labeled **Pre Chat API**. |
 
 <Info>
 **The Pearl says the opening sentence almost word for word.** In a Dialogue node, your text is only a guide: the Pearl adapts it to what the customer says.
 </Info>
+
+On voice Pearls, the Opening Sentence node has two **Options**:
+
+| Option | What it does |
+|--------|--------------|
+| **Auto Continue** | Pearl moves on to the next step without waiting for a reply. Use it on lines that don't ask the caller anything. |
+| **Block Interruption** | The caller can't interrupt the opening sentence. Pearl responds to what they said right after it ends. |
 
 <Note>
 The Pre Call API cannot be used to import leads into your Pearl. Its purpose is strictly to enrich or prepare contextual data before the call starts.
@@ -1144,7 +1151,7 @@ Integration-specific actions (e.g. Google Calendar, Salesforce) appear in a sepa
 </Accordion>
 
 <Accordion title="Integration Nodes" icon="plug">
-Integration nodes let your Pearl interact directly with external tools and services without writing any API code yourself. Technically, each one is an **API node pre-configured with an integration credential** — it handles authentication, request formatting, and data mapping for you. They appear in the **Integrations** section of the **Add Node** picker, in every tab.
+Integration nodes let your Pearl interact directly with external tools and services without writing any API code yourself. Technically, each one is an **API node pre-configured with an integration credential** — the credential handles authentication for you; you set the request and map the response as in any API node. They appear in the **Integrations** section of the **Add Node** picker, in every tab.
 
 <div className="block dark:hidden">
   <Frame>
@@ -1186,7 +1193,7 @@ Integration nodes encapsulate tasks such as:
 |---------|-------------|
 | **Secure Credentials** | Credentials are stored securely (API keys, tokens, IDs…) in **Variables & credentials**. |
 | **Available as Node** | Every integration of the catalog is available as a node; you connect it the first time you use it. |
-| **Simple Configuration** | The node exposes only the required parameters, no API documentation or coding needed. |
+| **Familiar Configuration** | The node opens the same form as an API node (URL, method, headers, parameters), with the credential already attached. For a tool that isn't in the catalog, search for it in the **Add Node** picker and click **Integrate with Pearl**: PearlVibe sets it up for you. |
 | **Data Mapping** | Returned data can be mapped to variables and used later in the conversation. |
 
 **Available Integrations**
@@ -1442,7 +1449,7 @@ The Start node has no action bar, and End Call and Opening Sentence can't be dup
 
 **Selecting a node**
 
-Click a node to select it: it is outlined, its incoming and outgoing transitions light up in blue, and the rest of the flow fades back. The selected node also joins the chat's context; remove it with the **×** in its corner (*Remove from chat*). A node opened by hand is outlined in blue, and a node with an issue in red.
+Click a node to select it: it is outlined, its incoming and outgoing transitions light up in blue, and the other transitions fade back. The selected node also joins the chat's context; remove it with the **×** in its corner (*Remove from chat*). A node opened by hand is outlined in blue, and a node with an issue in red.
 
 <div className="block dark:hidden">
   <Frame>
@@ -1496,10 +1503,10 @@ Click **Select area (V)** in the bottom toolbar and draw a rectangle around the 
 
 Press **⌘C** (**Ctrl+C**) to copy the selected nodes, then **⌘V** (**Ctrl+V**) on a canvas to paste them — in the same flow, or in any other Pearl of your account.
 
-- Transitions between the copied nodes come along; the others arrive unconnected, ready to be wired.
+- Transitions between the copied nodes come along; the others arrive unconnected, ready to be wired. A Transfer Call or Hand-Off node is linked to the End Call of the Pearl you paste into.
 - The variables the nodes use are added to the Pearl if it doesn't have them yet.
 - Credentials are matched in the Pearl you paste into; if none fits, PearlVibe asks you to choose one again on that node.
-- Start, Opening Sentence, Pre Call API, and End Call are never copied. In a text Pearl, SMS and Transfer Call nodes are left out.
+- Start, Opening Sentence, Pre Call API, and End Call are never copied (Pre Chat API and End Chat on text Pearls). In a text Pearl, SMS and Transfer Call nodes, and post-call nodes that send an SMS, are left out; in a voice Pearl, Hand-Off nodes are. Post-call nodes are left out of a Pearl with no End Call.
 
 <Tip>
 To reuse a whole flow rather than a few nodes, copy a version instead (see **Versioning & Publishing** above).
@@ -1528,7 +1535,7 @@ The **Studio** button in the right toolbar opens a view of your flow made for re
 In **Route**:
 - Click an answer between two steps to take another branch, or **Route here** on a node off the path to go there.
 - **Play the route (Space)** walks through it step by step.
-- Save a route under a name (*Save this route as…*) to come back to it later in this browser; **Start again** clears it.
+- **Start again**, in the header of the **Route** panel, takes the route back to its first step.
 
 **Export**
 
@@ -1538,6 +1545,8 @@ The **Export** menu follows the mode:
 |------|--------|
 | **This route** | **Copy as text** (each step and the answer taken), **Image** (the route's nodes and transitions), or **PDF report** (the route, then each step and its answer). |
 | **Whole flow** | **Image** (every node and transition), or **PDF documentation** (the agent, its data, and a sheet per node). |
+
+**Image** copies a PNG to your clipboard, ready to paste; if your browser doesn't allow it, the PNG is downloaded instead. The PDF exports open your browser's print dialog: choose **Save as PDF** there.
 
 <div className="block dark:hidden">
   <Frame>
