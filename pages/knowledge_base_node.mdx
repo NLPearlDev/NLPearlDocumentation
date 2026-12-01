@@ -28,7 +28,7 @@ iconType: "light"
   </Frame>
 </div>
 
-The **Knowledge Base** node makes Pearl search your own documents at a given step of the conversation and answer from what she finds, instead of reading a scripted line. It works on voice and text Pearls alike.
+The **Knowledge Base** node makes Pearl search your own documents at a given step of the conversation and answer from what she finds, instead of reading a scripted line. It is meant for voice Pearls. On a text Pearl, Pearl can already search your documents at any point of the chat, without a node.
 
 ## What it does
 
@@ -124,5 +124,6 @@ Here is how the node uses it:
 ## Good to know
 
 - Your content is managed once, in the **Knowledge Base** tab, so every Knowledge Base node in your flow searches the same documents. You don't need to upload them again for each node.
-- Pearl already has part of your knowledge base in mind during the whole conversation. The node goes further: at this step, it makes her search your documents for the answer to the customer's question.
+- Pearl already has part of your knowledge base in mind during the whole conversation. On a voice Pearl, the node goes further: at this step, it makes her search your documents for the answer to the customer's question.
+- On a text Pearl, Pearl can search your documents at any point of the chat, not only at a Knowledge Base node.
 - If your documents don't cover the question, the search comes back empty. Plan a transition for that case, for example to a [Transfer Call](/pages/transfer_call) node or to a [Dialogue](/pages/dialogue) node that offers a callback.
