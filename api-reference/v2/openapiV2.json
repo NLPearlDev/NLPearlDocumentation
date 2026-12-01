@@ -2751,7 +2751,7 @@
                     "Pearl"
                 ],
                 "summary": "Add Knowledge Base File",
-                "description": "Adds one file to the knowledge base of the Pearl, next to the files it already has. Send it as `multipart/form-data`, in a field named `file`. Accepted formats: .pdf, .docx and .txt.\n\nThe knowledge base of a Pearl holds up to 50 files and 25 MB in total, and up to 1,000,000 characters of text for a voice Pearl or 2,000,000 for a text Pearl. The Pearl must have a published version: the file is added to it.\n\nThe file is indexed in the background. It appears in `knowledgeBaseFiles` of Get Pearl Settings once the Pearl can use it, usually within a minute.",
+                "description": "Adds one file to the knowledge base of the Pearl, next to the files it already has. Send it as `multipart/form-data`, in a field named `file`. Accepted formats: .pdf, .docx and .txt.\n\nThe knowledge base of a Pearl holds up to 50 files and 25 MB in total, and up to 1,000,000 characters of text for a voice Pearl or 2,000,000 for a text Pearl. The Pearl must have a published version: the file is added to it.\n\nThe file is indexed in the background. It appears in `knowledgeBaseFiles` of Get Pearl Settings once the Pearl can use it, usually within a minute.\n\nThe file is added to the published version only. If a new version of the Pearl was already being edited on the platform before this call, that version still has the old file list, and publishing it replaces the published list: the file disappears. To avoid this, add files before you start editing the Pearl on the platform, or add them again once the new version is published.",
                 "parameters": [
                     {
                         "name": "pearlId",
@@ -2906,7 +2906,7 @@
                     "Pearl"
                 ],
                 "summary": "Delete Knowledge Base File",
-                "description": "Removes a file from the knowledge base of the published version of the Pearl. The other files are kept.",
+                "description": "Removes a file from the knowledge base of the published version of the Pearl. The other files are kept.\n\nIf a new version of the Pearl was already being edited on the platform before this call, that version still has the old file list, and publishing it brings the deleted file back. To avoid this, delete files before you start editing the Pearl on the platform, or delete them again once the new version is published.",
                 "parameters": [
                     {
                         "name": "pearlId",
@@ -5029,7 +5029,7 @@
                         "items": {
                             "$ref": "#/components/schemas/KnowledgeBaseFileApiView"
                         },
-                        "description": "The files of the knowledge base of the Pearl.\r\nRead only: add a file with Add Knowledge Base File and remove it with Delete Knowledge Base File. Updating the Pearl keeps the files.\r\nA new file appears here once it is indexed and the Pearl can use it.",
+                        "description": "The files of the knowledge base of the Pearl.\r\nRead only: add a file with Add Knowledge Base File and remove it with Delete Knowledge Base File. Updating the Pearl keeps the files.\r\nA new file appears here once it is indexed and the Pearl can use it.\r\nThese are the files of the published version. A version being edited on the platform keeps the file list it had when its editing started, and publishing it replaces this list.",
                         "nullable": true
                     },
                     "pearl": {
@@ -5197,7 +5197,7 @@
                         "items": {
                             "$ref": "#/components/schemas/KnowledgeBaseFileApiView"
                         },
-                        "description": "The files of the knowledge base of the Pearl.\r\nRead only: add a file with Add Knowledge Base File and remove it with Delete Knowledge Base File. Updating the Pearl keeps the files.\r\nA new file appears here once it is indexed and the Pearl can use it.",
+                        "description": "The files of the knowledge base of the Pearl.\r\nRead only: add a file with Add Knowledge Base File and remove it with Delete Knowledge Base File. Updating the Pearl keeps the files.\r\nA new file appears here once it is indexed and the Pearl can use it.\r\nThese are the files of the published version. A version being edited on the platform keeps the file list it had when its editing started, and publishing it replaces this list.",
                         "nullable": true
                     },
                     "pearl": {
@@ -9023,7 +9023,7 @@
                         "items": {
                             "$ref": "#/components/schemas/KnowledgeBaseFileApiView"
                         },
-                        "description": "The files of the knowledge base of the Pearl.\r\nRead only: add a file with Add Knowledge Base File and remove it with Delete Knowledge Base File. Updating the Pearl keeps the files.\r\nA new file appears here once it is indexed and the Pearl can use it.",
+                        "description": "The files of the knowledge base of the Pearl.\r\nRead only: add a file with Add Knowledge Base File and remove it with Delete Knowledge Base File. Updating the Pearl keeps the files.\r\nA new file appears here once it is indexed and the Pearl can use it.\r\nThese are the files of the published version. A version being edited on the platform keeps the file list it had when its editing started, and publishing it replaces this list.",
                         "nullable": true
                     },
                     "pearl": {
