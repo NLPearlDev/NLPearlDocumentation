@@ -87,6 +87,7 @@ Sending a node type that is not allowed for the channel is rejected. For example
 | `transitions` | The outgoing edges. Each has a `name` (the condition) and a `toNodeId` (the target). |
 | `script` | `🧩 May support variables` The text for OpeningSentence and Dialogue nodes. |
 | `instructions` | `🧩 May support variables` Optional guidance on tone, exceptions, and how closely to follow the script. |
+| `autoContinue` | **Voice only.** Optional, on OpeningSentence and Dialogue nodes. With `true`, the agent moves on to the next step right after the script, without waiting for a reply. See [Auto Continue](#auto-continue-voice). |
 | `apiSettings` / `smsSettings` / `emailSettings` / `transferCallSettings` | The settings object matching the node type. |
 | `handOffAction` / `postCallActions` | Nested lists of action nodes (see below). |
 
@@ -409,8 +410,30 @@ The node logic above is identical for both channels. The differences are the nod
 | Human escalation | TransferCall node (`60`) to a phone number | HandoffChatToHuman node (`31`) |
 | Voice-only nodes | SMS (`50`), TransferCall (`60`), StartCallRecording (`65`) | not available |
 | Text-only nodes | not available | HandoffChatToHuman (`31`) |
+| Auto Continue (`autoContinue`) | on OpeningSentence and Dialogue nodes | not available |
 | SMS | a standalone SMS node (`50`) | **only inside a Hand-Off** (as a sub-action), never as a standalone node or post-call action |
 | Channel binding | phone number is assigned on the platform | `textChannelId` on the inbound/outbound settings (from [Get Text Channels](/api-reference/v2/pearlSettings/get-text-channels)) |
+
+### Auto Continue (Voice)
+
+By default, the agent waits for the caller to reply after a node's script. Set `autoContinue` to `true` on an OpeningSentence or Dialogue node and the agent moves on to the next step right after speaking. Use it on lines that don't ask the caller anything, such as a disclaimer or a short explanation. It is the **Auto Continue** switch of the [Dialogue node](/pages/dialogue) in the flow editor.
+
+```json
+{
+  "nodeId": "disclaimer",
+  "name": "Recording disclaimer",
+  "nodeType": 10,
+  "script": "Just so you know, this call is recorded for quality purposes.",
+  "autoContinue": true,
+  "transitions": [ { "name": "Always", "toNodeId": "triage" } ]
+}
+```
+
+- **Optional.** Omit it on a create and Auto Continue is off.
+- **Kept on an update.** Omit it on a node that keeps its `nodeId` and the node keeps its current value. Send `true` or `false` to change it.
+- **Voice only.** A Text Pearl always waits for the customer's next message. A Text Pearl request with `autoContinue: true` on any node is rejected with `Node <nodeId>: autoContinue is only available for voice pearls.`
+- **No loops.** Auto Continue nodes that lead back to each other never let the caller speak. A flow where they form a loop is rejected.
+- **Returned on read.** [Get Pearl Settings](/api-reference/v2/pearlFlow/get-pearl-flow) shows the `autoContinue` value of each node.
 
 ### The Hand-Off node (Text)
 
@@ -478,7 +501,7 @@ The update endpoints ([Update Voice Pearl](/api-reference/v2/pearlFlow/update-vo
 
 | Part of the request | Behavior on update |
 | --- | --- |
-| `pearl` | **Full replacement.** If you send `pearl`, you send the **complete node graph**, it replaces the existing one entirely. Omit `pearl` to leave the flow untouched. |
+| `pearl` | **Full replacement.** If you send `pearl`, you send the **complete node graph**, it replaces the existing one entirely. Omit `pearl` to leave the flow untouched. One exception: a node that keeps its `nodeId` and omits `autoContinue` keeps its current Auto Continue value. |
 | `inbound` / `outbound` | **Partial patch.** Only the fields you include are changed; every field you omit keeps its current value. |
 | `name`, `variables` | Applied when provided. |
 
@@ -504,6 +527,7 @@ Before you send a flow, confirm:
 - [ ] Each node carries the **settings object for its `nodeType`**, and no forbidden node type for the channel.
 - [ ] `apiResult` only on PreCallAPI transitions; post-call and hand-off sub-actions have **no transitions**.
 - [ ] Transition names are **unique within their node** and written as plain-language conditions.
+- [ ] `autoContinue: true` only on OpeningSentence and Dialogue nodes, and **never on a Text Pearl**.
 
 ---
 
