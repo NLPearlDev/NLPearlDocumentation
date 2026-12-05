@@ -2745,6 +2745,232 @@
                 }
             }
         },
+        "/v2/Pearl/{pearlId}/KnowledgeBase": {
+            "post": {
+                "tags": [
+                    "Pearl"
+                ],
+                "summary": "Add Knowledge Base File",
+                "description": "Adds one file to the knowledge base of the Pearl, next to the files it already has. Send it as `multipart/form-data`, in a field named `file`. Accepted formats: .pdf, .docx and .txt.\n\nThe knowledge base of a Pearl holds up to 50 files and 25 MB in total, and up to 1,000,000 characters of text for a voice Pearl or 2,000,000 for a text Pearl. The Pearl must have a published version: the file is added to it.\n\nThe file is indexed in the background. It appears in `knowledgeBaseFiles` of Get Pearl Settings once the Pearl can use it, usually within a minute.\n\nThe file is added to the published version only. If a new version of the Pearl was already being edited on the platform before this call, that version still has the old file list, and publishing it replaces the published list: the file disappears. To avoid this, add files before you start editing the Pearl on the platform, or add them again once the new version is published.",
+                "parameters": [
+                    {
+                        "name": "pearlId",
+                        "in": "path",
+                        "description": "The unique identifier of the Pearl.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "File": {
+                                        "type": "string",
+                                        "description": "The file to add. Required.\r\n            \r\nConstraints:\r\n- Format: .pdf, .docx or .txt, with text that can be read (a scanned PDF without text is refused).\r\n- File name: up to 200 characters. It is kept and shown in `knowledgeBaseFiles` of Get Pearl Settings.\r\n- The knowledge base of the Pearl holds up to 50 files and 25 MB in total, and up to 1,000,000 characters of text for a voice Pearl or 2,000,000 for a text Pearl.",
+                                        "format": "binary"
+                                    }
+                                }
+                            },
+                            "encoding": {
+                                "File": {
+                                    "style": "form"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "The file was received and is being indexed. Its `id` is the one to use to download or delete it.",
+                        "content": {
+                            "text/plain": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/KnowledgeBaseFileApiView"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/KnowledgeBaseFileApiView"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/KnowledgeBaseFileApiView"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "The file was refused (format, size, number of files or characters over the limit, no readable text), or the Pearl was not found.",
+                        "content": {
+                            "text/plain": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationProblemDetails"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationProblemDetails"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v2/Pearl/{pearlId}/KnowledgeBase/{fileId}": {
+            "get": {
+                "tags": [
+                    "Pearl"
+                ],
+                "summary": "Download Knowledge Base File",
+                "description": "Downloads a knowledge base file of the Pearl, under its original name. The file ids are listed in `knowledgeBaseFiles` of Get Pearl Settings.",
+                "parameters": [
+                    {
+                        "name": "pearlId",
+                        "in": "path",
+                        "description": "The unique identifier of the Pearl.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "fileId",
+                        "in": "path",
+                        "description": "The id of the knowledge base file, as listed in `knowledgeBaseFiles` of Get Pearl Settings.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The file, with its original name in the `Content-Disposition` header.",
+                        "content": {
+                            "text/plain": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "The Pearl or the file was not found.",
+                        "content": {
+                            "text/plain": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationProblemDetails"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationProblemDetails"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Pearl"
+                ],
+                "summary": "Delete Knowledge Base File",
+                "description": "Removes a file from the knowledge base of the published version of the Pearl. The other files are kept.\n\nIf a new version of the Pearl was already being edited on the platform before this call, that version still has the old file list, and publishing it brings the deleted file back. To avoid this, delete files before you start editing the Pearl on the platform, or delete them again once the new version is published.",
+                "parameters": [
+                    {
+                        "name": "pearlId",
+                        "in": "path",
+                        "description": "The unique identifier of the Pearl.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "fileId",
+                        "in": "path",
+                        "description": "The id of the knowledge base file, as listed in `knowledgeBaseFiles` of Get Pearl Settings.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`true` when the file was removed.",
+                        "content": {
+                            "text/plain": {
+                                "schema": {
+                                    "type": "boolean"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "type": "boolean"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "type": "boolean"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "The Pearl or the file was not found.",
+                        "content": {
+                            "text/plain": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationProblemDetails"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationProblemDetails"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/v2/Pearl/Credential/{pearlId}": {
             "get": {
                 "tags": [
@@ -4727,7 +4953,7 @@
                     },
                     "knowledgeBase": {
                         "type": "string",
-                        "description": "Knowledge base content provided to the agent, such as FAQs, internal context, and operational instructions.\r\n            \r\nConstraints:\r\n- Max length: 20,000 characters.",
+                        "description": "Knowledge base content provided to the agent, such as FAQs, internal context, and operational instructions.\r\nKnowledge base files are managed with Add Knowledge Base File and Delete Knowledge Base File: this field does not change them.\r\n            \r\nConstraints:\r\n- Max length: 20,000 characters.",
                         "nullable": true
                     },
                     "memory": {
@@ -4796,6 +5022,14 @@
                             "$ref": "#/components/schemas/DataSettingsApiView"
                         },
                         "description": "Variables defined for the Pearl and used by the agent during conversations.\r\nFor details on variable groups and how to use variables in supported fields, see: [Flow Variables](/api-reference/flow_variables)",
+                        "nullable": true
+                    },
+                    "knowledgeBaseFiles": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/KnowledgeBaseFileApiView"
+                        },
+                        "description": "The files of the knowledge base of the Pearl.\r\nRead only: add a file with Add Knowledge Base File and remove it with Delete Knowledge Base File. Updating the Pearl keeps the files.\r\nA new file appears here once it is indexed and the Pearl can use it.\r\nThese are the files of the published version. A version being edited on the platform keeps the file list it had when its editing started, and publishing it replaces this list.",
                         "nullable": true
                     },
                     "pearl": {
@@ -4868,7 +5102,7 @@
                     },
                     "knowledgeBase": {
                         "type": "string",
-                        "description": "Knowledge base content provided to the agent, such as FAQs, internal context, and operational instructions.\r\n            \r\nConstraints:\r\n- Max length: 20,000 characters.",
+                        "description": "Knowledge base content provided to the agent, such as FAQs, internal context, and operational instructions.\r\nKnowledge base files are managed with Add Knowledge Base File and Delete Knowledge Base File: this field does not change them.\r\n            \r\nConstraints:\r\n- Max length: 20,000 characters.",
                         "nullable": true
                     },
                     "memory": {
@@ -4956,6 +5190,14 @@
                             "$ref": "#/components/schemas/DataSettingsApiView"
                         },
                         "description": "Variables defined for the Pearl and used by the agent during conversations.\r\nFor details on variable groups and how to use variables in supported fields, see: [Flow Variables](/api-reference/flow_variables)",
+                        "nullable": true
+                    },
+                    "knowledgeBaseFiles": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/KnowledgeBaseFileApiView"
+                        },
+                        "description": "The files of the knowledge base of the Pearl.\r\nRead only: add a file with Add Knowledge Base File and remove it with Delete Knowledge Base File. Updating the Pearl keeps the files.\r\nA new file appears here once it is indexed and the Pearl can use it.\r\nThese are the files of the published version. A version being edited on the platform keeps the file list it had when its editing started, and publishing it replaces this list.",
                         "nullable": true
                     },
                     "pearl": {
@@ -7250,6 +7492,35 @@
                 },
                 "additionalProperties": false
             },
+            "KnowledgeBaseFileApiView": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "The id of the file. Use it to download or delete the file.",
+                        "nullable": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "The original name of the file, with its extension.",
+                        "nullable": true
+                    },
+                    "charCount": {
+                        "type": "integer",
+                        "description": "The number of characters of text read from the file. It counts toward the character limit of the knowledge base (1,000,000 for a voice Pearl, 2,000,000 for a text Pearl). May be null for older files.",
+                        "format": "int64",
+                        "nullable": true
+                    },
+                    "byteSize": {
+                        "type": "integer",
+                        "description": "The size of the file in bytes. It counts toward the 25 MB limit of the knowledge base. May be null for older files.",
+                        "format": "int64",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false,
+                "description": "A file of the knowledge base of a Pearl."
+            },
             "LanguageVoicesViewApi": {
                 "type": "object",
                 "properties": {
@@ -7674,6 +7945,11 @@
                         "description": "`🧩 May support variables`\r\n            \r\nFree-form instructions that guide the agent's behavior in this node.",
                         "nullable": true
                     },
+                    "autoContinue": {
+                        "type": "boolean",
+                        "description": "When true, the Pearl moves on to the next node right after saying this node's script, without waiting for a reply.\r\nUse it on lines that don't ask the caller anything (for example \"Let me check that for you\").\r\n            \r\nAllowed only on OpeningSentence and Dialogue nodes, in voice Pearls. Auto-continue nodes cannot lead back to\r\neach other in a loop. Defaults to false on creation. Omitted on an update, the node keeps its current value.",
+                        "nullable": true
+                    },
                     "apiSettings": {
                         "allOf": [
                             {
@@ -8088,7 +8364,7 @@
                     },
                     "ringDuration": {
                         "type": "integer",
-                        "description": "Ringing duration (in seconds) before considering the call unanswered.\r\n            \r\nConstraints:\r\n- Min 10 seconds.\r\n- Max 50 seconds.",
+                        "description": "Ringing duration (in seconds) before considering the call unanswered.\r\n            \r\nConstraints:\r\n- Min 10 seconds.\r\n- Max 60 seconds.",
                         "format": "int32",
                         "nullable": true
                     },
@@ -8232,7 +8508,7 @@
                                 "$ref": "#/components/schemas/Int32NullableOptionalType"
                             }
                         ],
-                        "description": "Ringing duration (in seconds) before considering the call unanswered.\r\n            \r\nConstraints:\r\n- Min 10 seconds.\r\n- Max 50 seconds."
+                        "description": "Ringing duration (in seconds) before considering the call unanswered.\r\n            \r\nConstraints:\r\n- Min 10 seconds.\r\n- Max 60 seconds."
                     },
                     "callTimeout": {
                         "allOf": [
@@ -8288,7 +8564,7 @@
                     },
                     "knowledgeBase": {
                         "type": "string",
-                        "description": "Knowledge base content provided to the agent, such as FAQs, internal context, and operational instructions.\r\n            \r\nConstraints:\r\n- Max length: 20,000 characters.",
+                        "description": "Knowledge base content provided to the agent, such as FAQs, internal context, and operational instructions.\r\nKnowledge base files are managed with Add Knowledge Base File and Delete Knowledge Base File: this field does not change them.\r\n            \r\nConstraints:\r\n- Max length: 20,000 characters.",
                         "nullable": true
                     },
                     "memory": {
@@ -8740,6 +9016,14 @@
                             "$ref": "#/components/schemas/DataSettingsApiView"
                         },
                         "description": "Variables defined for the Pearl and used by the agent during conversations.\r\nFor details on variable groups and how to use variables in supported fields, see: [Flow Variables](/api-reference/flow_variables)",
+                        "nullable": true
+                    },
+                    "knowledgeBaseFiles": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/KnowledgeBaseFileApiView"
+                        },
+                        "description": "The files of the knowledge base of the Pearl.\r\nRead only: add a file with Add Knowledge Base File and remove it with Delete Knowledge Base File. Updating the Pearl keeps the files.\r\nA new file appears here once it is indexed and the Pearl can use it.\r\nThese are the files of the published version. A version being edited on the platform keeps the file list it had when its editing started, and publishing it replaces this list.",
                         "nullable": true
                     },
                     "pearl": {
