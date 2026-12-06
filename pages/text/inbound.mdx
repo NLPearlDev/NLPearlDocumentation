@@ -50,7 +50,7 @@ Unlike a voice activity, an inbound text activity isn't tied to a phone number, 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/text-inbound-channel.png" alt="The Text Channel list in the Settings of a text Pearl's page" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/text-inbound-channel.png" alt="The Text Channel list in the Settings of a text Pearl's page" className="rounded-[14px]" /></Frame></div>
 
-NLPearl supports built-in channels such as **WhatsApp**, **Telegram**, **SMS**, and **Glassix**, as well as a **Generic** channel for custom messaging systems. Follow the dedicated guides to set one up:
+NLPearl supports built-in channels such as **WhatsApp**, **Telegram**, **SMS**, and **Glassix**, a **Web** chat widget for your website, and a **Generic** channel for custom messaging systems. Follow the dedicated guides to set one up:
 
 <CardGroup cols={2}>
 
@@ -66,8 +66,12 @@ NLPearl supports built-in channels such as **WhatsApp**, **Telegram**, **SMS**, 
   Connect your Pearl to Telegram by linking a bot created with BotFather.
 </Card>
 
+<Card title="Web" icon="browser" iconType="light" href="/pages/text/channels/web">
+  Put a chat widget on your website, with voice notes, files, and voice calls.
+</Card>
+
 <Card title="Generic" icon="webhook" iconType="light" href="/pages/text/channels/generic">
-  Connect a web chat, mobile app, CRM inbox, or custom platform through asynchronous webhooks.
+  Connect a mobile app, CRM inbox, or custom platform through asynchronous webhooks.
 </Card>
 
 </CardGroup>
@@ -133,20 +137,36 @@ Leave a message empty and Pearl writes the follow-up itself, from the conversati
 
 ---
 
+### Voice Calls
+
+These three settings show only when [Voice Calls](/pages/text/agent_customization#voice-calls) is on in the **Pearl Settings** tab. They apply to the voice calls of your [web chat](/pages/text/channels/web).
+
+<div className="block dark:hidden"><Frame><img src="/images/light_mode/text-inbound-voice-calls.png" alt="Record Voice Calls, Max Call Duration, and Daily Voice Minutes in the Inbound Settings tab" className="rounded-[14px]" /></Frame></div>
+<div className="hidden dark:block"><Frame><img src="/images/dark_mode/text-inbound-voice-calls.png" alt="Record Voice Calls, Max Call Duration, and Daily Voice Minutes in the Inbound Settings tab" className="rounded-[14px]" /></Frame></div>
+
+| Setting | Description |
+|---|---|
+| **Record Voice Calls** | **On** (default): each call is recorded. The visitor sees your widget's **Call recording statement** and must accept it before the call starts; a visitor who doesn't stays in the chat. |
+| **Max Call Duration** | How long a call can last, from **1 to 120 minutes** (default **30**). Pearl ends the call when it reaches this length, whatever is still being said. The conversation goes on in the chat. |
+| **Daily Voice Minutes** | The voice minutes your web chat can use in a day (UTC), from **1 to 100,000**. Once they are used, the call button is hidden until the next day; a call already running isn't cut. Leave it empty for no limit. |
+
+---
+
 <a id="transcript-options"></a>
 
 ### Mask Sensitive Info
 
 Replace personal details with `****` in everything that is kept after the conversation. The transcript is always kept: **Off** stores it as-is, **On** masks it and opens the masking settings below.
 
-<div className="block dark:hidden"><Frame><img src="/images/light_mode/text-inbound-transcript-option.png" alt="Mask Sensitive Info set to On, with its masking settings" className="rounded-[14px]" /></Frame></div>
-<div className="hidden dark:block"><Frame><img src="/images/dark_mode/text-inbound-transcript-option.png" alt="Mask Sensitive Info set to On, with its masking settings" className="rounded-[14px]" /></Frame></div>
+<div className="block dark:hidden"><Frame><img src="/images/light_mode/text-inbound-transcript-option.png" alt="Mask Sensitive Info set to On, with the list of what to mask open, API keys included" className="rounded-[14px]" /></Frame></div>
+<div className="hidden dark:block"><Frame><img src="/images/dark_mode/text-inbound-transcript-option.png" alt="Mask Sensitive Info set to On, with the list of what to mask open, API keys included" className="rounded-[14px]" /></Frame></div>
 
 | Setting | Description |
 | --- | --- |
 | **PII detection** | **Auto** (default) lets the AI decide what is personal information, such as names, phone numbers, or card numbers. **Manual** masks only the variables you pick, the same way in every conversation. |
 | **Variables to mask** | *Manual only.* The variables whose values are masked. Their values are replaced with `****` wherever they appear, including inside other variables. With no variable selected, nothing is masked (a warning tells you so). |
 | **Mask personal details in** | Where masking applies: **Transcript**, **Summary**, **Variables**, and **Action logs** (all checked by default, at least one stays checked). Unchecked parts keep the original values. In Manual mode, this setting reads **Mask the variables in**. |
+| **API keys** | In the same list, after **Action logs**. Checked (default): the API rows of the conversation's action logs show `***` instead of your API keys, tokens, and authorization headers. Uncheck it to show them as sent, on the conversations that end after you save. The API calls themselves always send your real keys. |
 | **Send masked payloads** | **On**: webhooks and post-chat actions receive the masked values (`****`). **Off** (default): they receive the original values. |
 
 <Info>

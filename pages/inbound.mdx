@@ -195,14 +195,15 @@ See the [Transfer Call Node](/pages/transfer_call) to learn how call transfers w
 
 Replace personal details with `****` in everything that is kept after the call. **Off** keeps the transcript as-is; **On** masks it and opens the masking settings below.
 
-<div className="block dark:hidden"><Frame><img src="/images/light_mode/inbound-mask-sensitive-info.png" alt="Mask Sensitive Info in Manual mode, with the variables to mask" className="rounded-[14px]" /></Frame></div>
-<div className="hidden dark:block"><Frame><img src="/images/dark_mode/inbound-mask-sensitive-info.png" alt="Mask Sensitive Info in Manual mode, with the variables to mask" className="rounded-[14px]" /></Frame></div>
+<div className="block dark:hidden"><Frame><img src="/images/light_mode/inbound-mask-sensitive-info.png" alt="Mask Sensitive Info in Manual mode, with the variables to mask and the list of where to mask them open, API keys included" className="rounded-[14px]" /></Frame></div>
+<div className="hidden dark:block"><Frame><img src="/images/dark_mode/inbound-mask-sensitive-info.png" alt="Mask Sensitive Info in Manual mode, with the variables to mask and the list of where to mask them open, API keys included" className="rounded-[14px]" /></Frame></div>
 
 | Setting | Description |
 | --- | --- |
 | **PII detection** | **Auto** (default) lets the AI decide what is personal information, such as names, phone numbers, or card numbers. **Manual** masks only the variables you pick, the same way on every call. |
 | **Variables to mask** | *Manual only.* The variables whose values are masked. Their values are replaced with `****` wherever they appear, including inside other variables. With no variable selected, nothing is masked (a warning tells you so). |
 | **Mask personal details in** | Where masking applies: **Transcript**, **Summary**, **Variables**, and **Action logs** (all checked by default, at least one stays checked). Unchecked parts keep the original values. In Manual mode, this setting reads **Mask the variables in**. |
+| **API keys** | In the same list, after **Action logs**. Checked (default): the API rows of the call's action logs show `***` instead of your API keys, tokens, and authorization headers. Uncheck it to show them as sent, on the calls made after you save. The API calls themselves always send your real keys. |
 | **Send masked payloads** | **On**: webhooks and post-call actions receive the masked values (`****`). **Off** (default): they receive the original values. |
 
 <Info>

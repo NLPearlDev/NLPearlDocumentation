@@ -28,18 +28,21 @@ iconType: "light"
   </Frame>
 </div>
 
-In the **Pearl Settings** tab of your Pearl's editor, you can customize your chat agent's identity and behavior by setting its **name**, **Pearl Model**, **personality**, and **timezone**.
+In the **Pearl Settings** tab of your Pearl's editor, you can customize your chat agent's identity and behavior by setting its **name** and **voices**, **Pearl Model**, **voice calls**, **personality**, and **timezone**.
 
 ---
 
-## Agent Name
+<a id="agent-name"></a>
 
-To define your agent's identity:
+## Agent Names, Languages & Voices
 
-- **Agent Name** – Set your Pearl's name (e.g., *Joe*, *Victoria*). This is the name it will use when chatting with customers. Max **25 characters**, required.
+Set your Pearl's name (e.g., *Joe*, *Victoria*) and a voice for each language. Each row is one agent: its **Name**, **Language**, and **Voice**. The name is required, max **25 characters**.
 
-<div className="block dark:hidden"><Frame><img src="/images/light_mode/text-agent-customization-name.png" alt="The Agent Name field in the Pearl Settings tab of a text Pearl" className="rounded-[14px]" /></Frame></div>
-<div className="hidden dark:block"><Frame><img src="/images/dark_mode/text-agent-customization-name.png" alt="The Agent Name field in the Pearl Settings tab of a text Pearl" className="rounded-[14px]" /></Frame></div>
+- **The first row is the default**: its name is the one your Pearl uses when chatting with customers.
+- **Voices**: when a customer sends a voice note on a channel set to reply by voice, your Pearl answers with the voice of the language it replies in. The same voices speak on [voice calls](#voice-calls).
+
+<div className="block dark:hidden"><Frame><img src="/images/light_mode/text-agent-customization-name.png" alt="Agent Names, Languages & Voices in the Pearl Settings tab of a text Pearl" className="rounded-[14px]" /></Frame></div>
+<div className="hidden dark:block"><Frame><img src="/images/dark_mode/text-agent-customization-name.png" alt="Agent Names, Languages & Voices in the Pearl Settings tab of a text Pearl" className="rounded-[14px]" /></Frame></div>
 
 ---
 
@@ -76,7 +79,30 @@ The **Pearl Model** defines the intelligence, speed, and cost profile of your ag
 </Card>
 
 <Note>
-Pearl Orchid and Pearl Swan are available only for chat agents. Voice models (Flame, Hydra, Arrow, Trident, Oyster) cannot be selected on a text Pearl.
+Pearl Orchid and Pearl Swan are available only for chat agents. Voice models (Flame, Hydra, Arrow, Trident, Oyster) cannot be selected on a text Pearl, except as the **Voice Model** of its [voice calls](#voice-calls).
+</Note>
+
+---
+
+## Voice Calls
+
+**Voice Calls** lets your [web chat](/pages/text/channels/web) visitors continue the conversation as a voice call. It adds a call button to the widget: a visitor who presses it continues the same conversation by voice, and what was said comes back to the chat when the call ends. Off by default.
+
+<div className="block dark:hidden"><Frame><img src="/images/light_mode/text-agent-customization-voice-calls.png" alt="Voice Calls set to On, with the Voice Model list" className="rounded-[14px]" /></Frame></div>
+<div className="hidden dark:block"><Frame><img src="/images/dark_mode/text-agent-customization-voice-calls.png" alt="Voice Calls set to On, with the Voice Model list" className="rounded-[14px]" /></Frame></div>
+
+| Setting | Description |
+|---|---|
+| **Voice Calls** | **On** adds the call button to your Web channel's widget. **Off** (default) hides it. |
+| **Voice Model** | The model your Pearl uses on a voice call: a voice model such as Pearl Flame (recommended, filled in when you turn Voice Calls on). In the chat, your Pearl keeps its **Pearl Model**. |
+
+- **Voices**: on a call, your Pearl speaks with the voices of [Agent Names, Languages & Voices](#agent-name). The call starts in the language of the chat, and the visitor can switch language during the call. Without a voice, the widget shows no call button.
+- **Agents**: a call uses one of your Pearl's agents until it ends.
+- **Billing**: a call is billed per minute, like a voice call, at the rate of its Voice Model.
+- **Recording, call length, and daily minutes** are set in the [Inbound Settings](/pages/text/inbound#voice-calls) tab: **Record Voice Calls**, **Max Call Duration**, and **Daily Voice Minutes**.
+
+<Note>
+Voice Calls work on the **Web** channel only. A call is part of its chat: the post-chat, the webhook, and your credits show one conversation.
 </Note>
 
 ---

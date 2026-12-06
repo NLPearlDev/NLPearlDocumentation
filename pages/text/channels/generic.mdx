@@ -33,7 +33,7 @@ iconType: "light"
 
 ## Generic Channel
 
-The **Generic** channel connects your own messaging system to a Pearl Text agent. Use it with a web chat, mobile app, CRM inbox, or any custom platform instead of one of NLPearl's built-in integrations.
+The **Generic** channel connects your own messaging system to a Pearl Text agent. Use it with your own web chat, mobile app, CRM inbox, or any custom platform instead of one of NLPearl's built-in integrations. For a ready-made chat widget on your website, use the [Web](/pages/text/channels/web) channel.
 
 The integration uses two webhooks:
 
@@ -63,6 +63,8 @@ The exchange is asynchronous. When you send a user message, NLPearl immediately 
     | **Channel name** | A name that helps you identify this connection on the platform (required). |
     | **Outbound URL** | An HTTPS endpoint that receives Pearl replies, typing indicators, handoffs, and conversation events. |
     | **Auth header** *(optional)* | A custom header name and value that NLPearl includes in every request to your outbound URL, such as your own bearer token. Fill in both, or leave both empty. |
+    | **Voice notes** | **Off** or **On** (default). On opens **Reply with a voice note** (on by default): Pearl answers a voice note with a voice note, sent in the `voice` field of its reply. See [Media settings](/pages/text/pearl_text#media-settings). |
+    | **Files** | **Off** (default) or **On**. On: Pearl reads the pictures and documents your users send. |
 
     Then click **Connect channel**.
 
@@ -81,7 +83,7 @@ The exchange is asynchronous. When you send a user message, NLPearl immediately 
     | **Channel ID** | Identifies the channel and forms part of its inbound URLs. Copy it with its copy button. |
     | **Signing secret** | Authenticates requests in both directions. Send it with every request to NLPearl, and use it to verify requests sent to your outbound URL. It is masked: use **Show** to reveal it, or copy it directly. |
 
-    **Edit** lets you change the channel name, the outbound URL, or the auth header later.
+    **Edit** lets you change the channel name, the outbound URL, the auth header, **Voice notes**, or **Files** later.
 
     <div className="block dark:hidden"><Frame><img src="/images/light_mode/generic-channel-credentials.png" alt="The Generic channel window with the Channel ID and the masked Signing secret" className="rounded-[14px]" /></Frame></div>
     <div className="hidden dark:block"><Frame><img src="/images/dark_mode/generic-channel-credentials.png" alt="The Generic channel window with the Channel ID and the masked Signing secret" className="rounded-[14px]" /></Frame></div>
@@ -140,7 +142,11 @@ POST {baseUrl}/Message
       "contentType": "image/jpeg",
       "filename": "receipt.jpg"
     }
-  ]
+  ],
+  "variables": {
+    "firstName": "Jane",
+    "plan": "Premium"
+  }
 }
 ```
 
@@ -152,6 +158,7 @@ POST {baseUrl}/Message
 | `timestamp` | No | The message time as an ISO 8601 timestamp. Defaults to the current time. |
 | `text` | No | The message text, up to 8,000 characters. |
 | `attachments` | No | Up to five publicly accessible image, audio, PDF, or text files. Each file can be up to 20 MB. |
+| `variables` | No | Values for your Pearl's variables, as text (variable name → value). Read only on the message that starts a conversation, ignored on the next ones. Up to 50 variables, names up to 100 characters, values up to 1,000. |
 
 <Info>
 `chatId` is the conversation key. Every message with the same `chatId` belongs to the same conversation, and every outbound event for that conversation includes it.
@@ -258,7 +265,7 @@ NLPearl sends each event to your outbound URL as a `POST` request with this enve
 
 | `type` | `data` | Meaning |
 |---|---|---|
-| `message` | `{ "messageId", "text" }` | Pearl's reply. Deliver it to your user. |
+| `message` | `{ "messageId", "text", "voice"? }` | Pearl's reply. Deliver it to your user. When Pearl answers a voice note by voice, `voice` holds the audio: `url` (a link valid for 24 hours), `contentType` (`audio/ogg`), and `durationMs`. `text` is still sent. |
 | `typing` | None | Pearl is composing a response. You can display a typing indicator. |
 | `handoff` | `{ "reason", "riskReason"? }` | Pearl handed the conversation to a human. `reason` can be `agent_handoff`, `risk`, `max_turns_reached`, or `manual`. |
 | `ai_resumed` | None | Pearl resumed control of the conversation. |
@@ -375,6 +382,7 @@ Update the secret used for both the `X-Pearl-Secret` request header and webhook 
 | Attachment size | 20 MB each |
 | `chatId` length | 200 characters |
 | `messageId` length | 200 characters |
+| `variables` | 50, names up to 100 characters, values up to 1,000 |
 
 <Warning>
 The channel must be assigned to a running Pearl. If the Pearl is stopped or no Pearl is connected, inbound calls return `400` with `"This channel is not connected to a Pearl."`.

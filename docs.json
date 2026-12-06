@@ -157,6 +157,7 @@
                   "pages/text/channels/sms",
                   "pages/text/channels/telegram",
                   "pages/text/channels/whatsapp",
+                  "pages/text/channels/web",
                   "pages/text/channels/generic"
                 ]
               }
