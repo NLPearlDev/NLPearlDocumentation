@@ -131,11 +131,80 @@ The **Call Webhook** is sent when a call ends, and when an outbound call starts.
 | `isCallTransferred` | `boolean` | Whether the call was transferred to a human agent or external number. |
 | `overallSentiment` | `int (enum)` | The overall emotional tone detected from the client. See [Sentiment Values](#sentiment-values) below. |
 | `leadId` | `string` | The unique identifier of the associated lead, if the call is linked to one. Otherwise `null`. |
+| `eventLogs` | `object[]` | The events of the call, in time order: the actions shown in the call's **Event Log** (API calls, SMS, emails, transfers…). See [Event Logs](#event-logs) below. `null` in the webhook sent at the start of a call. |
+| `isMachineDetected` | `boolean` | `true` when the call reached a voicemail. The same value as [Get Call](/api-reference/v2/call/get-call). Always `false` in the webhook sent at the start of a call. |
 
 <Note>
 - **Transferred calls** send one more Call Webhook. The one sent when Pearl hands the call over has `status` `InProgress` and `transferCallDuration` set to `null`. A final webhook follows once the transferred part ends, with the final `status`, the `transferCallDuration` and the updated `creditDebited`.
 - `creditDebited` only counts the credits charged before the webhook is sent. A later charge, such as an SMS sent by a [Post-Call Action](/pages/postcall), is not included: the [Get Call](/api-reference/v2/call/get-call) endpoint returns the final amount.
+- When your Pearl has [Post-Call Actions](/pages/postcall) (SMS, email, API, Slack), the Call Webhook is sent once they have run, so it lists them in `eventLogs`. A slow post-call API delays the webhook by as long.
 </Note>
+
+### Event Logs
+
+Each entry in the `eventLogs` array is one event of the call, as the call's **Event Log** shows it. Webhook deliveries are not listed.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `type` | `string` | What happened: `api`, `sms`, `email`, `slack`, `transfer`, `booking`, `callback`, `handoff`, or `recording`. |
+| `name` | `string` | The name of the action, as in your flow. `null` for a booking and a recording. |
+| `timestamp` | `datetime` | When the event happened (UTC). |
+| `time` | `float` | When the event happened in the call, in seconds, on the same scale as the transcript's `startTime` and `endTime`. `null` for an API run before the call, for a post-call action, and for a handoff. |
+| `isSuccess` | `boolean` | Whether the action worked. `null` for a handoff and a recording. |
+| `errorMessage` | `string` | Why the action failed, if it did. |
+| `details` | `object` | The fields of this type of event. See the table below. `null` for a recording. |
+
+| `type` | `details` fields |
+|--------|------------------|
+| `api` | `stage` (`preCall`, `inCall`, or `endCall`), `method`, `url`, `statusCode`, `requestHeaders`, `requestBody`, `response` |
+| `sms` | `from`, `to`, `body`, `creditsConsumed` |
+| `email` | `to`, `cc`, `subject`, `body` |
+| `slack` | `channelsIds`, `body` |
+| `transfer` | `phoneNumber`, `warmTransferMessage` |
+| `booking` | `action` (`search`, `add`, `edit`, or `delete`), `fromDate`, `toDate`, `availableSpots`, `startDateAndTime`, `newDate`, `userEmail`, `userFullName`, `eventId` (the fields the action doesn't use are `null`) |
+| `callback` | `requestedTime`, `callbackAtUtc`, `timeZoneId`, `note`, `cancelled` |
+| `handoff` | `reason` (`MaxTurnsReached`, `AgentHandoff`, or `Risk`), `riskReason` |
+
+<Info>
+- The secrets of your API calls (the `Authorization` header, and API keys and tokens in the URL, headers, body, or response) are always replaced with `***`.
+- With **Send masked payloads** on (see [Mask Sensitive Info](/pages/inbound#mask-sensitive-info)), personal values masked in the call are also masked in the events, as `****`. With it off, the events are sent as they happened, like the transcript.
+</Info>
+
+```json
+"eventLogs": [
+  {
+    "type": "api",
+    "name": "Check availability",
+    "timestamp": "2024-06-01T10:16:12Z",
+    "time": 71.4,
+    "isSuccess": true,
+    "errorMessage": null,
+    "details": {
+      "stage": "inCall",
+      "method": "GET",
+      "url": "https://api.example.com/slots?api_key=***",
+      "statusCode": 200,
+      "requestHeaders": { "Authorization": "***" },
+      "requestBody": null,
+      "response": "{\"slots\":[\"Friday 12:00\"]}"
+    }
+  },
+  {
+    "type": "sms",
+    "name": "Send confirmation",
+    "timestamp": "2024-06-01T10:17:25Z",
+    "time": null,
+    "isSuccess": true,
+    "errorMessage": null,
+    "details": {
+      "from": "+18005550100",
+      "to": "+14155552671",
+      "body": "Your ride is booked for Friday at 12:00.",
+      "creditsConsumed": 1
+    }
+  }
+]
+```
 
 ### Conversation Statuses
 
@@ -247,7 +316,8 @@ Each entry in the `collectedInfo` array represents a variable captured during th
   "tags": ["interested", "callback-requested"],
   "isCallTransferred": false,
   "overallSentiment": 4,
-  "leadId": "64f3c2a1e4b0d3a5f1c9e271"
+  "leadId": "64f3c2a1e4b0d3a5f1c9e271",
+  "isMachineDetected": false
 }
 ```
 
@@ -378,6 +448,8 @@ The **Call Webhook** is sent when a call ends, and when an outbound call starts.
 | `IsCallTransferred` | `boolean` | Whether the call was transferred to a human agent or external number. |
 | `OverallSentiment` | `int (enum)` | The overall emotional tone detected from the client. See [Sentiment Values](#sentiment-values-v1) below. |
 | `LeadId` | `string` | The unique identifier of the associated lead, if applicable. Otherwise `null`. |
+| `EventLogs` | `object[]` | The events of the call, in time order: the actions shown in the call's **Event Log** (API calls, SMS, emails, transfers…). `null` in the webhook sent at the start of a call. See [Event Logs](#event-logs-v1) below. |
+| `IsMachineDetected` | `boolean` | `true` when the call reached a voicemail. Always `false` in the webhook sent at the start of a call. |
 
 <Note>
 V1 includes an additional `RelatedId` field referencing the inbound or outbound entity. This field does not exist in V2.
@@ -386,7 +458,12 @@ V1 includes an additional `RelatedId` field referencing the inbound or outbound 
 <Note>
 - **Transferred calls** send one more Call Webhook. The one sent when Pearl hands the call over has `Status` `InProgress` and `TransferCallDuration` set to `null`. A final webhook follows once the transferred part ends, with the final `Status`, the `TransferCallDuration` and the updated `CreditDebited`.
 - `CreditDebited` only counts the credits charged before the webhook is sent. A later charge, such as an SMS sent by a [Post-Call Action](/pages/postcall), is not included: the [Get Call](/api-reference/v1/call/get-call) endpoint returns the final amount.
+- When your Pearl has [Post-Call Actions](/pages/postcall) (SMS, email, API, Slack), the Call Webhook is sent once they have run, so it lists them in `EventLogs`.
 </Note>
+
+### Event Logs
+
+`EventLogs` holds the same events as V2's `eventLogs`, with every key starting with a capital letter, inside `Details` too: `Type`, `Name`, `Timestamp`, `Time`, `IsSuccess`, `ErrorMessage`, `Details` (`Stage`, `Method`, `Url`, `From`, `To`…). The values and the masking rules are the same: see the **V2 (Latest)** tab.
 
 ### Conversation Statuses
 
@@ -491,7 +568,8 @@ V1 includes an additional `RelatedId` field referencing the inbound or outbound 
   "Tags": ["interested", "callback-requested"],
   "IsCallTransferred": false,
   "OverallSentiment": 4,
-  "LeadId": "64f3c2a1e4b0d3a5f1c9e271"
+  "LeadId": "64f3c2a1e4b0d3a5f1c9e271",
+  "IsMachineDetected": false
 }
 ```
 
@@ -573,6 +651,7 @@ V1 uses `OutboundId` to reference the campaign. V2 replaces this with `pearlId` 
 | **Lead: campaign reference** | `OutboundId` | `pearlId` |
 | **Lead: post-call collected data** | ❌ Not available | ✅ `collectedData` |
 | **Call: entity reference** | `RelatedId` | ❌ Removed |
+| **Call: events** | `EventLogs` | `eventLogs` |
 
 ---
 
@@ -633,6 +712,8 @@ If your endpoint is behind a firewall, allow the NLPearl IP addresses listed in 
 Every webhook sent for a call appears in the **Event Log** of that call's details. Each **Call Webhook** or **Lead Webhook** event shows the endpoint URL, the number of attempts, and the final status code, or **Not sent** when the delivery could not leave (for example, when its credential was deleted).
 
 Expand the event to see the attempt that settled the delivery: its time, the request with its status code and response time, and the error and response returned by your server, if any. Use it to check that your endpoint received the data, or to find out why it did not.
+
+The other events of this Event Log are the ones the Call Webhook sends in `eventLogs`. The API's [Get Call](/api-reference/v2/call/get-call) returns them too, once the call has ended: while it is running, its `eventLogs` is empty. Get Call always masks the personal values masked in the call, whatever **Send masked payloads** says.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/webhooks-delivery.png" alt="Call Webhook event expanded in a conversation's Event Log, with its attempt, status code and error" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/webhooks-delivery.png" alt="Call Webhook event expanded in a conversation's Event Log, with its attempt, status code and error" className="rounded-[14px]" /></Frame></div>

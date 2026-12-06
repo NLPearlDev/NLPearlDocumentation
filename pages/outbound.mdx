@@ -227,6 +227,7 @@ Replace personal details with `****` in everything that is kept after the call. 
 | **PII detection** | **Auto** (default) lets the AI decide what is personal information, such as names, phone numbers, or card numbers. **Manual** masks only the variables you pick, the same way on every call. |
 | **Variables to mask** | *Manual only.* The variables whose values are masked. Their values are replaced with `****` wherever they appear, including inside other variables. With no variable selected, nothing is masked (a warning tells you so). |
 | **Mask personal details in** | Where masking applies: **Transcript**, **Summary**, **Variables**, **Action logs**, and **Leads** (all checked by default, at least one stays checked). Unchecked parts keep the original values. In Manual mode, this setting reads **Mask the variables in**. |
+| **API keys** | In the same list, after **Action logs**. Checked (default): the API rows of the call's action logs show `***` instead of your API keys, tokens, and authorization headers. Uncheck it to show them as sent, on the calls made after you save. The API calls themselves always send your real keys. |
 | **Send masked payloads** | **On**: webhooks and post-call actions receive the masked values (`****`). **Off** (default): they receive the original values. |
 
 <Info>
@@ -315,6 +316,8 @@ Under **Callback window**, choose when callbacks can be booked: **Calling hours*
 
 When Pearl reaches voicemail, she can leave a **personalized message** (optional, up to **500 characters**) using variables like the lead's first name, for a more human interaction even when the lead doesn't pick up.
 
+Pearl listens for a voicemail greeting at the start of each outbound call (inbound calls are never treated as voicemail), even one that starts with the person's name: *"Hi, this is Dana with Acme. Leave me a message."* When you've set a message, if the lead picks up during their greeting or while Pearl leaves your message, for example with *"Hello?"*, Pearl stops the message and goes on with the call. A call that reached a voicemail has `isMachineDetected` set to `true` in the [Call Webhook](/pages/webhooks) and in Get Call.
+
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/outbound-voicemail-drop.png" alt="The Voicemail Drop (Optional) field" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/outbound-voicemail-drop.png" alt="The Voicemail Drop (Optional) field" className="rounded-[14px]" /></Frame></div>
 
@@ -354,7 +357,7 @@ Pearl recognizes the screening prompt and answers it: she says who is calling an
 A screened call is not a voicemail or an IVR menu, so [Voicemail Drop](#voicemail-drop) and [IVR Bypass](#ivr-bypass) don't apply to it.
 
 <Note>
-The phone's assistant speaks in the phone's own language. Pearl recognizes its prompt in **English**, **French** and **German**.
+The phone's assistant speaks in the phone's own language. Pearl recognizes its prompt in **English**, **French**, **German** and **Spanish**.
 </Note>
 
 ---
@@ -565,4 +568,3 @@ Click a lead to open its details panel. Use the arrows or **↑/↓** keys to mo
 >
   See everything captured after a call: outcome, transcript, summary, and collected data.
 </Card>
-

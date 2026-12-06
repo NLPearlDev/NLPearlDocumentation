@@ -34,7 +34,7 @@ iconType: "light"
 
 ## What is Pearl Text?
 
-Pearl Text lets you create AI text agents that handle written conversations with your customers over [SMS](/pages/text/channels/sms), [WhatsApp](/pages/text/channels/whatsapp), [Telegram](/pages/text/channels/telegram), Glassix, or your own messaging system through the [Generic](/pages/text/channels/generic) channel. Deploy them on inbound channels to respond instantly, or launch outbound messaging to reach customers proactively - with the same reasoning, actions, and post-conversation data that power Pearl Voice.
+Pearl Text lets you create AI text agents that handle written conversations with your customers over [SMS](/pages/text/channels/sms), [WhatsApp](/pages/text/channels/whatsapp), [Telegram](/pages/text/channels/telegram), Glassix, a chat widget on your website through the [Web](/pages/text/channels/web) channel, or your own messaging system through the [Generic](/pages/text/channels/generic) channel. Deploy them on inbound channels to respond instantly, or launch outbound messaging to reach customers proactively - with the same reasoning, actions, and post-conversation data that power Pearl Voice.
 
 Pearl Text isn't just another chatbot: it understands context, follows your business rules, connects to your tools, triggers real actions, and hands off to a human when needed.
 
@@ -55,7 +55,7 @@ Pearl Text and [Pearl Voice](/pages/pearl_voice) run on the same platform: the s
     Use [PearlVibe](/pages/pearl_vibe) - the same builder as Pearl Voice - to define your agent's personality, knowledge base, conversation logic, and connected actions from a single prompt-driven interface.
   </Step>
   <Step title="Connect your channels" icon="comments">
-    Deploy your agent on [inbound](/pages/text/inbound) channels to answer messages instantly, or launch [outbound](/pages/text/outbound) campaigns to reach customers over [SMS](/pages/text/channels/sms), [WhatsApp](/pages/text/channels/whatsapp), [Telegram](/pages/text/channels/telegram), Glassix, or the [Generic](/pages/text/channels/generic) channel.
+    Deploy your agent on [inbound](/pages/text/inbound) channels, such as a [Web](/pages/text/channels/web) chat on your site, to answer messages instantly, or launch [outbound](/pages/text/outbound) campaigns to reach customers over [SMS](/pages/text/channels/sms), [WhatsApp](/pages/text/channels/whatsapp), [Telegram](/pages/text/channels/telegram), Glassix, or the [Generic](/pages/text/channels/generic) channel.
   </Step>
   <Step title="Monitor and optimize" icon="chart-mixed">
     Review [Post-Chat](/pages/text/postchat) summaries, transcripts, and extracted variables for every conversation, then iterate on your agent's behavior.
@@ -108,13 +108,27 @@ See [Pearl Model](/pages/text/agent_customization#pearl-model) to change it.
 
 ## Images, voice notes, and documents
 
-Customers can send more than text. Pearl reads what they attach, on every channel, up to **20 MB** per file. There's nothing to switch on: an attachment is billed only when a customer sends one.
+Customers can send more than text. Pearl reads what they attach, up to **20 MB** per file. An attachment is billed only when a customer sends one.
 
 | Attachment | Formats | Billed as |
 |---|---|---|
 | **Images** — screenshots, photos, scans | JPG, PNG, WEBP, GIF | **Vision**, per image |
 | **Voice notes and audio messages** | OGG, MP3, M4A, WAV, WEBM | **Audio input**, per started minute |
 | **Documents** | PDF, TXT, DOCX | Per 50,000 characters read |
+
+### Media settings
+
+Each channel has two media settings. Set them when you connect a Web, Generic, or Glassix channel, or later from the channel's **Manage** menu in **Settings → Text Channels** (for WhatsApp and Telegram, only there):
+
+| Setting | Options |
+|---|---|
+| **Voice notes** | **Off**: voice notes are not listened to, and Pearl says it couldn't get them. **Receive only**: Pearl listens to voice notes and answers in writing. **Receive and reply**: Pearl listens to voice notes and answers them with a voice note. |
+| **Files** | **On**: Pearl reads pictures and documents. **Off**: Pearl says it couldn't open them. |
+
+- A channel you connect now starts with **Receive and reply** and **Files** off. A channel connected before keeps working as it did: it listens to voice notes and reads files, without voice replies.
+- An SMS channel always listens to voice notes and reads files, and never replies by voice.
+- A **voice reply** is spoken with the voice of your Pearl's agent for the language it answers in (see [Agent Names, Languages & Voices](/pages/text/agent_customization#agent-name)), and costs the same as a text message. A reply longer than 1,500 characters, or in a language with no voice, goes out as text. Customers can ask for text only, or for voice replies, at any time.
+- An attachment Pearl doesn't take (turned off, too large, or of an unsupported kind) uses no credits.
 
 ---
 

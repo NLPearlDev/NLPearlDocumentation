@@ -203,6 +203,7 @@ Replace personal details with `****` in everything that is kept after the call. 
 | **PII detection** | **Auto** (default) lets the AI decide what is personal information, such as names, phone numbers, or card numbers. **Manual** masks only the variables you pick, the same way on every call. |
 | **Variables to mask** | *Manual only.* The variables whose values are masked. Their values are replaced with `****` wherever they appear, including inside other variables. With no variable selected, nothing is masked (a warning tells you so). |
 | **Mask personal details in** | Where masking applies: **Transcript**, **Summary**, **Variables**, and **Action logs** (all checked by default, at least one stays checked). Unchecked parts keep the original values. In Manual mode, this setting reads **Mask the variables in**. |
+| **API keys** | In the same list, after **Action logs**. Checked (default): the API rows of the call's action logs show `***` instead of your API keys, tokens, and authorization headers. Uncheck it to show them as sent, on the calls made after you save. The API calls themselves always send your real keys. |
 | **Send masked payloads** | **On**: webhooks and post-call actions receive the masked values (`****`). **Off** (default): they receive the original values. |
 
 <Info>

@@ -73,7 +73,7 @@ Outbound campaigns can run on **WhatsApp**, **SMS**, and your own system through
 </Warning>
 
 <Note>
-Telegram can't start conversations: a Telegram bot can only answer users who message it first, so Telegram is available for inbound only. On an outbound Pearl, Telegram channels are greyed out in the **Text Channel** list.
+Telegram can't start conversations: a Telegram bot can only answer users who message it first, so Telegram is available for inbound only. On an outbound Pearl, Telegram channels are greyed out in the **Text Channel** list. The same goes for [Web](/pages/text/channels/web) channels: a chat widget only answers the visitors who open it.
 </Note>
 
 ---
@@ -109,6 +109,7 @@ Replace personal details with `****` in everything that is kept after the conver
 | **PII detection** | **Auto** (default) lets the AI decide what is personal information, such as names, phone numbers, or card numbers. **Manual** masks only the variables you pick, the same way in every conversation. |
 | **Variables to mask** | *Manual only.* The variables whose values are masked. Their values are replaced with `****` wherever they appear, including inside other variables. With no variable selected, nothing is masked (a warning tells you so). |
 | **Mask personal details in** | Where masking applies: **Transcript**, **Summary**, **Variables**, **Action logs**, and **Leads** (all checked by default, at least one stays checked). Unchecked parts keep the original values. In Manual mode, this setting reads **Mask the variables in**. |
+| **API keys** | In the same list, after **Action logs**. Checked (default): the API rows of the conversation's action logs show `***` instead of your API keys, tokens, and authorization headers. Uncheck it to show them as sent, on the conversations that end after you save. The API calls themselves always send your real keys. |
 | **Send masked payloads** | **On**: webhooks and post-chat actions receive the masked values (`****`). **Off** (default): they receive the original values. |
 
 <Info>

@@ -98,6 +98,18 @@ Once the text extracted from your files passes **100,000 characters**, a usage g
 Pearl uses the **text extracted** from your `.pdf`, `.docx`, and `.txt` files. Standalone image files can't be uploaded, so make sure anything Pearl needs to answer with exists as text in the document.
 </Warning>
 
+### Manage files through the API
+
+You can also add, download, and remove the files of a published Pearl with the API: [Add Knowledge Base File](/api-reference/v2/pearlFlow/add-knowledge-base-file), [Download Knowledge Base File](/api-reference/v2/pearlFlow/download-knowledge-base-file), and [Delete Knowledge Base File](/api-reference/v2/pearlFlow/delete-knowledge-base-file). [Get Pearl Settings](/api-reference/v2/pearlFlow/get-pearl-flow) lists the files in `knowledgeBaseFiles`.
+
+- The same formats and limits apply.
+- A new file is indexed in the background: it shows in `knowledgeBaseFiles`, and Pearl uses it, once indexed, usually within a minute.
+- The files go to the Pearl's published version. Updating the Pearl through the API keeps them.
+
+<Warning>
+If you publish a draft from the editor after adding files through the API, the draft's file list replaces them: the files added through the API are removed.
+</Warning>
+
 ---
 
 ## Memory

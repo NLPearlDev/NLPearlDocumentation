@@ -207,7 +207,8 @@ A toggle at the top of the right-hand column switches between the **Transcript**
 **Transcript** — a full text version of the conversation between the customer and Pearl. Events show up inline as compact rows: click one to open it in the Event Log. Dividers separate **Pre-chat events**, the conversation (**In-chat**), and **Post-chat events** when there are any. Useful for reviewing the interaction, auditing, and training.
 
 - **Delivery status**: each message shows its delivery state — **Pending**, **Sent**, or **Failed** — with a matching icon.
-- **Attachments**: messages can include attachments (images, files) shared during the conversation.
+- **Attachments**: messages can include attachments (images, files) shared during the conversation. An attachment Pearl didn't get shows as a line that says why, such as *Voice note not received: voice notes are off on this channel*, or *Picture not received: it is too large* (see [Media settings](/pages/text/pearl_text#media-settings)). A reply Pearl sent as a voice note shows its audio under the text.
+- **Voice calls**: on a [Web](/pages/text/channels/web) chat with [Voice Calls](/pages/text/agent_customization#voice-calls), each call shows in its place in the transcript: *Voice call started* with the time, the lines said on the call, then *Voice call ended* with its length, followed by the call's recording. Click the time of a line to play the call from there. A call still running shows *Voice call in progress*, and the view updates once it ends.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/post-chat-transcript.png" alt="The Transcript of a conversation" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/post-chat-transcript.png" alt="The Transcript of a conversation" className="rounded-[14px]" /></Frame></div>
@@ -270,6 +271,12 @@ A takeover is a **manual** action you trigger from this view. It's different fro
     <div className="hidden dark:block"><Frame><img src="/images/dark_mode/post-chat-agent.png" alt="The agent composer, Reply as agent, with Hand back" className="rounded-[14px]" /></Frame></div>
   </Step>
 </Steps>
+
+Your messages go out at once, without waiting for your Pearl's reply rate.
+
+<Warning>
+If the chat is in a [voice call](/pages/text/agent_customization#voice-calls) when you click **Take over**, a confirmation asks first: taking over ends the call, and the conversation continues with you in the chat. Click **Take Over and End Call** to go on. While you're in control, the visitor can't start a new call.
+</Warning>
 
 <Note>
 A takeover does **not** close the conversation. Pearl simply stops responding so the human agent can reply, and everything stays logged in the post-chat for full traceability. To end the conversation, use the **✕** next to the status badge (see [Conversation Status](#conversation-status)).
