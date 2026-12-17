@@ -19,10 +19,6 @@
   "fonts": {
     "family": "Roboto"
   },
-  "banner": {
-    "content": "🎙️ Pearl TTS is now live! [Turn text into speech](/pages/voice_studio) and clone your own voice in Voice Studio.",
-    "dismissible": true
-  },
   "topbarLinks": [
     {
       "name": "Support",
