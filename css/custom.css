@@ -123,3 +123,160 @@ details.accordion p[data-component-part="accordion-title"] {
   filter: invert(1);
 }
 
+/* White logos used as tab or card icons (Pearl, Custom VoIP): darkened on the light theme. */
+:root:not([class~="dark"]) [data-component-part="tab-button"] img[src*="-white.png"],
+:root:not([class~="dark"]) [data-component-part="card-icon"] img[src*="-white.png"] {
+  filter: invert(1);
+}
+
+/* Node guide cards on the Welcome page: tighter padding, one line of text. */
+.node-guides [data-component-part="card-content-container"] {
+  padding: 14px 18px;
+}
+
+.node-guides [data-component-part="card-content"] {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Welcome page cover framed like the cards. */
+.cover-frame img {
+  border: 1px solid rgb(3 7 18 / 0.1);
+  border-radius: 16px !important;
+}
+
+:root[class~="dark"] .cover-frame img {
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+/* Welcome page key terms: a definition list framed like the cards. */
+.key-terms {
+  margin: 1.25rem 0;
+  padding: 6px 20px 4px;
+  border: 1px solid rgb(3 7 18 / 0.1);
+  border-radius: 16px;
+}
+
+.key-terms-title {
+  padding: 10px 0;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.key-terms-list {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+}
+
+.key-terms-term,
+.key-terms-def {
+  padding: 12px 0;
+  border-top: 1px solid rgb(3 7 18 / 0.08);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.key-terms-term {
+  font-weight: 600;
+  color: rgb(31 41 55);
+}
+
+:root[class~="dark"] .key-terms {
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+:root[class~="dark"] .key-terms-term,
+:root[class~="dark"] .key-terms-def {
+  border-top-color: rgb(255 255 255 / 0.07);
+}
+
+:root[class~="dark"] .key-terms-term {
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .key-terms-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .key-terms-term {
+    padding-bottom: 2px;
+  }
+
+  .key-terms-def {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+/* Tabs framed like a card. */
+.tabs-frame {
+  margin: 1.25rem 0;
+  padding: 4px 20px 6px;
+  border: 1px solid rgb(3 7 18 / 0.1);
+  border-radius: 16px;
+}
+
+:root[class~="dark"] .tabs-frame {
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+/* Diagram framed like a card. */
+.diagram-frame {
+  margin: 1.25rem 0;
+  padding: 20px 16px;
+  border: 1px solid rgb(3 7 18 / 0.1);
+  border-radius: 16px;
+}
+
+:root[class~="dark"] .diagram-frame {
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+/* Diagram nodes: rounded, neutral fill and soft lines (Mermaid's own colors need !important). */
+.diagram-frame .node rect {
+  rx: 10px;
+  ry: 10px;
+}
+
+.diagram-frame .node rect,
+.diagram-frame .node path {
+  fill: #f4f4f3 !important;
+  stroke: rgb(3 7 18 / 0.14) !important;
+}
+
+.diagram-frame .nodeLabel {
+  color: #3f3f3e !important;
+}
+
+.diagram-frame .flowchart-link {
+  stroke: #a3a3a3 !important;
+  stroke-width: 1.5px !important;
+  stroke-linecap: round;
+}
+
+.diagram-frame marker path {
+  fill: #a3a3a3 !important;
+  stroke: #a3a3a3 !important;
+}
+
+:root[class~="dark"] .diagram-frame .node rect,
+:root[class~="dark"] .diagram-frame .node path {
+  fill: #121212 !important;
+  stroke: rgb(255 255 255 / 0.2) !important;
+}
+
+:root[class~="dark"] .diagram-frame .nodeLabel {
+  color: #d4d4d4 !important;
+}
+
+:root[class~="dark"] .diagram-frame .flowchart-link {
+  stroke: #8f8f8f !important;
+}
+
+:root[class~="dark"] .diagram-frame marker path {
+  fill: #8f8f8f !important;
+  stroke: #8f8f8f !important;
+}
+

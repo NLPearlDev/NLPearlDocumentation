@@ -1,7 +1,7 @@
 ---
 title: "Getting Started"
 sidebarTitle: "Quick Start"
-description: "Go from sign-up to your first live AI agent in minutes."
+description: "Sign up, then build your first voice or text agent, or generate your first speech with Pearl TTS."
 icon: "rocket"
 iconType: "light"
 ---
@@ -15,45 +15,69 @@ iconType: "light"
   style={{ width: '100%', aspectRatio: '16/9', borderRadius: '0.5rem' }}
 ></iframe>
 
-This guide walks you through the full path: create an account, build your first agent, test it, and go live.
+NLPearl brings three products together on one platform and one account. Pick what you want to build. Every path starts with your account.
 
-<Note>
-This guide focuses on building a **voice agent**. The flow is the same for **text agents** - you just connect your messaging channels (SMS, WhatsApp, Telegram, or your own chat) instead of a phone number. See [Pearl Text](/pages/text/pearl_text) to get started with text.
-</Note>
+<CardGroup cols={3}>
+
+<Card title="Pearl Voice" icon="phone-volume" href="#2-build-your-agent">
+  AI voice agents that answer and place phone calls. Follow steps 1 to 5.
+</Card>
+
+<Card title="Pearl Text" icon="messages" href="#2-build-your-agent">
+  AI text agents on SMS, WhatsApp, Telegram, your website, or your own system. Follow steps 1 to 5.
+</Card>
+
+<Card title="Pearl TTS" icon="microphone-lines" href="#generate-speech-with-pearl-tts">
+  Lifelike speech from text, and voices cloned from a short recording. Sign up, then jump to Pearl TTS.
+</Card>
+
+</CardGroup>
 
 ---
 
 ## 1. Sign Up
 
-Create your account at [platform.nlpearl.ai](https://platform.nlpearl.ai), with **Continue with Google** or your work email (personal addresses like Gmail or Outlook aren't accepted). You'll get complimentary minutes to test calls - no subscription or credit card required to start.
+Create your free account at [platform.nlpearl.ai](https://platform.nlpearl.ai) with **Continue with Google** or **Continue with Email**. Use your work email: personal addresses like Gmail or Outlook aren't accepted. No credit card is required.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/getting-started-signup.png" alt="The NLPearl sign-up screen" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/getting-started-signup.png" alt="The NLPearl sign-up screen" className="rounded-[14px]" /></Frame></div>
 
+1. **Verify your account**: confirm your email, then your phone number, by SMS or by call.
+2. **Meet Pearl**: our AI assistant welcomes you with a few questions about you, your company, and what you want to start with. It adds free credits to your workspace and gives you a **Starter prompt** written for your business: click **Copy prompt** to use it in the next step.
+3. Click **Create Pearl** to land on **Home**.
+
 <Info>
-During the trial phase, you can create agents and run test calls. To unlock full inbound and outbound campaigns, you'll need to [subscribe to a plan](https://nlpearl.ai/pricing).
+Your free credits let you build agents and run test calls and test chats. To put a Pearl live, connect a text channel, or buy an NLPearl number, [subscribe to a plan](https://nlpearl.ai/pricing).
 </Info>
 
 ---
 
-## 2. Create Your Agent with PearlVibe
+## 2. Build Your Agent
 
-PearlVibe is how you build your AI agents - voice or text. Describe what you need in a single prompt - PearlVibe generates the agent's personality, conversation flow, knowledge base, and connected actions.
+Voice and text agents are both built with PearlVibe, your AI agent engineer. Describe what you need in a single prompt: PearlVibe generates the agent's personality, conversation flow, knowledge base, and connected actions.
 
-<div className="block dark:hidden"><Frame><img src="/images/light_mode/getting-started-dashboard.png" alt="The NLPearl home page with the PearlVibe chat" className="rounded-[14px]" /></Frame></div>
-<div className="hidden dark:block"><Frame><img src="/images/dark_mode/getting-started-dashboard.png" alt="The NLPearl home page with the PearlVibe chat" className="rounded-[14px]" /></Frame></div>
+<div className="block dark:hidden"><Frame><img src="/images/light_mode/getting-started-dashboard.png" alt="The Home page with the PearlVibe chat and the Pearl Voice and Pearl Text switch" className="rounded-[14px]" /></Frame></div>
+<div className="hidden dark:block"><Frame><img src="/images/dark_mode/getting-started-dashboard.png" alt="The Home page with the PearlVibe chat and the Pearl Voice and Pearl Text switch" className="rounded-[14px]" /></Frame></div>
 
 <Steps>
 
-<Step title="Write your prompt">
-  When you land on the platform, the PearlVibe chat is right in front of you. Describe what your agent should do - be specific about the tone, language, and actions you need. Here are a few examples you can use as a starting point:
+<Step title="Choose the type of agent">
+  On **Home**, below the chat box, pick **Pearl Voice** for an agent that handles phone calls, or **Pearl Text** for an agent that messages your customers. **Pearl Voice** is selected by default.
+</Step>
+
+<Step title="Describe your agent">
+  Paste your Starter prompt, or write your own: what the agent should do, whether it answers your customers (inbound) or reaches out to them (outbound), its tone, its languages, and the actions it needs. Then send it. You can also attach a file, let **Enhance Prompt** improve your text, or dictate it. The examples below are a good starting point.
 </Step>
 
 <Step title="Review and refine">
-  PearlVibe generates a complete agent configuration. Review the conversation flow, variables, and actions. Adjust anything that needs fine-tuning.
+  PearlVibe creates your Pearl as a draft and opens it in the editor: conversation flow, variables, and actions. Keep chatting with Pearl to change anything, or open a node to edit it by hand.
 </Step>
 
 </Steps>
+
+<Tabs>
+
+<Tab title="Voice agent examples">
 
 <AccordionGroup>
 
@@ -243,6 +267,90 @@ to avoid interviewer bias. Support English and Spanish.
 
 </AccordionGroup>
 
+</Tab>
+
+<Tab title="Text agent examples">
+
+<AccordionGroup>
+
+<Accordion title="E-commerce - Customer Support" icon="bag-shopping">
+```text
+Create an inbound AI text agent for an online fashion store.
+The agent should answer customers on WhatsApp and on the chat
+widget of our website: track orders from the order number,
+explain the return and exchange policy, and start a return
+when the customer asks. Answer product questions from our
+knowledge base. If the customer is upset or asks for a refund
+over $200, hand the conversation off to a human agent.
+Friendly, concise tone. Reply in the customer's language.
+```
+</Accordion>
+
+<Accordion title="Restaurants - Table Reservations" icon="utensils">
+```text
+Create an inbound AI text agent for a restaurant.
+The agent should take table reservations on WhatsApp:
+collect the guest's name, the date, the time, and the number
+of guests, check availability through our booking API, and
+confirm the reservation. Answer questions about the menu,
+opening hours, allergens, and parking. Send a confirmation
+email after every booking. Warm and welcoming tone.
+```
+</Accordion>
+
+<Accordion title="Healthcare - Appointment Reminders" icon="calendar-check">
+```text
+Create an outbound AI text agent for a dental clinic.
+The agent should message patients by SMS the day before their
+appointment, remind them of the date and time, and ask them
+to confirm. If the patient can't come, offer the next available
+slots and reschedule the appointment through our API.
+Collect the confirmation status as a variable.
+Polite, short messages.
+```
+</Accordion>
+
+<Accordion title="Real Estate - Website Lead Qualification" icon="building">
+```text
+Create an inbound AI text agent for a real estate agency's website.
+The agent should chat with visitors, find out whether they want
+to buy or rent, their budget, preferred neighborhoods, and timeline,
+and collect their name, email, and phone number. Score each lead
+as hot, warm, or cold. For hot leads, book a viewing and hand
+the conversation off to an agent. Professional, helpful tone.
+```
+</Accordion>
+
+<Accordion title="Software - Technical Support" icon="laptop-code">
+```text
+Create an inbound AI text agent for a software company.
+The agent should answer customers on the chat widget of our
+help center: answer how-to questions from our documentation,
+troubleshoot common issues step by step, and look up the
+customer's account status through our API. If the issue isn't
+solved after troubleshooting, create a support ticket through
+our API and email the ticket number to the customer.
+Clear, patient tone.
+```
+</Accordion>
+
+<Accordion title="Utilities - Payment Reminders" icon="money-bill-wave">
+```text
+Create an outbound AI text agent for a utility company.
+The agent should message customers with an overdue bill on
+WhatsApp, tell them the amount due and the due date, and send
+them the payment link. If the customer asks for a payment plan,
+collect their preferred schedule and hand the conversation off
+to the billing team. Respectful, never pushy.
+```
+</Accordion>
+
+</AccordionGroup>
+
+</Tab>
+
+</Tabs>
+
 <Card title="PearlVibe Documentation" icon="wand-magic-sparkles" href="/pages/pearl_vibe">
   Full guide on creating and customizing agents with PearlVibe.
 </Card>
@@ -251,73 +359,166 @@ to avoid interviewer bias. Support English and Spanish.
 
 ## 3. Test Your Agent
 
-Once your agent is ready, click **Test Call** at the top of your Pearl's page to call it from the platform: hear how it sounds, verify the conversation flow, and confirm that actions (API calls, transfers, emails) fire correctly. For a text agent, click **Test Chat**.
+Test your agent before it talks to real customers. At the top of the editor, or on your Pearl's page, click:
+
+- **Test Call** for a voice agent: talk to it from your browser, or have it call your phone. Hear how it sounds, follow the conversation flow, and check that its actions (API calls, transfers, emails, SMS) fire correctly.
+- **Test Chat** for a text agent: enter your phone number and click **Start chat** to message it the way your customers will.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/getting-started-test-call.png" alt="The Test Call window opened from a Pearl's page" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/getting-started-test-call.png" alt="The Test Call window opened from a Pearl's page" className="rounded-[14px]" /></Frame></div>
 
+Then refine what your tests reveal:
+
+- **Adjust the conversation flow** - refine how the agent responds to edge cases or unexpected inputs.
+- **Configure variables** - make sure data collection (names, emails, IDs) works as expected. See [Variables](/pages/variables).
+- **Set up actions** - connect API calls, emails, SMS, call transfers, or hand-offs to a human. See [API Node](/pages/api_action) and [Hand-Off Node](/pages/text/handoff_action).
+
 <Tip>
-Use your complimentary minutes for testing. Iterate on the prompt, variables, and actions until the agent handles your scenarios cleanly.
+Test calls and test chats use your credits, starting with your free ones. Iterate on the prompt, variables, and actions until the agent handles your scenarios cleanly.
 </Tip>
 
 ---
 
-## 4. Tweak and Optimize
+## 4. Publish Your Agent
 
-Based on your test calls:
+When you're satisfied, click **Publish** at the top right of the editor (it names the version, for example **Publish v1**) and confirm. If it reads **Errors & Tasks** instead, fix the items it lists first.
 
-- **Adjust the conversation flow** - refine how the agent responds to edge cases or unexpected inputs.
-- **Configure variables** - make sure data collection (names, emails, IDs) works as expected. See [Variables](/pages/variables).
-- **Set up actions** - connect API calls, call transfers, email or SMS triggers. See [API Node](/pages/api_action).
+Live conversations use the published version: the changes you make afterwards stay in a new draft version until you publish it. See [PearlVibe](/pages/pearl_vibe).
 
 ---
 
-## 5. Publish Your Agent
+## 5. Go Live
 
-When you're satisfied with the agent's performance, click **Publish**. Live calls use the published version: the changes you make afterwards stay in your draft until you publish again. See [PearlVibe](/pages/pearl_vibe).
+A published Pearl goes live once it has a way to reach your customers: a **phone number** for a voice agent, a **text channel** for a text agent. Going live requires a [subscription plan](https://nlpearl.ai/pricing).
+
+<Tabs>
+
+<Tab title="Voice agent">
+
+<Steps>
+
+<Step title="Add a phone number">
+  Go to **Settings → Phone Numbers** and click **Purchase or Connect**: buy an NLPearl number, connect your Twilio account, or bring your own VoIP provider. See [Phone Numbers](/pages/phone_overview).
+</Step>
+
+<Step title="Assign it to your Pearl">
+  On your Pearl's page, click **Settings** and pick the number in **Phone Number**.
+</Step>
+
+<Step title="Switch your Pearl to Live">
+  At the top of your Pearl's page, switch it from **Paused** to **Live**.
+</Step>
+
+</Steps>
+
+- **Inbound** - callers who dial your number reach your agent. See [Inbound](/pages/inbound).
+- **Outbound** - add your leads and your agent calls them. See [Outbound](/pages/outbound).
+
+</Tab>
+
+<Tab title="Text agent">
+
+<Steps>
+
+<Step title="Connect a text channel">
+  Go to **Settings → Text Channels** and click **Connect Channel**: [SMS](/pages/text/channels/sms), [WhatsApp](/pages/text/channels/whatsapp), [Telegram](/pages/text/channels/telegram), Glassix, [Web](/pages/text/channels/web) for a chat widget on your website, or [Generic](/pages/text/channels/generic) for your own messaging system.
+</Step>
+
+<Step title="Assign it to your Pearl">
+  On your Pearl's page, click **Settings** and pick the channel in **Text Channel**.
+</Step>
+
+<Step title="Switch your Pearl to Live">
+  At the top of your Pearl's page, switch it from **Paused** to **Live**.
+</Step>
+
+</Steps>
+
+- **Inbound** - customers who message your channel reach your agent. See [Inbound](/pages/text/inbound).
+- **Outbound** - add your leads and your agent starts the conversation on WhatsApp, SMS, or your Generic channel. See [Outbound](/pages/text/outbound).
+
+</Tab>
+
+</Tabs>
+
+<Tip>
+If you switch a Pearl to **Live** before it has a number or a channel, NLPearl asks you to pick one.
+</Tip>
+
+Follow every conversation from your Pearl's page: the **Calls** tab (**Chats** for a text agent) holds each conversation's transcript, summary, and collected data, and **Analytics** tracks your agent's performance. See [Post-Call](/pages/postcall), [Post-Chat](/pages/text/postchat), and [Call Analytics](/pages/analytics).
 
 ---
 
-## 6. Connect a Phone Number
+## Generate Speech with Pearl TTS
 
-Assign a phone number to your agent: on its page, click **Settings**, then pick the number in **Phone Number**. All plans include at least one US number. You can buy more NLPearl numbers, or connect your own Twilio or VoIP numbers, from **Settings → Phone Numbers**. See [Phone Numbers](/pages/phone_overview).
+Pearl TTS turns text into lifelike speech with **Pearl TTS v2**, our most human-like text-to-speech model, with ultra-low latency. Use it in Voice Studio, or from your own application through the API.
 
-<Note>
-Building a text agent instead? Connect your messaging channels (SMS, WhatsApp, Telegram, or your own chat) rather than a phone number. See [Pearl Text](/pages/text/pearl_text).
-</Note>
+<div className="block dark:hidden"><Frame><img src="/images/light_mode/voice-studio-overview.png" alt="The Text to Speech page, with the draft, the voice settings and the generations" className="rounded-[14px]" /></Frame></div>
+<div className="hidden dark:block"><Frame><img src="/images/dark_mode/voice-studio-overview.png" alt="The Text to Speech page, with the draft, the voice settings and the generations" className="rounded-[14px]" /></Frame></div>
 
----
+<Steps>
 
-## 7. Go Live
+<Step title="Open Voice Studio">
+  Click **Voice Studio** in the left sidebar. The **Text to Speech** page opens: you write on the left, choose and adjust the voice on the right, and your takes are listed below.
+</Step>
 
-Launch your campaign:
+<Step title="Choose a voice">
+  Click the current voice at the top of the settings to open the voice library. A voice is a speaker in a given language, so picking a voice also picks the language it speaks.
+</Step>
 
-- **Inbound** - Route incoming calls to your agent. See [Inbound](/pages/inbound).
-- **Outbound** - Upload contacts and let your agent initiate calls. See [Outbound](/pages/outbound).
+<Step title="Write and generate">
+  Type your text, up to 4,000 characters, or start from one of the suggested lines. Type `@` to add a laugh or a breath. Click **Generate speech**: playback starts as soon as the first audio is ready, and you can download every take.
+</Step>
 
-Monitor performance in real time from the [Call Analytics](/pages/analytics) dashboard.
+<Step title="Clone your own voice (optional)">
+  In the voice library, click **Clone a voice**. Record or upload 5 to 60 seconds of clear speech, describe the speaker, confirm that you have permission to clone this voice, and save it to **My voices**. See [Cloning a voice](/pages/voice_studio#cloning-a-voice).
+</Step>
+
+</Steps>
+
+The voices you save in **My voices** can also speak for your agents. See [Using your voices in a Pearl](/pages/voice_studio#using-your-voices-in-a-pearl).
+
+<Info>
+Voice Studio requires the **TTS** permission (*Access Voice Studio - clone voices and generate speech*). See [Users & Workspaces](/pages/users_workspaces).
+</Info>
+
+To generate speech from your own application, use the Speech API with your API key and the **Voice ID** shown in Voice Studio's settings:
+
+<CardGroup cols={3}>
+
+<Card title="Text to Speech" icon="waveform" href="/api-reference/v2/speech/text-to-speech">
+  Get the whole audio clip in one response.
+</Card>
+
+<Card title="Streaming" icon="wave-pulse" href="/api-reference/v2/speech/text-to-speech-stream">
+  Stream the audio as it is generated.
+</Card>
+
+<Card title="Clone a Voice" icon="clone" href="/api-reference/v2/speech/clone-voice">
+  Create a private voice from a recording.
+</Card>
+
+</CardGroup>
 
 ---
 
 ## Billing & Credits
 
-Once you subscribe to a plan, you get access to agents, phone numbers, and call minutes. Each call minute is deducted from your plan's included minutes - once exhausted, your credits are used.
+Credits fund everything you do on NLPearl: calls, messages, and speech. **$1 buys 100 credits.** Your workspace starts with free credits to try the platform. A subscription plan adds credits every billing cycle, includes agents, lets you put your Pearls live, and sets your rates:
+
+| Product | What uses credits |
+|---|---|
+| **Pearl Voice** | Each minute of call, at the rate of the voice model your Pearl uses. |
+| **Pearl Text** | Each message, plus the images, voice notes, and documents your customers send. |
+| **Pearl TTS** | The characters you turn into speech, priced per million characters. |
+
+Each plan card in **Settings → Subscriptions & Payments** shows its rates. To compare plans, see the [pricing page](https://nlpearl.ai/pricing).
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/getting-started-billing.png" alt="Subscription plans in Subscriptions & Payments" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/getting-started-billing.png" alt="Subscription plans in Subscriptions & Payments" className="rounded-[14px]" /></Frame></div>
 
-<CardGroup cols={2}>
-<Card title="Full Access to Activities" icon="check" iconType="light">
-Engage in both inbound and outbound activities with no restrictions.
-</Card>
-
-<Card title="Included Agents & Phone Numbers" icon="check" iconType="light">
-Concurrent agents and at least one US phone number included in every plan.
-</Card>
-</CardGroup>
-
 <Note>
-**Auto Recharge** - We recommend activating [auto-recharge](https://platform.nlpearl.ai/app/settings/subscriptions-payments/credits) to automatically top up your credits when they fall below a threshold, ensuring uninterrupted service.
+**Auto Recharge** - On a paid plan, we recommend activating [auto-recharge](https://platform.nlpearl.ai/app/settings/subscriptions-payments/credits) to automatically top up your credits when they fall below a threshold, ensuring uninterrupted service.
 </Note>
 
 <Warning>
@@ -330,12 +531,20 @@ Concurrent agents and at least one US phone number included in every plan.
 
 <CardGroup cols={2}>
 
-<Card title="PearlVibe" icon="wand-magic-sparkles" href="/pages/pearl_vibe">
-  Deep dive into agent creation and customization.
+<Card title="Pearl Voice" icon="phone-volume" href="/pages/pearl_voice">
+  Everything about voice agents: phone numbers, languages, and campaigns.
 </Card>
 
-<Card title="Call Analytics" icon="chart-mixed" href="/pages/analytics">
-  Track and optimize your agent's performance.
+<Card title="Pearl Text" icon="messages" href="/pages/text/pearl_text">
+  Everything about text agents: channels, models, and attachments.
+</Card>
+
+<Card title="Voice Studio" icon="microphone-lines" href="/pages/voice_studio">
+  Generate speech, manage your voices, and clone new ones.
+</Card>
+
+<Card title="PearlVibe" icon="wand-magic-sparkles" href="/pages/pearl_vibe">
+  Deep dive into agent creation and customization.
 </Card>
 
 <Card title="Billing & Credits" icon="credit-card" href="/pages/billing">
@@ -344,10 +553,6 @@ Concurrent agents and at least one US phone number included in every plan.
 
 <Card title="API Quick Start" icon="code" href="/api-reference/api_quickstart">
   Integrate NLPearl programmatically via the REST API.
-</Card>
-
-<Card title="Subscription Plans" icon="wallet" href="https://nlpearl.ai/pricing/">
-  Compare plans and choose the best one for your needs.
 </Card>
 
 </CardGroup>
