@@ -1333,6 +1333,53 @@ body {
   letter-spacing: -0.02em;
 }
 
+/* "Voice Pearls only" / "Text Pearls only" next to a node page's title
+   (Noam 21/12): the platform's warning pill (client: ds/pill, md size),
+   amber at 15% under amber text, with the channel's icon. The page's own
+   (.nl-only, at the top of its content) is the same pill; js/page-badge.js
+   copies it into the title, and the page's is then hidden. */
+:is(.nl-only, .nl-only-pill) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background-color: color-mix(in srgb, var(--nl-warning) 15%, transparent);
+  color: var(--nl-warning-fg);
+  font-family: Roboto, -apple-system, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+
+.nl-only-pill {
+  margin-inline-start: 14px;
+  /* Centred on the title's capitals, not on its baseline. */
+  vertical-align: 0.5em;
+}
+
+.nl-only-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background-color: currentColor;
+  -webkit-mask: url("/icons/hugeicons/call-02.svg") center / contain no-repeat;
+  mask: url("/icons/hugeicons/call-02.svg") center / contain no-repeat;
+}
+
+.nl-only-pill[data-only="text"] .nl-only-icon {
+  -webkit-mask-image: url("/icons/hugeicons/message-multiple-01.svg");
+  mask-image: url("/icons/hugeicons/message-multiple-01.svg");
+}
+
+body:has([data-layout-item="page-title"] .nl-only-pill) article .nl-only {
+  display: none;
+}
+
 /* The description under the title: Mintlify stops it at 36rem (576px);
    it runs the width of the text, and no word is left alone on its last
    line. Not `balance`: it shortened every line to even them out, and the

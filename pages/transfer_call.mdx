@@ -1,11 +1,11 @@
 ---
 title: "Transfer Call Node"
-description: "Hand the live call off to another phone number, so your Pearl can bring a human or another line into the conversation. Available on voice Pearls only."
+description: "Hand the live call off to another phone number, so your Pearl can bring a human or another line into the conversation, with an optional briefing first."
 icon: "/icons/hugeicons/call-internal.svg"
 iconType: "light"
 ---
 
-<Callout icon="/icons/hugeicons/call-02.svg" color="#2563EB" iconType="regular">Available on **voice Pearls** only. Text Pearls use the [**Hand-Off**](/pages/text/handoff_action) node to route conversations to a human.</Callout>
+<div className="nl-only" data-only="voice">Voice Pearls only</div>
 
 <div className="block dark:hidden">
   <Frame>
@@ -31,7 +31,7 @@ iconType: "light"
   </Frame>
 </div>
 
-The **Transfer Call** node hands the live call off to another phone number, so your Pearl can bring a human or another line into the conversation.
+The **Transfer Call** node hands the live call off to another phone number, so your Pearl can bring a human or another line into the conversation. On text Pearls, use the [**Hand-Off**](/pages/text/handoff_action) node instead to route conversations to a human.
 
 ## What it does
 
