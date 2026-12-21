@@ -1039,14 +1039,14 @@ body {
 }
 
 /* The description reads as a lead: Familjen, the title's font, regular and
-   italic, in neutral-900, so it stands apart from the Roboto text below.
-   Chosen on 21/12 over a regular Familjen in a brighter grey. */
+   italic, so it stands apart from the Roboto text below; its colour is the
+   reading one, set with the rest of the text further down. Chosen on 21/12
+   over a regular Familjen. */
 [data-layout-item="page-description"],
 [data-layout-item="page-description"] p {
   font-family: "Familjen Grotesk", var(--font-family-headings, sans-serif);
   font-weight: 400;
   font-style: italic;
-  color: var(--nl-ds-neutral-900);
 }
 
 /* Air above the title on a wide screen: Mintlify leaves 32px, less than the
@@ -1102,6 +1102,60 @@ article.folium > h4 {
 article.folium :is([data-component-item="card"], [data-component-item*="accordion"], [data-component-item="docs-table"]) {
   font-size: 15px;
   line-height: 1.6;
+}
+
+/* One colour for every text you read, the website's reading tone
+   (d_website, --texte-lecture): 45% of the text colour into the secondary
+   one, rgb 219 on the dark background, rgb 75 on the light one. Mintlify
+   spread three: 192 for paragraphs and lists, 141 for steps, tables and
+   card text, white for quotes, and the callout's colour inside callouts.
+   Titles, links, bold, code, badges and the callouts' own title and icon
+   keep theirs. */
+:root {
+  --nl-text-reading: color-mix(in srgb, var(--nl-ds-neutral-1000) 45%, #666057);
+}
+
+:root[class~="dark"] {
+  --nl-text-reading: color-mix(in srgb, var(--nl-ds-neutral-1000) 45%, var(--nl-ds-neutral-900));
+}
+
+article.folium,
+[data-layout-item="page-description"],
+[data-layout-item="page-description"] p,
+article.folium :is(
+  [data-component-item="card-description"],
+  [data-component-item="steps-title"],
+  [data-component-item="steps-content"],
+  [data-component-item="docs-table-cell"],
+  [data-component-item="docs-table-header-cell"],
+  [data-component-item="tabs-panel"],
+  [data-component-item="quote-text"],
+  [data-component-item="alert-description"],
+  [data-component-item="accordion-panel-box"],
+  [data-component-item="field-body"],
+  [data-component-item="api-fields"]
+),
+article.folium :is(
+  [data-component-item="card-description"],
+  [data-component-item="steps-content"],
+  [data-component-item="tabs-panel"],
+  [data-component-item="quote-text"],
+  [data-component-item="alert-description"],
+  [data-component-item="accordion-panel-box"],
+  [data-component-item="field-body"],
+  [data-component-item="api-fields"]
+) :is(p, li),
+article.folium > :is(p, ul, ol),
+article.folium [data-component-item="list-item"] {
+  color: var(--nl-text-reading);
+}
+
+/* Everything reads in Regular (400), bold included: Mintlify's 600, and
+   the website's 500 tried on 21/12, looked the same at 18px. A word in
+   bold stands out by its colour alone, the text colour (white in dark)
+   against the reading grey. */
+article.folium :is(strong, b) {
+  font-weight: 400;
 }
 
 [data-layout-item="page-actions"] {
@@ -1233,6 +1287,20 @@ article.folium :is([data-component-item="card"], [data-component-item*="accordio
     max-width: none;
     margin-inline: calc((100% - var(--nl-cover-width)) / 2);
   }
+}
+
+/* After the cover, the page starts the same way everywhere: half the pages
+   had a separator there (116px down to the text), the other half went
+   straight on (29px). The separator goes, and 80px down to the text close
+   the top of the page; above the cover, Mintlify's 48px from the
+   description stay. The separator follows the second twin (dark), the
+   space goes under each twin, of which only one shows. */
+article.folium > div:has(img[src*="-cover."]) + hr {
+  display: none;
+}
+
+article.folium > div:has(img[src*="-cover."]) {
+  margin-bottom: 80px;
 }
 
 /* ==========================================================================
