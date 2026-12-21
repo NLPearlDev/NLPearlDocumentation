@@ -1,7 +1,7 @@
 ---
 title: "Realtime API"
 sidebarTitle: "Overview"
-description: "Talk to your Pearl in real time from your own app or website."
+description: "Talk to your Pearl in real time from your own app or website: open a connection, stream audio in both directions, and handle the events Pearl sends you along the way."
 icon: "waveform-lines"
 iconType: "light"
 ---
@@ -39,9 +39,9 @@ To make your first Realtime API call, you need:
 | `ulaw_8000` (default) | 8 kHz μ-law | Phone quality. The format of Twilio and most phone systems |
 | `pcm_24000` | 24 kHz 16-bit PCM | HD with no codec, at the highest bandwidth |
 
-<Tip>
+<Check>
 **We recommend Opus.** It sounds nearly the same for a fraction of the bandwidth, so calls hold up better on mobile and slow networks.
-</Tip>
+</Check>
 
 ## Connect
 
@@ -109,7 +109,7 @@ The cases you are most likely to meet. [Stream WebSocket](/api-reference/v2/stre
 
 ## Examples
 
-<CardGroup cols={2}>
+<Columns cols={2}>
 
 <Card title="Quickstart" icon="rocket" iconType="light" href="/pages/realtime/quickstart">
   Talk to your Pearl from your terminal, with your microphone.
@@ -119,4 +119,4 @@ The cases you are most likely to meet. [Stream WebSocket](/api-reference/v2/stre
   A web page with the microphone and Pearl's voice.
 </Card>
 
-</CardGroup>
+</Columns>

@@ -1,6 +1,6 @@
 ---
 title: Webhooks
-description: 'Understand the webhook payloads sent by NLPearl.AI for lead and call events in real time.'
+description: "Receive lead and call events from NLPearl in real time on your own server, and understand every payload: its fields, the statuses, the event log, and the transcript."
 icon: "webhook"
 iconType: "light"
 ---
@@ -35,7 +35,7 @@ iconType: "light"
 
 When configuring a Pearl, you can set up webhooks to receive real-time notifications at key moments of the call lifecycle. The webhooks available to you depend on whether your Pearl is configured for **Inbound** or **Outbound** activity.
 
-<CardGroup cols={2}>
+<Columns cols={2}>
   <Card
     title="Inbound Pearl"
     icon="phone-arrow-down-left"
@@ -50,21 +50,21 @@ When configuring a Pearl, you can set up webhooks to receive real-time notificat
   >
     Access to both the **Call Webhook** and the **Lead Webhook**.
   </Card>
-</CardGroup>
+</Columns>
 
 <Info>
 The **Call Webhook** payload is identical whether it originates from an Inbound or Outbound Pearl. The **Lead Webhook** is exclusive to Outbound campaigns, as leads are a concept specific to outbound call management.
 </Info>
 
-<Tip>
+<Check>
 Use webhooks only when an **external tool needs event notifications**. For actual automations tied to how a call ended, rely on **[Post-Call Actions](/pages/postcall)** instead.
-</Tip>
+</Check>
 
 ---
 
 ## Webhook Types
 
-<CardGroup cols={2}>
+<Columns cols={2}>
   <Card
     title="Call Webhook"
     icon="phone"
@@ -81,7 +81,7 @@ Use webhooks only when an **external tool needs event notifications**. For actua
   >
     Sent when an outbound call starts and when it ends, with the lead's current status. Available for Outbound Pearls only.
   </Card>
-</CardGroup>
+</Columns>
 
 ---
 
@@ -333,7 +333,7 @@ The **Lead Webhook** is sent when an outbound call starts and when it ends, and 
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | `string` *(ObjectId)* | The unique identifier of the lead in the NLPearl.AI system. |
+| `id` | `string` *(ObjectId)* | The unique identifier of the lead in the NLPearl system. |
 | `pearlId` | `string` | The unique identifier of the Pearl associated with this lead. |
 | `externalId` | `string` | The ID from an external system such as a CRM, for cross-referencing. |
 | `phoneNumber` | `string` | The phone number of the lead. |
@@ -585,7 +585,7 @@ The **Lead Webhook** is sent when an outbound call starts and when it ends, and 
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `Id` | `string` *(ObjectId)* | The unique identifier of the lead in the NLPearl.AI system. |
+| `Id` | `string` *(ObjectId)* | The unique identifier of the lead in the NLPearl system. |
 | `OutboundId` | `string` | The unique identifier of the outbound campaign or configuration associated with this lead. |
 | `ExternalId` | `string` | The ID from an external system such as a CRM, for cross-referencing. |
 | `PhoneNumber` | `string` | The phone number of the lead. |
@@ -682,21 +682,21 @@ Click the version pill at the end of the **Calls** line to choose **V1** or **V2
 </Step>
 
 <Step title="Sign Your Webhooks (Optional)">
-Click the signature pill of a webhook line to attach a **Credential**, so NLPearl.AI authenticates its requests to your endpoint: pick one of your tokens, create one with **New token**, or update the selected one with **Edit token**. **No signature** sends the webhook without credentials.
+Click the signature pill of a webhook line to attach a **Credential**, so NLPearl authenticates its requests to your endpoint: pick one of your tokens, create one with **New token**, or update the selected one with **Edit token**. **No signature** sends the webhook without credentials.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/webhooks-signature.png" alt="Signature menu of the Calls webhook with No signature, a token and New token" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/webhooks-signature.png" alt="Signature menu of the Calls webhook with No signature, a token and New token" className="rounded-[14px]" /></Frame></div>
 
-The selected credential is applied to every webhook delivery, letting your server verify the request genuinely originates from NLPearl.AI.
+The selected credential is applied to every webhook delivery, letting your server verify the request genuinely originates from NLPearl.
 
-<Tip>
+<Check>
 Credentials work the same way as in the [API Node](/pages/api_action#credentials-authentication). A token created here can be reused across your webhooks.
-</Tip>
+</Check>
 </Step>
 </Steps>
 
 <Note>
-Make sure your webhook endpoint is publicly accessible and responds within **10 seconds**. When a delivery fails (a non-`2xx` response, an error, or a timeout), NLPearl.AI tries again up to **3 attempts** in total, **30 seconds** apart. Since a delivery can arrive more than once, make your endpoint idempotent.
+Make sure your webhook endpoint is publicly accessible and responds within **10 seconds**. When a delivery fails (a non-`2xx` response, an error, or a timeout), NLPearl tries again up to **3 attempts** in total, **30 seconds** apart. Since a delivery can arrive more than once, make your endpoint idempotent.
 
 Each request is a `POST` with the headers `Content-Type: application/json; charset=utf-8` and `User-Agent: NLPearl/Agent`, plus the ones your credential adds.
 </Note>
@@ -720,7 +720,7 @@ The other events of this Event Log are the ones the Call Webhook sends in `event
 
 ---
 
-<CardGroup cols={2}>
+<Columns cols={2}>
   <Card
     title="Outbound Campaigns"
     icon="phone-arrow-up-right"
@@ -737,4 +737,4 @@ The other events of this Event Log are the ones the Call Webhook sends in `event
   >
     Explore the full call object structure returned by the API.
   </Card>
-</CardGroup>
+</Columns>

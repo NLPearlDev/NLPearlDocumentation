@@ -1,19 +1,21 @@
 {
   "name": "NLPearl Documentation",
   "theme": "maple",
+  "version": 2,
   "logo": {
-    "dark": "/images/dark_mode/logo_white.png",
-    "light": "/images/light_mode/logo_dark.png"
+    "dark": "/logo/pearl-mark-white.svg",
+    "light": "/logo/pearl-mark-black.svg"
   },
   "favicon": "/logo/NLPearlPhoneBlack.png",
   "colors": {
-    "primary": "#111111",
-    "light": "#F7F7F7",
-    "dark": "#111111"
+    "primary": "#2B2925",
+    "light": "#FDFDFC",
+    "dark": "#2B2925"
   },
   "background": {
     "color": {
-      "dark": "#1A1A19"
+      "light": "#F5F3F0",
+      "dark": "#212120"
     }
   },
   "fonts": {

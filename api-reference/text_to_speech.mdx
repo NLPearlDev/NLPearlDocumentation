@@ -8,7 +8,7 @@ iconType: "light"
 
 The Speech API turns text into audio with the same voices and the same speech model as [Voice Studio](/pages/voice_studio). Use it to pre-render prompts, voice your own application, or feed audio straight into a phone line.
 
-<CardGroup cols={3}>
+<Columns cols={3}>
   <Card title="Text to Speech" icon="file-audio" iconType="light" href="/api-reference/v2/speech/text-to-speech">
     The whole clip in one response.
   </Card>
@@ -18,7 +18,7 @@ The Speech API turns text into audio with the same voices and the same speech mo
   <Card title="Clone a Voice" icon="clone" iconType="light" href="/api-reference/v2/speech/clone-voice">
     A new private voice from one recording.
   </Card>
-</CardGroup>
+</Columns>
 
 ---
 
@@ -113,9 +113,9 @@ A request over the limit is refused at once with `429 concurrency_limit_exceeded
 | `X-Concurrency-In-Use` | How many were in flight when this request was refused. |
 | `Retry-After` | Seconds to wait before retrying. |
 
-<Tip>
+<Check>
 A `429` always means **your own account** is at its limit. When the speech service itself is at capacity, you get `503 system_busy` instead. Contact us if you need a higher limit.
-</Tip>
+</Check>
 
 ---
 

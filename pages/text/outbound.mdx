@@ -1,6 +1,6 @@
 ---
 title: Outbound
-description: 'Configure your text Pearl to run outbound campaigns, from budget and scheduling to message limits, inactivity handling, and leads.'
+description: "Configure your text Pearl to run outbound campaigns, from budget and scheduling to message limits, inactivity handling, and the list of leads it reaches out to."
 icon: "paper-plane"
 iconType: "light"
 ---
@@ -52,7 +52,7 @@ Unlike a voice campaign, an outbound text campaign isn't tied to a phone number,
 
 Outbound campaigns can run on **WhatsApp**, **SMS**, and your own system through a **Generic** channel. Follow the dedicated guides to set one up:
 
-<CardGroup cols={2}>
+<Columns cols={2}>
 
 <Card title="WhatsApp" icon="whatsapp" iconType="light" href="/pages/text/channels/whatsapp">
   Connect your WhatsApp Business account through Meta - keep your number in the app or dedicate it to Pearl.
@@ -66,7 +66,7 @@ Outbound campaigns can run on **WhatsApp**, **SMS**, and your own system through
   Connect a web chat, mobile app, CRM inbox, or custom platform through asynchronous webhooks.
 </Card>
 
-</CardGroup>
+</Columns>
 
 <Warning>
 **WhatsApp requires an approved template.** WhatsApp only lets a business start a conversation with a template approved by Meta: your Pearl's opening sentence must match one word for word before the campaign can go live. See [Outbound campaigns and templates](/pages/text/channels/whatsapp#outbound-campaigns-and-templates).
@@ -211,9 +211,9 @@ Each line has:
 If your endpoint is behind a firewall, allow the NLPearl IP addresses listed in [IP Whitelisting](/pages/ip_whitelist).
 </Note>
 
-<Tip>
+<Check>
 Use Webhooks only if external tools need event notifications. For actual automations, rely on **Post-Chat Actions** tied to how the conversation ended.
-</Tip>
+</Check>
 
 <Card
   title="Webhooks"

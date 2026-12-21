@@ -1,7 +1,7 @@
 ---
 title: "Getting Started"
 sidebarTitle: "Quick Start"
-description: "Sign up, then build your first voice or text agent, or generate your first speech with Pearl TTS."
+description: "Sign up, then build, test, and publish your first voice or text agent and take it live. Or start with Pearl TTS instead, and generate your very first speech from text."
 icon: "rocket"
 iconType: "light"
 ---
@@ -17,7 +17,7 @@ iconType: "light"
 
 NLPearl brings three products together on one platform and one account. Pick what you want to build. Every path starts with your account.
 
-<CardGroup cols={3}>
+<Columns cols={3}>
 
 <Card title="Pearl Voice" icon="phone-volume" href="#2-build-your-agent">
   AI voice agents that answer and place phone calls. Follow steps 1 to 5.
@@ -31,7 +31,7 @@ NLPearl brings three products together on one platform and one account. Pick wha
   Lifelike speech from text, and voices cloned from a short recording. Sign up, then jump to Pearl TTS.
 </Card>
 
-</CardGroup>
+</Columns>
 
 ---
 
@@ -373,9 +373,9 @@ Then refine what your tests reveal:
 - **Configure variables** - make sure data collection (names, emails, IDs) works as expected. See [Variables](/pages/variables).
 - **Set up actions** - connect API calls, emails, SMS, call transfers, or hand-offs to a human. See [API Node](/pages/api_action) and [Hand-Off Node](/pages/text/handoff_action).
 
-<Tip>
+<Check>
 Test calls and test chats use your credits, starting with your free ones. Iterate on the prompt, variables, and actions until the agent handles your scenarios cleanly.
-</Tip>
+</Check>
 
 ---
 
@@ -441,9 +441,9 @@ A published Pearl goes live once it has a way to reach your customers: a **phone
 
 </Tabs>
 
-<Tip>
+<Check>
 If you switch a Pearl to **Live** before it has a number or a channel, NLPearl asks you to pick one.
-</Tip>
+</Check>
 
 Follow every conversation from your Pearl's page: the **Calls** tab (**Chats** for a text agent) holds each conversation's transcript, summary, and collected data, and **Analytics** tracks your agent's performance. See [Post-Call](/pages/postcall), [Post-Chat](/pages/text/postchat), and [Call Analytics](/pages/analytics).
 
@@ -484,7 +484,7 @@ Voice Studio requires the **TTS** permission (*Access Voice Studio - clone voice
 
 To generate speech from your own application, use the Speech API with your API key and the **Voice ID** shown in Voice Studio's settings:
 
-<CardGroup cols={3}>
+<Columns cols={3}>
 
 <Card title="Text to Speech" icon="waveform" href="/api-reference/v2/speech/text-to-speech">
   Get the whole audio clip in one response.
@@ -498,7 +498,7 @@ To generate speech from your own application, use the Speech API with your API k
   Create a private voice from a recording.
 </Card>
 
-</CardGroup>
+</Columns>
 
 ---
 
@@ -529,7 +529,7 @@ Each plan card in **Settings → Subscriptions & Payments** shows its rates. To 
 
 ## What's Next
 
-<CardGroup cols={2}>
+<Columns cols={2}>
 
 <Card title="Pearl Voice" icon="phone-volume" href="/pages/pearl_voice">
   Everything about voice agents: phone numbers, languages, and campaigns.
@@ -555,4 +555,4 @@ Each plan card in **Settings → Subscriptions & Payments** shows its rates. To 
   Integrate NLPearl programmatically via the REST API.
 </Card>
 
-</CardGroup>
+</Columns>

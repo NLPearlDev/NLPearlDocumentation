@@ -1,6 +1,6 @@
 ---
 title: Account Security Settings
-description: 'Manage session timeout, public recordings, audit logs, two-factor authentication, and enterprise access controls.'
+description: "Manage session timeout, public recordings, and two-factor authentication, review the audit logs of your account, and set up single sign-on (SSO) for your team."
 icon: "lock"
 iconType: "light"
 ---
@@ -33,7 +33,7 @@ iconType: "light"
 
 Use account security settings to manage how users access your workspace, how long sessions stay active, and how administrators review important account activity.
 
-<CardGroup cols={2}>
+<Columns cols={2}>
   <Card title="Session timeout" icon="clock" iconType="light">
     Automatically log users out after a period of inactivity.
   </Card>
@@ -46,7 +46,7 @@ Use account security settings to manage how users access your workspace, how lon
   <Card title="Enterprise SSO" icon="building-lock" iconType="light">
     Connect enterprise identity providers through Single Sign-On.
   </Card>
-</CardGroup>
+</Columns>
 
 ---
 
@@ -89,9 +89,9 @@ The value is set in **minutes**, from **30 minutes** to **7 days** (10,080 minut
   </Step>
 </Steps>
 
-<Tip>
+<Check>
   Shorter session timeouts are recommended for shared devices, public computers, or workspaces with stricter security policies.
-</Tip>
+</Check>
 
 ### Public recordings
 

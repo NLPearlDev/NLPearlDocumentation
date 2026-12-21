@@ -1,5 +1,6 @@
 ---
 title: "API Node"
+description: "Send an HTTP request to your own system or to a third-party service, to pull live data into the conversation or push what Pearl collected out, like a booking."
 icon: "code"
 iconType: "light"
 ---
@@ -67,9 +68,9 @@ In the [PearlVibe editor](/pages/pearl_vibe), click **Add Node** at the bottom o
   </Tab>
 </Tabs>
 
-<Tip>
+<Check>
   The **Integrations** section of the picker lists ready-made services (Google Calendar, HubSpot, Salesforce, and more). Picking one adds an API node with its credential already created.
-</Tip>
+</Check>
 
 To configure the node by hand, click it on the canvas and open it with the pencil of its tile in the chat (**Manual edit**), or hover it and click **Edit Manually**. Your changes are kept once you click **Save Changes**.
 
@@ -263,9 +264,9 @@ A slice or a recursive `..` search can match several values at once. Assign one 
   If the request sends the day the caller asked for as `preferredDateIso`, that path returns the first slot on that day. If the value is missing, nothing is extracted.
 </Card>
 
-<Tip>
+<Check>
   Use a filtered path whenever the API returns a list and you only want one entry from it. A calendar call is the usual case: without a filter, you map slot 1, slot 2 and slot 3 into separate variables and let the agent pick between them. With one filtered path, the platform hands it exactly the first free slot on the day the caller asked for.
-</Tip>
+</Check>
 
 <Check>
   Benefits:
@@ -305,14 +306,14 @@ The platform adds the selected credential to each request. A **Refresh Token** c
   To add, connect, or manage credentials (connected accounts, API keys, bearer tokens, refresh tokens), see [Credentials](/pages/credentials).
 </Info>
 
-<Tip>
+<Check>
   Why use a Credential?
 
   - Avoid hardcoding tokens manually in every API node
   - Automatically refresh tokens based on their lifetime
   - Centralized management when multiple API nodes reuse the same token
   - No need to parse token responses manually, the platform extracts the token for you
-</Tip>
+</Check>
 
 ---
 
@@ -394,14 +395,14 @@ Use the **Test the API** block at the bottom of the form. Testing sends a real r
   </Step>
 </Steps>
 
-<Tip>
+<Check>
   Test and perfect your setup before putting the Pearl in production.
-</Tip>
+</Check>
 
 ---
 
-<CardGroup cols={1}>
+<Columns cols={1}>
   <Card title="Variables" icon="square-root-variable" iconType="light" href="/pages/variables">
     Learn how to create and use variables inside API nodes.
   </Card>
-</CardGroup>
+</Columns>

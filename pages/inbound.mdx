@@ -1,6 +1,6 @@
 ---
 title: Inbound Calls
-description: 'Configure your Pearl to handle incoming calls, from recording and transcripts to the holding line and webhooks.'
+description: "Configure how your Pearl answers incoming calls: the phone number, call recording, masking of sensitive info, the message callers hear on hold, and webhooks."
 icon: "phone"
 iconType: "light"
 ---
@@ -286,9 +286,9 @@ Send call lifecycle events to an external endpoint. Turn **Webhooks** **On** (de
 If your endpoint is behind a firewall, allow the NLPearl IP addresses listed in [IP Whitelisting](/pages/ip_whitelist).
 </Note>
 
-<Tip>
+<Check>
 Use Webhooks only if external tools need event notifications. For actual automations, rely on **Post-Call Actions** tied to how the call ended.
-</Tip>
+</Check>
 
 <Card
   title="Webhooks"

@@ -1,6 +1,6 @@
 ---
 title: Custom VoIP Integration
-description: 'Learn how to integrate your own VoIP service with NLPearl.AI.'
+description: "Connect your own VoIP service to use your existing numbers for inbound and outbound calls: the settings for each side, and how to troubleshoot common issues."
 icon: "code-branch"
 iconType: "light"
 ---
@@ -29,7 +29,7 @@ iconType: "light"
   </Frame>
 </div>
 
-Integrate your own VoIP service with NLPearl to use your existing phone numbers for inbound and outbound calls. This flexibility allows you to leverage your current VoIP infrastructure while benefiting from NLPearl.AI’s advanced features.
+Integrate your own VoIP service with NLPearl to use your existing phone numbers for inbound and outbound calls. This flexibility allows you to leverage your current VoIP infrastructure while benefiting from NLPearl’s advanced features.
 
 ---
 
@@ -120,7 +120,7 @@ The SIP domain isn't something you type. It's shown **read-only** at the top of 
 <Step title="TLS (SRTP) Encryption">
 Secures your VoIP traffic by encrypting both the signaling (via TLS) and media (via SRTP). It's off by default: turn on **TLS (SRTP) encryption** **only** if your VoIP provider requires it.
 
-<Tip>
+<Check>
 **When to Enable It:**
 - Your SIP provider specifically mentions TLS or SRTP support.
 - You want to ensure secure, encrypted voice communication (e.g., for compliance or privacy reasons).
@@ -128,7 +128,7 @@ Secures your VoIP traffic by encrypting both the signaling (via TLS) and media (
 **When to Leave It Off:**
 - Your provider doesn’t support TLS/SRTP, enabling it may block calls or cause failed connections.
 - You’re using basic test environments or local SIP servers without encryption.
-</Tip>
+</Check>
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/custom-voip-inbound-tls.png" alt="The inbound TLS (SRTP) encryption switch" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/custom-voip-inbound-tls.png" alt="The inbound TLS (SRTP) encryption switch" className="rounded-[14px]" /></Frame></div>
@@ -159,9 +159,9 @@ NLPearl proposes a username and a password for you. Keep them, edit them, or cli
 - **Username**: 2–32 characters, letters and digits only.
 - **Password**: 12–72 characters, with at least one uppercase letter, one lowercase letter, and one digit. Letters and digits only: **special characters are not allowed**.
 
-<Tip>
+<Check>
 This method is useful if your infrastructure is cloud-based and IPs can change, or you want multi-tenant control.
-</Tip>
+</Check>
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/custom-voip-inbound-credential-auth.png" alt="Credential-based authentication with a username and password" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/custom-voip-inbound-credential-auth.png" alt="Credential-based authentication with a username and password" className="rounded-[14px]" /></Frame></div>
@@ -314,7 +314,7 @@ Once integrated:
 
 ---
 
-<Tip>
+<Check>
 ### Troubleshooting Tips
 
 **Connection Issues**: Double-check all configuration settings, especially the SIP domain, SIP trunk URL, usernames, passwords, and IP addresses.
@@ -324,7 +324,7 @@ Once integrated:
 **Transfers Not Working**: Check that the number has an **Outbound** configuration: transfers use it, even during inbound calls.
 
 **Provider Support**: If you're unsure about specific requirements, contact your VoIP provider for assistance with configuration.
-</Tip>
+</Check>
 
 <Info>
 ### Advantages of Custom VoIP Integration
@@ -344,7 +344,7 @@ Once integrated:
   
   <br/>
 
-<CardGroup cols={2}>
+<Columns cols={2}>
   <Card
     title="NLPearl Phone Numbers"
     icon="mobile"
@@ -361,7 +361,7 @@ Once integrated:
   >
   Explore our **Twilio Integration** to access a broader range of international phone numbers.
   </Card>
-</CardGroup>
+</Columns>
 
 <Info> 
 **Need Assistance?**  

@@ -1,10 +1,9 @@
 ---
 title: PearlVibe
+description: "Build your Pearl's conversation flow by chatting with an AI assistant, then review it on the canvas and refine any node by hand, for voice and text agents alike."
 icon: "diagram-subtask"
 iconType: "light"
 ---
-
-PearlVibe is a powerful AI-assisted flow editor that allows you to design and visualize conversation flows in a user-friendly, visual interface. Whether you're creating customer surveys, support dialogues, or interactive voice responses, PearlVibe helps you craft natural and personalized conversations.
 
 <div className="block dark:hidden">
   <Frame>
@@ -274,9 +273,9 @@ Then open the version history of the other Pearl: a **Copied version** row appea
 You can paste only into another Pearl of the same account and of the same type (voice or text). A copy is pasted once: to reuse the same version in a third Pearl, copy it again.
 </Note>
 
-<Tip>
+<Check>
 To reuse only part of a flow, copy its nodes instead — see **Selecting, copying & pasting nodes** below.
-</Tip>
+</Check>
 
 ---
 
@@ -454,9 +453,9 @@ You can also fix an issue from the node itself: hovering a node with an issue re
   </Frame>
 </div>
 
-<Tip>
+<Check>
 You can either fix issues manually or let Pearl fix them for you in the chat.
-</Tip>
+</Check>
 </Accordion>
 
 <Accordion title="Test Calls & Debugging" icon="phone-volume">
@@ -545,9 +544,9 @@ During a phone test call, a **Ringing…** pill (then the call duration) appears
   </Frame>
 </div>
 
-<Tip>
+<Check>
 This helps you understand why a certain question was asked, see which transition was taken at each step, and debug misrouted calls or unexpected behaviors.
-</Tip>
+</Check>
 
 ---
 
@@ -566,9 +565,9 @@ The **Past Calls** tab lists your previous test calls, grouped by day (Today, Ye
   </Frame>
 </div>
 
-<Tip>
+<Check>
 Open a past call and click **PearlVibe** (*Review this call with PearlVibe*) to bring the call into the chat and ask about it (see **Investigating your flow and your calls** below).
-</Tip>
+</Check>
 
 <Info>
 To learn more about post-call actions, see the [Post-Call documentation](/pages/postcall) — or, for text Pearls, the [Post-Chat documentation](/pages/text/postchat).
@@ -683,9 +682,9 @@ The composer includes a few helpers:
 
 Accepted formats: `.pdf`, `.docx`, `.txt`, `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.mp3`, `.m4a`, `.wav`, `.ogg`, `.webm` — up to **10 files** and 25 MB per message. A document longer than 50,000 characters is refused.
 
-<Tip>
+<Check>
 You can attach a **recording of a real conversation** (e.g. an `.mp3` or `.wav` call, up to 15 minutes) and ask PearlVibe to build the flow from it — in **Build** mode, it turns the exchange into nodes and transitions for you.
-</Tip>
+</Check>
 
 - **Enhance Prompt** — rewrite your instruction into a clearer, more structured request before it runs. It works once your instruction is at least 50 characters long.
 
@@ -827,9 +826,9 @@ Under each answer, you can **Copy** it, **Regenerate** it, rate it (**Good respo
   </Frame>
 </div>
 
-<Tip>
+<Check>
 Chat is the recommended entry point to quickly build or refactor a flow, especially for large or complex trees.
-</Tip>
+</Check>
 </Accordion>
 <Accordion title="Investigating your flow and your calls" icon="magnifying-glass">
 
@@ -877,9 +876,9 @@ Pearl knows both the version you are editing and the **Published** one that is h
 
 *"Check my flow for problems"* gets you a structural review: steps that lead nowhere, steps that nothing reaches, a flow with no ending, API results that nothing uses. If your Pearl has already taken calls, it also reports which API steps behaved inconsistently across them.
 
-<Tip>
+<Check>
 This is the quickest way to use your call history: instead of opening past calls one by one, ask Pearl what happened in them.
-</Tip>
+</Check>
 </Accordion>
 <Accordion title="Manual edit" icon="sliders">
 To configure a node by hand, click it on the canvas: it joins the chat as a tile in the composer. Click the pencil on that tile (**Manual edit**).
@@ -1462,9 +1461,9 @@ Click a node to select it: it is outlined, its incoming and outgoing transitions
   </Frame>
 </div>
 
-<Tip>
+<Check>
 Hover a transition to light up the path it takes and the node it leads to.
-</Tip>
+</Check>
 
 **Hover preview**
 
@@ -1508,9 +1507,9 @@ Press **⌘C** (**Ctrl+C**) to copy the selected nodes, then **⌘V** (**Ctrl+V*
 - Credentials are matched in the Pearl you paste into; if none fits, PearlVibe asks you to choose one again on that node.
 - Start, Opening Sentence, Pre Call API, and End Call are never copied (Pre Chat API and End Chat on text Pearls). In a text Pearl, SMS and Transfer Call nodes, and post-call nodes that send an SMS, are left out; in a voice Pearl, Hand-Off nodes are. Post-call nodes are left out of a Pearl with no End Call.
 
-<Tip>
+<Check>
 To reuse a whole flow rather than a few nodes, copy a version instead (see **Versioning & Publishing** above).
-</Tip>
+</Check>
 </Accordion>
 
 <Accordion title="Studio" icon="route">
@@ -1686,7 +1685,7 @@ The top navigation switches between the main workspaces of your Pearl. **Flow Ed
 
 <br/>
 
-<CardGroup cols={2}>
+<Columns cols={2}>
   <Card title="Pearl Settings" icon="user-gear" href="/pages/agent_customization">
     Set your agent's name, language, voice, personality, and timezone.
   </Card>
@@ -1702,4 +1701,4 @@ The top navigation switches between the main workspaces of your Pearl. **Flow Ed
   <Card title="Outbound Settings" icon="phone-arrow-up-right" href="/pages/outbound">
     Configure how your Pearl runs outbound campaigns.
   </Card>
-</CardGroup>
+</Columns>

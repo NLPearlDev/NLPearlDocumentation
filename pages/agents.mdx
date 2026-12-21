@@ -1,7 +1,7 @@
 ---
 title: "Agents"
 sidebarTitle: "Agents"
-description: "Agents are your capacity to handle voice calls and text conversations in NLPearl. Learn how they work and how to manage them."
+description: "Agents are your capacity to handle voice calls and text conversations at the same time in NLPearl. Learn how they work, and how to manage them for your account."
 icon: "users"
 iconType: "light"
 ---
@@ -40,7 +40,7 @@ In NLPearl, **agents** are your capacity to handle activity. They power both you
 
 The more agents you own, the more activity you can run in parallel. What a single agent unlocks depends on the channel:
 
-<CardGroup cols={2}>
+<Columns cols={2}>
   <Card title="Voice calls" icon="phone" iconType="light">
     Each agent handles **one call at a time**. With 5 agents, you can run **5 calls simultaneously** — a 6th call waits until one frees up.
 
@@ -49,7 +49,7 @@ The more agents you own, the more activity you can run in parallel. What a singl
   <Card title="Text conversations" icon="comments" iconType="light">
     Each agent adds **3 messages per minute** of throughput. With 10 agents, that's up to **30 messages per minute**, spread across all your open chats.
   </Card>
-</CardGroup>
+</Columns>
 
 <Info>
   **The key difference:** on **voice**, an agent limits how many calls run *at the same time* (concurrency). On **text**, an agent doesn't cap the number of open conversations — it sets how fast Pearl can reply *across all of them* (a message rate). Capacity scales linearly: 1 agent → 3 messages/minute, 10 agents → 30 messages/minute.

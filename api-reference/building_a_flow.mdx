@@ -1,6 +1,6 @@
 ---
 title: Building a Pearl Flow
-description: 'How to build a Pearl as a graph of nodes and transitions through the API, for both Voice and Text.'
+description: "Build a Pearl through the API as a graph of nodes and transitions, for both Voice and Text: the node types, their IDs, how transitions work, and how the opening is set."
 icon: "diagram-project"
 iconType: "light"
 ---
@@ -258,9 +258,9 @@ A simple linear chain looks like this (order in the array does not matter, the `
 ]
 ```
 
-<Tip>
+<Check>
 Give the EndCall node a stable ID like `endCall` and point every terminal branch at it. It keeps the graph easy to reason about, and every action node (transfer, SMS, email) should ultimately continue to it.
-</Tip>
+</Check>
 
 ---
 
@@ -533,7 +533,7 @@ Before you send a flow, confirm:
 
 ## Related
 
-<CardGroup cols={2}>
+<Columns cols={2}>
   <Card title="Flow Variables" icon="square-root-variable" iconType="light" href="/api-reference/flow_variables">
     The `{variableId}` syntax, variable groups, and built-in variables.
   </Card>
@@ -546,4 +546,4 @@ Before you send a flow, confirm:
   <Card title="Hand-Off Node" icon="headset" iconType="light" href="/pages/text/handoff_action">
     Escalate a Text conversation to a human.
   </Card>
-</CardGroup>
+</Columns>

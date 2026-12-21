@@ -1,5 +1,6 @@
 ---
 title: "Hand-Off Node"
+description: "Pass the conversation from Pearl to one of your human agents: Pearl stops replying, and your team picks up the chat right where it left off, from the platform."
 sidebarTitle: "Hand-Off Node"
 icon: "headset"
 iconType: "light"
@@ -65,9 +66,9 @@ There are two ways to reach a Hand-Off node:
 | **From a previous node** | Connect a transition from any node to the Hand-Off node. The hand-off runs when the flow follows that transition. | A fixed step in your flow, e.g. right after a "Talk to sales" choice. |
 | **With a condition** | Leave the node with **no** incoming transition: a **When to trigger** field appears. Describe in plain language when Pearl should hand off (e.g. *"If the client asks to speak to a human."*). Pearl evaluates it throughout the conversation. Up to 250 characters, required. | Catching intent that can come up at any point. |
 
-<Tip>
+<Check>
   **When to trigger** only appears on a node with no incoming transition. To combine both, use two Hand-Off nodes: one reached by a transition for the obvious path, and a floating one with a condition to catch everything else.
-</Tip>
+</Check>
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/handoff-canvas.png" alt="Hand-Off node on the canvas" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/handoff-canvas.png" alt="Hand-Off node on the canvas" className="rounded-[14px]" /></Frame></div>
@@ -132,9 +133,9 @@ There are two ways to reach a Hand-Off node:
   </Step>
 </Steps>
 
-<Tip>
+<Check>
   Most fields accept variables through the **Variable** button: the farewell message, SMS and email content, even the API URL, so you can drop in details like the customer's name or the conversation reference.
-</Tip>
+</Check>
 
 ---
 

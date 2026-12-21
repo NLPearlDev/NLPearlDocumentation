@@ -1,3 +1,8 @@
+/* Familjen Grotesk, the platform's page-title font (client: index.html),
+   with its italic for the description trial. An @import has to come first
+   in the file. */
+@import url("https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap");
+
 /* Target the Platform anchor by its URL */
 a[href="https://platform.nlpearl.ai/"] {
   transition: color 0.3s ease, fill 0.3s ease;
@@ -479,3 +484,970 @@ details.accordion p[data-component-part="accordion-title"] {
     padding: 20px 8px;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Palette: the platform's (theme v2)
+
+   Mintlify v2 paints everything from a 12-step gray scale (--gray-1 to
+   --gray-12) and a few tokens it writes as fixed colours (text, icons,
+   alerts). Both are set here to the platform's values (client:
+   styles/_themes.scss for the neutrals, styles/_ds-status-tokens.scss and
+   ds/alert for the alerts), so pages, cards, borders, text and callouts take
+   the platform's colours. The page ground and the ink are in docs.json
+   (background.color, colors).
+
+   Steps: 1-2 page, 3 panels, 4-5 borders, 6-7 strong borders, 8-10 muted
+   text and icons, 11 body text, 12 headings. `html:root` outweighs
+   Mintlify's `:root` and `:root.dark`.
+   --------------------------------------------------------------------------- */
+
+html:root {
+  --gray-1: #f5f3f0; /* neutral-0 */
+  --gray-2: #f5f3f0; /* neutral-0: the page */
+  --gray-3: #eeebe7; /* neutral-100 */
+  --gray-4: #d5d0c8; /* neutral-400: the border */
+  --gray-5: #d5d0c8;
+  --gray-6: #c2bdb4; /* neutral-500 */
+  --gray-7: #a9a39a; /* neutral-600 */
+  --gray-8: #878078; /* neutral-700 */
+  --gray-9: #625d56; /* neutral-800 */
+  --gray-10: #625d56;
+  --gray-11: #45413b; /* neutral-900: text-tint */
+  --gray-12: #2b2925; /* neutral-1000: the text */
+
+  --text-main-strong: #2b2925;
+  --text-main-base: #45413b;
+  --text-main-weak: #625d56;
+  --text-special-gray: #45413b;
+  --text-brand-base: #2b2925;
+  --icon-main-base: #45413b;
+  --icon-main-weak: #625d56;
+  --icon-main-weaker: #a9a39a;
+  --surface-selection: #e2ddd6; /* neutral-300 */
+
+  /* The platform's status colours: the tone, and its text. */
+  --nl-info: #2563eb;
+  --nl-info-fg: #1d4ed8;
+  --nl-success: #16a34a;
+  --nl-success-fg: #15803d;
+  --nl-warning: #d97706;
+  --nl-warning-fg: #b45309;
+  --nl-danger: #dc2626;
+  --nl-danger-fg: #b91c1c;
+  --nl-neutral: #737373;
+  --nl-neutral-fg: #525252;
+}
+
+html:root.dark {
+  --gray-1: #212120; /* neutral-0 */
+  --gray-2: #212120; /* neutral-0: the page */
+  --gray-3: #2a2a29; /* neutral-100 */
+  --gray-4: #2f2f2e; /* neutral-200 */
+  --gray-5: #3e3e3d; /* neutral-400: the border */
+  --gray-6: #555554; /* neutral-500 */
+  --gray-7: #555554;
+  --gray-8: #8d8d8c; /* neutral-800 */
+  --gray-9: #979796; /* neutral-600 */
+  --gray-10: #9f9f9e; /* neutral-700 */
+  --gray-11: #c0c0bf; /* neutral-900: text-tint */
+  --gray-12: #fdfdfc; /* neutral-1000: the text */
+
+  --text-main-strong: #fdfdfc;
+  --text-main-base: #c0c0bf;
+  --text-main-weak: #8d8d8c;
+  --text-special-gray: #c0c0bf;
+  --text-brand-base: #fdfdfc;
+  --icon-main-base: #c0c0bf;
+  --icon-main-weak: #8d8d8c;
+  --icon-main-weaker: #555554;
+  --surface-selection: #393938; /* neutral-300 */
+
+  --nl-info: #3b82f6;
+  --nl-info-fg: #60a5fa;
+  --nl-success: #22c55e;
+  --nl-success-fg: #4ade80;
+  --nl-warning: #f59e0b;
+  --nl-warning-fg: #fbbf24;
+  --nl-danger: #ef4444;
+  --nl-danger-fg: #f87171;
+  --nl-neutral: #737373;
+  --nl-neutral-fg: #a1a1a1;
+}
+
+/* Callouts as the platform's alerts: the tone at 12%, no rule, the icon and
+   the text in the tone's text colour. */
+html:root,
+html:root.dark {
+  --surface-alert-info: color-mix(in srgb, var(--nl-info) 12%, transparent);
+  --surface-alert-success: color-mix(in srgb, var(--nl-success) 12%, transparent);
+  --surface-alert-warning: color-mix(in srgb, var(--nl-warning) 12%, transparent);
+  --surface-alert-destructive: color-mix(in srgb, var(--nl-danger) 12%, transparent);
+
+  --text-alert-info: var(--nl-info-fg);
+  --text-alert-success: var(--nl-success-fg);
+  --text-alert-warning: var(--nl-warning-fg);
+  --text-alert-destructive: var(--nl-danger-fg);
+
+  --icon-alert-info: var(--nl-info-fg);
+  --icon-alert-success: var(--nl-success-fg);
+  --icon-alert-warning: var(--nl-warning-fg);
+  --icon-alert-destructive: var(--nl-danger-fg);
+
+  --stroke-alert-info: transparent;
+  --stroke-alert-success: transparent;
+  --stroke-alert-warning: transparent;
+  --stroke-alert-destructive: transparent;
+
+  /* Links inside a callout: underlined in the tone. */
+  --stroke-alert-info-strong: color-mix(in srgb, var(--nl-info) 40%, transparent);
+  --stroke-alert-success-strong: color-mix(in srgb, var(--nl-success) 40%, transparent);
+  --stroke-alert-warning-strong: color-mix(in srgb, var(--nl-warning) 40%, transparent);
+  --stroke-alert-destructive-strong: color-mix(in srgb, var(--nl-danger) 40%, transparent);
+}
+
+/* <Info> is Mintlify's grey callout: the platform's neutral alert. */
+[data-component-item="alert"][data-variant="default"] {
+  --alert-ink: var(--nl-neutral-fg);
+  --alert-icon: var(--nl-neutral-fg);
+  --alert-stroke: transparent;
+  background-color: color-mix(in srgb, var(--nl-neutral) 12%, transparent);
+  color: var(--nl-neutral-fg);
+}
+
+/* Text drawn as on the platform (client: styles/_reset.scss). Without it,
+   macOS draws regular text thicker than the platform does. */
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------------------------------------------------------------------
+   Sidebar: the platform's nav (theme v2)
+
+   The values are the platform's (client: shared/components/nav, md and up):
+   a floating card on a 10px gutter, 12px radius, a soft border (the border
+   colour at 50%), the panels' fill at 35% blurred through, 28px rows at 13px,
+   grey until hovered or current. Colours are the platform's neutrals, light
+   and dark.
+
+   Hooks are Mintlify's data-layout-item attributes, the ones it keeps across
+   updates. Its own styles sit in CSS layers, so these unlayered rules win
+   without !important; only the rows' start padding, set inline, needs it.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --nl-nav-surface: rgba(238, 235, 231, 0.35); /* neutral-100 at 35% */
+  --nl-nav-border: rgba(213, 208, 200, 0.5); /* neutral-400 at 50% */
+  --nl-nav-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --nl-nav-text: #2b2925; /* neutral-1000 */
+  --nl-nav-text-tint: #45413b; /* neutral-900 */
+  --nl-nav-row-hover: #e2ddd6; /* neutral-300 */
+  --nl-nav-action-hover: #d5d0c8; /* neutral-400 */
+}
+
+:root[class~="dark"] {
+  --nl-nav-surface: rgba(42, 42, 41, 0.35);
+  --nl-nav-border: rgba(62, 62, 61, 0.5);
+  --nl-nav-shadow: 0 1px 2px rgba(0, 0, 0, 0.25),
+    0 4px 10px -4px rgba(0, 0, 0, 0.3);
+  --nl-nav-text: #fdfdfc;
+  --nl-nav-text-tint: #c0c0bf;
+  --nl-nav-row-hover: #393938;
+  --nl-nav-action-hover: #3e3e3d;
+}
+
+/* The card */
+[data-layout-item="sidebar"] {
+  border: 1px solid var(--nl-nav-border);
+  border-radius: 12px;
+  background: var(--nl-nav-surface);
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+  box-shadow: var(--nl-nav-shadow);
+}
+
+/* 274px wide on a 10px gutter: the same 284px column as Mintlify's. */
+@media (width >= 63.875rem) {
+  [data-layout-item="sidebar"] {
+    width: 274px;
+    margin: 10px 0 10px 10px;
+  }
+
+  /* No top bar: its search and its tabs are at the top of the menu (see
+     "Top of the menu" below). Under 63.875rem, Mintlify's phone bar stays.
+     Hidden but still laid out: with no width, Mintlify would fold its tabs
+     into a "More" menu, and the menu's switch clicks those tabs. */
+  [data-layout-item="navbar"] {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* Short windows let Mintlify unstick the card: keep its rule there. */
+@media (width >= 63.875rem) and (height >= 30rem) {
+  [data-layout-item="sidebar"] {
+    top: 10px;
+    height: calc(100dvh - 20px);
+  }
+}
+
+/* The logo row: 28px tall, 8px under the top edge, the logo on the icons' line. */
+[data-layout-item="sidebar"] > div:has(> [data-layout-item="logo"]) {
+  height: 28px;
+  margin-top: 8px;
+  padding: 0 8px 0 15px;
+}
+
+[data-layout-item="sidebar"] [data-layout-item="logo"] img {
+  height: 18px;
+}
+
+/* The theme switch, as the platform's nav buttons: bare until hovered. */
+[data-layout-item="sidebar"] [data-layout-item="theme-toggle"] {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--nl-nav-text-tint);
+}
+
+/* The lists: 8px from the card's edges, rows 2px apart. */
+[data-layout-item="sidebar"] nav {
+  padding: 0 8px;
+}
+
+[data-layout-item="sidebar"] nav > div,
+[data-layout-item="sidebar"] nav ul {
+  gap: 2px;
+}
+
+/* Section titles: 12px grey, the chevron only on hover. */
+[data-layout-item="sidebar"]
+  section[data-layout-item="sidebar-group"]
+  > h2
+  > [data-layout-item="sidebar-group-trigger"] {
+  padding: 10px 8px 4px 9px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--nl-nav-text-tint);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: normal;
+}
+
+[data-layout-item="sidebar"]
+  section[data-layout-item="sidebar-group"]
+  > h2
+  > [data-layout-item="sidebar-group-trigger"]
+  > span:last-child {
+  color: var(--nl-nav-text-tint);
+  opacity: 0;
+  transition:
+    opacity 120ms ease,
+    color 120ms ease;
+}
+
+/* The title and its chevron box, 18px tall: the 32px row of the platform. */
+[data-layout-item="sidebar"]
+  section[data-layout-item="sidebar-group"]
+  > h2
+  > [data-layout-item="sidebar-group-trigger"]
+  > span {
+  height: 18px;
+  line-height: 18px;
+}
+
+[data-layout-item="sidebar"]
+  section[data-layout-item="sidebar-group"]
+  > h2
+  > [data-layout-item="sidebar-group-trigger"]
+  > span:last-child
+  svg {
+  width: 12px;
+  height: 12px;
+}
+
+[data-layout-item="sidebar"]
+  section[data-layout-item="sidebar-group"]
+  > h2
+  > [data-layout-item="sidebar-group-trigger"]:is(:hover, :focus-visible)
+  > * {
+  color: var(--nl-nav-text);
+  opacity: 1;
+}
+
+/* Rows: pages, and the folders that open (Flow Editor, Phone Numbers…). */
+[data-layout-item="sidebar"] :is(
+    [data-layout-item="sidebar-item"],
+    div[data-layout-item="sidebar-group"] > [data-layout-item="sidebar-group-trigger"]
+  ) {
+  min-height: 28px;
+  align-items: center;
+  gap: 8px;
+  padding-block: 4px;
+  padding-inline-end: 7px;
+  border-radius: 8px;
+  color: var(--nl-nav-text-tint);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+}
+
+/* Mintlify sets the start padding inline, 8px plus one indent per level;
+   the platform's rows start at 7px. */
+[data-layout-item="sidebar"] [style*="0 * var(--sidebar-indent"] {
+  padding-inline-start: 7px !important;
+}
+
+[data-layout-item="sidebar"] [style*="1 * var(--sidebar-indent"] {
+  padding-inline-start: calc(7px + var(--sidebar-indent, 0.75rem)) !important;
+}
+
+[data-layout-item="sidebar"] [style*="2 * var(--sidebar-indent"] {
+  padding-inline-start: calc(7px + 2 * var(--sidebar-indent, 0.75rem)) !important;
+}
+
+/* Icons and chevrons follow the row's text. */
+[data-layout-item="sidebar"] :is(
+    [data-layout-item="sidebar-item"],
+    div[data-layout-item="sidebar-group"] > [data-layout-item="sidebar-group-trigger"]
+  )
+  > span {
+  color: inherit;
+}
+
+/* Folder chevrons at the platform's 12px */
+[data-layout-item="sidebar"]
+  div[data-layout-item="sidebar-group"]
+  > [data-layout-item="sidebar-group-trigger"]
+  > span:last-child
+  svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* The current page (same list as the rows, so it outweighs their grey) */
+[data-layout-item="sidebar"] :is(
+    [data-layout-item="sidebar-item"],
+    div[data-layout-item="sidebar-group"] > [data-layout-item="sidebar-group-trigger"]
+  )[aria-current] {
+  background: var(--nl-nav-row-hover);
+  color: var(--nl-nav-text);
+}
+
+/* Hover only where there is a pointer, as on the platform: a touch screen
+   would keep the last row it touched lit. */
+@media (hover: hover) {
+  [data-layout-item="sidebar"] :is(
+      [data-layout-item="sidebar-item"],
+      div[data-layout-item="sidebar-group"] > [data-layout-item="sidebar-group-trigger"]
+    ):hover {
+    background: var(--nl-nav-row-hover);
+    color: var(--nl-nav-text);
+  }
+
+  [data-layout-item="sidebar"] [data-layout-item="theme-toggle"]:hover {
+    background: var(--nl-nav-action-hover);
+    color: var(--nl-nav-text);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Top of the menu: the Docs | API Reference switch and the search box.
+   js/nav-top.js writes them under the logo and hands each click to
+   Mintlify's own tab or search, hidden with the top bar.
+   The values are the client's DS, at its small size (26px):
+   - ds/segmented-control: a track of the ink at 5%, a pill at 8% that slides
+     under the chosen option, 2px inset, 8px radius (6px inside), 13px
+     regular in neutral-600, neutral-1000 when chosen, neutral-900 on hover;
+   - ds/search-input, filled (its default; box from ds/styles/_ds-field):
+     neutral-200, neutral-300 on hover, no border, 8px side padding, 8px
+     radius, the placeholder in neutral-600, the magnifier in neutral-900.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --nl-ds-neutral-200: #e9e5df;
+  --nl-ds-neutral-300: #e2ddd6;
+  --nl-ds-neutral-600: #a9a39a;
+  --nl-ds-neutral-900: #45413b;
+  --nl-ds-neutral-1000: #2b2925;
+}
+
+:root[class~="dark"] {
+  --nl-ds-neutral-200: #2f2f2e;
+  --nl-ds-neutral-300: #393938;
+  --nl-ds-neutral-600: #979796;
+  --nl-ds-neutral-900: #c0c0bf;
+  --nl-ds-neutral-1000: #fdfdfc;
+}
+
+.nl-nav-top {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 8px 0;
+}
+
+.nl-segmented {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  min-height: 26px;
+  padding: 2px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--nl-ds-neutral-1000) 5%, transparent);
+}
+
+.nl-segmented::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: calc((100% - 4px) / 2);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--nl-ds-neutral-1000) 8%, transparent);
+  translate: calc(var(--nl-seg-index, 0) * 100%) 0;
+  transition: translate 260ms cubic-bezier(0.32, 0.72, 0, 1);
+  pointer-events: none;
+}
+
+.nl-segmented a {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: var(--nl-ds-neutral-600);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.nl-segmented a[aria-current="page"] {
+  color: var(--nl-ds-neutral-1000);
+}
+
+.nl-search {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--nl-ds-neutral-200);
+  color: var(--nl-ds-neutral-600);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.nl-search svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--nl-ds-neutral-900);
+}
+
+.nl-search kbd {
+  margin-inline-start: auto;
+  font: inherit;
+  font-size: 12px;
+}
+
+@media (hover: hover) {
+  .nl-segmented a:not([aria-current="page"]):hover {
+    color: var(--nl-ds-neutral-900);
+  }
+
+  .nl-search:hover {
+    background: var(--nl-ds-neutral-300);
+  }
+}
+
+.nl-segmented a:focus-visible,
+.nl-search:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--nl-ds-neutral-1000) 45%, transparent);
+  outline-offset: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Page header: the title and the Copy page button.
+   The title is the platform's page title (client: styles/mixins/
+   _page-standard.scss, .page-title): Familjen Grotesk, medium, line-height
+   1.2, -0.01em. It is larger than the platform's 28px: a page of the docs
+   opens on it, like an article.
+   The button is the DS button, split (client: ds/styles/_ds-button.scss):
+   26px, neutral-300, neutral-400 on hover, no border, 8px radius, 13px
+   regular; the arrow half 26px wide, behind a line of the text color at 25%.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --nl-ds-neutral-400: #d5d0c8;
+}
+
+:root[class~="dark"] {
+  --nl-ds-neutral-400: #3e3e3d;
+}
+
+/* Mintlify's group name ("General") above the title: hidden. The menu, right
+   beside it, already shows the page under its group, and Mintlify hides it
+   on phones anyway. */
+[data-layout-item="eyebrow"] {
+  display: none;
+}
+
+/* Title and description at the scale of the website's article page
+   (d_website: blog-post.ds.scss, .pst-titre and .pst-accroche), sized down
+   for the docs: the title 48px instead of 64, line-height 1.12, -0.02em; the
+   description 20px, line-height 1.55. */
+[data-layout-item="page-title"] {
+  font-family: "Familjen Grotesk", var(--font-family-headings, sans-serif);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+/* The description under the title: Mintlify stops it at 36rem (576px);
+   it runs the width of the text, and no word is left alone on its last
+   line. Not `balance`: it shortened every line to even them out, and the
+   text stopped well before the edge. */
+[data-layout-item="page-description"] {
+  max-width: none;
+  font-size: 20px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* The description reads as a lead: Familjen, the title's font, regular and
+   italic, in neutral-900, so it stands apart from the Roboto text below.
+   Chosen on 21/12 over a regular Familjen in a brighter grey. */
+[data-layout-item="page-description"],
+[data-layout-item="page-description"] p {
+  font-family: "Familjen Grotesk", var(--font-family-headings, sans-serif);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--nl-ds-neutral-900);
+}
+
+/* Air above the title on a wide screen: Mintlify leaves 32px, less than the
+   48px under the description, and the title shared the top band with Copy
+   page. 96px, twice the space below the header. */
+@media (width >= 63.875rem) {
+  article.folium {
+    padding-top: 96px;
+  }
+}
+
+/* ==========================================================================
+   Reading text, at the website's scale (d_website: --texte-lecture-taille
+   and blog-post.ds.scss), sized down for the docs. The website reads at
+   20px over 672px (67 characters a line); the docs at 15px over 704px made
+   95. Here 18px, line-height 1.65: about 78 a line.
+   Mintlify sizes its text from --folium-size on the article (.folium), the
+   headings in em of it. The headings take the website's: h2 in Familjen
+   26px, h3 20px, h4 18px, all 500 (Mintlify drew them 600), -0.02em on h2.
+   Boxed pieces (callouts, cards, tables, code) stay at 15px: they are
+   interface, not reading.
+   ========================================================================== */
+
+article.folium {
+  --folium-size: 18px;
+  --folium-leading: 1.65;
+}
+
+article.folium > h2 {
+  font-family: "Familjen Grotesk", var(--font-family-headings, sans-serif);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+article.folium > h3 {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+
+article.folium > h4 {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+
+/* Callouts set their own 15px; cards, accordions and tables outside a
+   callout inherit the article's, so they get it back here. */
+article.folium :is([data-component-item="card"], [data-component-item*="accordion"], [data-component-item="docs-table"]) {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+[data-layout-item="page-actions"] {
+  border-radius: 8px;
+}
+
+[data-layout-item="page-actions"]::after {
+  box-shadow: none;
+}
+
+[data-layout-item="page-actions"] > button {
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--nl-ds-neutral-300);
+  box-shadow: none;
+  color: var(--nl-ds-neutral-1000);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  transition: background-color 0.15s ease;
+}
+
+[data-layout-item="page-actions"] > button svg {
+  width: 14px;
+  height: 14px;
+  color: inherit;
+}
+
+[data-layout-item="page-actions"] > button:first-child:not(:last-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+[data-layout-item="page-actions"] > button + button {
+  position: relative;
+  width: 26px;
+  padding: 0 6px;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+[data-layout-item="page-actions"] > button + button::before {
+  all: unset;
+  content: "";
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  left: 0;
+  width: 1px;
+  background-color: currentColor;
+  opacity: 0.25;
+}
+
+@media (hover: hover) {
+  [data-layout-item="page-actions"] > button:hover {
+    background: var(--nl-ds-neutral-400);
+  }
+}
+
+[data-layout-item="page-actions"] > button[data-popup-open] {
+  background: var(--nl-ds-neutral-400);
+}
+
+/* On a wide screen, Copy page leaves the title row for the page's top right
+   corner, and stays there as the page scrolls: 20px from the top and from
+   the right, so its middle (33px) lines up with the menu's logo row. */
+@media (width >= 63.875rem) {
+  [data-layout-item="page-actions"] {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 20;
+  }
+}
+
+/* ==========================================================================
+   The frame of the screenshots (Mintlify's <Frame>).
+   Mintlify draws it black, 20px around the picture: 4px on the frame, 12px
+   inside it, 4px on the pages' own <div className="p-1">. Here: one padding
+   of 4px, on the frame, in the DS's neutral-100 (#2a2a29 in dark, #eeebe7 in
+   light, one step from the page's neutral-0). The corners nest, as in the
+   DS: the frame's radius is the picture's plus the padding, 8 + 4 = 12px
+   (--br1, --br2), instead of a 14px picture in a 12px frame. Frames with
+   text inside (data-text) keep Mintlify's inner padding.
+   ========================================================================== */
+
+:root {
+  --nl-ds-neutral-100: #eeebe7;
+  --nl-frame-padding: 4px;
+  --nl-frame-inner-radius: 8px;
+}
+
+:root[class~="dark"] {
+  --nl-ds-neutral-100: #2a2a29;
+}
+
+[data-component-item="frame"] {
+  padding: var(--nl-frame-padding);
+  border-radius: calc(var(--nl-frame-inner-radius) + var(--nl-frame-padding));
+  background-color: var(--nl-ds-neutral-100);
+}
+
+[data-component-item="frame"] > div:not([data-text]) {
+  padding: 0;
+  border-radius: var(--nl-frame-inner-radius);
+}
+
+[data-component-item="frame"] > div:not([data-text]) > div {
+  padding: 0;
+}
+
+[data-component-item="frame"] img,
+[data-component-item="frame"] video {
+  border-radius: var(--nl-frame-inner-radius);
+}
+
+/* The cover (the picture whose file ends in -cover.) runs wider than the
+   text on a wide screen: up to 800px against the text's 704px (48px out on
+   each side), centred on it, keeping 48px from the menu and from the right
+   edge. Never narrower than the text. */
+@media (width >= 63.875rem) {
+  [data-component-item="frame"]:has(img[src*="-cover."]) {
+    --nl-cover-width: clamp(100%, calc(100vw - 284px - 96px), 800px);
+
+    width: var(--nl-cover-width);
+    max-width: none;
+    margin-inline: calc((100% - var(--nl-cover-width)) / 2);
+  }
+}
+
+/* ==========================================================================
+   "On this page", as in Notion.
+   ========================================================================== */
+
+:root {
+  --nl-toc-tick: var(--gray-6);
+  /* Folded, the 28px rows are drawn 12px apart. */
+  --nl-toc-squash: 0.4286;
+}
+
+/* Short lines on the right edge, halfway down the screen, and
+   the list when the pointer comes, in the same card as the menu. The right
+   column goes: the page takes its room and centers in what is left. */
+[data-layout-item="layout"] {
+  --rail-width: 0px;
+}
+
+
+[data-layout-item="right-rail"] {
+  position: fixed;
+  top: 50%;
+  right: 10px;
+  width: 242px;
+  max-height: calc(100dvh - 20px);
+  margin: 0;
+  padding: 0;
+  /* -6px: the folded title sits above the lines, so the lines themselves
+     land on the middle of the screen. */
+  translate: 0 calc(-50% - 6px);
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+/* Mintlify hides the column under 82.75rem. The lines take no room, so
+   they stay down to the width where the phone pill takes over. */
+@media (width >= 63.875rem) {
+  [data-layout-item="right-rail"] {
+    display: flex;
+  }
+}
+
+/* Folded, the whole card is squashed around its middle: the lines are
+   centered, and the card unfolds from them. */
+[data-layout-item="right-rail"] > nav {
+  flex: 0 1 auto;
+  padding: 8px;
+  transform: scaleY(var(--nl-toc-squash));
+  transform-origin: center right;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: blur(0);
+  pointer-events: none;
+  transition:
+    transform 0.2s ease 0.12s,
+    background-color 0.18s ease 0.12s,
+    border-color 0.18s ease 0.12s,
+    box-shadow 0.18s ease 0.12s,
+    backdrop-filter 0.18s ease 0.12s;
+}
+
+[data-layout-item="right-rail"] > nav > p {
+  padding: 2px 7px 6px;
+  color: var(--nl-nav-text-tint);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  transition: opacity 0.15s ease 0.12s;
+}
+
+[data-layout-item="right-rail"] [data-component-item="scroll-area-viewport"] {
+  overflow: hidden;
+}
+
+[data-layout-item="right-rail"] [data-component-item="scroll-area-content"] {
+  padding: 0;
+}
+
+[data-layout-item="right-rail"] [data-component-item="scroll-area-content"] > div:first-child {
+  padding: 0;
+}
+
+[data-layout-item="right-rail"] [data-component-item="scroll-area-content"] > div:first-child > svg {
+  display: none;
+}
+
+[data-layout-item="table-of-contents-item"] {
+  position: relative;
+  height: 28px;
+  min-height: 28px;
+  padding: 4px 36px 4px 7px;
+  border-radius: 8px;
+  color: var(--nl-nav-text-tint);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
+[data-layout-item="table-of-contents-item"][data-toc-level="1"] {
+  padding-inline-start: 19px;
+}
+
+[data-layout-item="table-of-contents-item"][data-toc-level="2"] {
+  padding-inline-start: 31px;
+}
+
+/* One line per title, cut with "…": the full title is in the tooltip. */
+[data-layout-item="table-of-contents-item"] > span {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity 0.15s ease 0.12s;
+}
+
+/* The line of each title. The deeper the title, the shorter the line. */
+[data-layout-item="table-of-contents-item"]::before {
+  all: unset;
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 16px;
+  height: calc(2px / var(--nl-toc-squash));
+  translate: 0 -50%;
+  border-radius: 1px;
+  background: var(--nl-toc-tick);
+  transition:
+    opacity 0.15s ease 0.12s,
+    background-color 0.15s ease;
+}
+
+[data-layout-item="table-of-contents-item"][data-toc-level="1"]::before {
+  width: 11px;
+}
+
+[data-layout-item="table-of-contents-item"][data-toc-level="2"]::before {
+  width: 7px;
+}
+
+[data-layout-item="table-of-contents-item"][aria-current]:not([aria-current="false"])::before {
+  background: var(--nl-nav-text);
+}
+
+/* Only the strip of lines opens the list: the rest of the column lets the
+   pointer through to the page. */
+[data-layout-item="table-of-contents-item"]::after {
+  all: unset;
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 40px;
+  pointer-events: auto;
+}
+
+/* Open: on hover, or when the keyboard reaches a title. */
+[data-layout-item="right-rail"]:is(:hover, :has(:focus-visible)) > nav {
+  transform: none;
+  border-color: var(--nl-nav-border);
+  background: var(--nl-nav-surface);
+  box-shadow: var(--nl-nav-shadow);
+  backdrop-filter: blur(40px);
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+[data-layout-item="right-rail"]:is(:hover, :has(:focus-visible)) > nav > p {
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+[data-layout-item="right-rail"]:is(:hover, :has(:focus-visible)) [data-component-item="scroll-area-viewport"] {
+  overflow: auto;
+}
+
+[data-layout-item="right-rail"]:is(:hover, :has(:focus-visible)) [data-layout-item="table-of-contents-item"] {
+  padding-inline-end: 7px;
+  pointer-events: auto;
+}
+
+[data-layout-item="right-rail"]:is(:hover, :has(:focus-visible)) [data-layout-item="table-of-contents-item"] > span {
+  opacity: 1;
+  transition-delay: 0.05s;
+}
+
+[data-layout-item="right-rail"]:is(:hover, :has(:focus-visible)) [data-layout-item="table-of-contents-item"]::before {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+[data-layout-item="right-rail"]:is(:hover, :has(:focus-visible)) [data-layout-item="table-of-contents-item"][aria-current]:not([aria-current="false"]) {
+  background: var(--nl-nav-row-hover);
+  color: var(--nl-nav-text);
+}
+
+@media (hover: hover) {
+  [data-layout-item="table-of-contents-item"]:hover {
+    background: var(--nl-nav-row-hover);
+    color: var(--nl-nav-text);
+  }
+}
+

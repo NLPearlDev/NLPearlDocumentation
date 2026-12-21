@@ -1,6 +1,6 @@
 ---
 title: Inbound
-description: 'Configure your text Pearl to handle incoming conversations, from message limits and inactivity handling to transcripts and webhooks.'
+description: "Configure how your text Pearl handles incoming conversations on every channel, from message limits and inactivity handling to transcripts and webhooks."
 icon: "comments"
 iconType: "light"
 ---
@@ -52,7 +52,7 @@ Unlike a voice activity, an inbound text activity isn't tied to a phone number, 
 
 NLPearl supports built-in channels such as **WhatsApp**, **Telegram**, **SMS**, and **Glassix**, a **Web** chat widget for your website, and a **Generic** channel for custom messaging systems. Follow the dedicated guides to set one up:
 
-<CardGroup cols={2}>
+<Columns cols={2}>
 
 <Card title="WhatsApp" icon="whatsapp" iconType="light" href="/pages/text/channels/whatsapp">
   Connect your WhatsApp Business account through Meta - keep your number in the app or dedicate it to Pearl.
@@ -74,7 +74,7 @@ NLPearl supports built-in channels such as **WhatsApp**, **Telegram**, **SMS**, 
   Connect a mobile app, CRM inbox, or custom platform through asynchronous webhooks.
 </Card>
 
-</CardGroup>
+</Columns>
 
 ---
 
@@ -190,9 +190,9 @@ Send conversation lifecycle events to an external endpoint. Turn **Webhooks** **
 If your endpoint is behind a firewall, allow the NLPearl IP addresses listed in [IP Whitelisting](/pages/ip_whitelist).
 </Note>
 
-<Tip>
+<Check>
 Use Webhooks only if external tools need event notifications. For actual automations, rely on **Post-Chat Actions** tied to how the conversation ended.
-</Tip>
+</Check>
 
 <Card
   title="Webhooks"

@@ -1,7 +1,7 @@
 ---
 title: "Users & Workspaces"
 sidebarTitle: "Users & Workspaces"
-description: "Invite users, assign roles, manage permissions, and switch between workspaces."
+description: "Invite users to your account, assign their roles and permissions, create workspaces and switch between them, or move a Pearl from one workspace to another."
 icon: "users-gear"
 iconType: "light"
 ---
@@ -34,7 +34,7 @@ iconType: "light"
 
 Use **Users & Workspaces** settings to control who can access your workspace, what each person is allowed to manage, and which workspace you are currently working in.
 
-<CardGroup cols={2}>
+<Columns cols={2}>
   <Card title="Users" icon="user-plus">
     Invite team members and assign them the right access level.
   </Card>
@@ -47,7 +47,7 @@ Use **Users & Workspaces** settings to control who can access your workspace, wh
   <Card title="Access control" icon="lock">
     Limit access to Pearls, billing, phone numbers, API keys, users, and audit logs.
   </Card>
-</CardGroup>
+</Columns>
 
 ---
 
@@ -133,9 +133,9 @@ The permissions are grouped as follows:
 | **Billing** | Manage account billing. |
 | | View usage: credits and minutes consumption. |
 
-<Tip>
+<Check>
   Create role names that match real responsibilities, such as `Support`, `Operations`, `Billing`, or `Admin`.
-</Tip>
+</Check>
 
 ---
 
@@ -256,11 +256,11 @@ The Pearl is **copied, not moved**: the original stays in the current workspace,
   Phone numbers and text channels are not transferred. Before going live, assign the copy a phone number or text channel that belongs to the destination workspace.
 </Warning>
 
-<CardGroup cols={2}>
+<Columns cols={2}>
   <Card title="Account Security Settings" icon="lock" href="/pages/security">
     Configure session timeout, audit logs, 2FA, and enterprise SSO.
   </Card>
   <Card title="Billing" icon="wallet" href="/pages/billing">
     Manage subscriptions, payment methods, invoices, and auto-recharge.
   </Card>
-</CardGroup>
+</Columns>
