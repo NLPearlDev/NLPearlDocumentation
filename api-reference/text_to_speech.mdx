@@ -35,7 +35,7 @@ The Speech API takes the same credentials as every other `/v2` endpoint (see [AP
 
 Only `text` and `voiceId` are required. Pick a voice from [Get Voices](/api-reference/v2/pearlSettings/get-voices), then:
 
-```bash
+```bash lines
 curl -X POST https://api.nlpearl.ai/v2/Speech \
   -H "Authorization: Bearer <AccountId>:<SecretKey>" \
   -H "Content-Type: application/json" \
@@ -138,7 +138,7 @@ Charges are fractions of a credit, so the balance shown by [Get Account](/api-re
 
 Every error is a JSON object with a machine-readable `code` and a human-readable `message`:
 
-```json
+```json lines
 {
   "code": "invalid_request",
   "message": "pace must be one of: very_slow, slow, medium, fast, very_fast."
@@ -170,7 +170,7 @@ None of these charges credits.
 
 Record one person speaking clearly, with no music or background noise. Set `language` to the language of the recording: the voice speaks only that language, and for English and Spanish the region (`en-GB`, `es-MX`) is the voice's accent. See [Clone languages](#clone-languages).
 
-```bash
+```bash lines
 curl -X POST https://api.nlpearl.ai/v2/Speech/Clone \
   -H "Authorization: Bearer <AccountId>:<SecretKey>" \
   -F "audio=@speaker.wav" \
@@ -181,7 +181,7 @@ curl -X POST https://api.nlpearl.ai/v2/Speech/Clone \
 
 The response is the new voice's id:
 
-```json
+```json lines
 {
   "voiceId": "6a2f41c9e8b7d3a15c0f9e42"
 }

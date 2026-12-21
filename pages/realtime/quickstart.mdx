@@ -20,7 +20,7 @@ One Python script that creates a call, streams your microphone to Pearl and play
   <Step title="Save the script">
     Save it as `pearl_quickstart.py`.
 
-    ```python pearl_quickstart.py
+    ```python pearl_quickstart.py lines
     """Talk to your Pearl from the terminal: your microphone in, Pearl's voice through your speakers. Ctrl+C hangs up."""
     import asyncio
     import json
@@ -134,7 +134,7 @@ One Python script that creates a call, streams your microphone to Pearl and play
   <Step title="Run it and talk">
     Use headphones: a terminal has no echo cancellation, and Pearl would hear itself through your speakers.
 
-    ```bash
+    ```bash lines
     export NLPEARL_API_KEY="<AccountId>:<SecretKey>"
     export NLPEARL_PEARL_ID="<pearlId>"
     python pearl_quickstart.py
@@ -144,7 +144,7 @@ One Python script that creates a call, streams your microphone to Pearl and play
 
     Pearl greets you; answer it. On macOS, allow the terminal to use the microphone the first time.
 
-    ```text Output
+    ```text Output lines
     call 6720f3c1a8b4e5d6f7a8b9c0
     {'type': 'ready', 'protocol': 1, 'callId': '6720f3c1a8b4e5d6f7a8b9c0', 'audio': {'encoding': 'opus', 'sampleRate': 24000, 'channels': 1, 'frameMs': 20}}
     Talking. Press Ctrl+C to hang up.

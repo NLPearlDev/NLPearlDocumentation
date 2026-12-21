@@ -63,10 +63,10 @@ Variables belong to one of four groups, each with its own colour in the editor:
 
 | Group | Description | Colour |
 | --- | --- | --- |
-| **Pre-call** | Data known before the conversation starts, such as customer information, set from a lead file, the API, or the call itself. | Blue |
-| **In-call** (Collected in-call) | Data Pearl collects during the conversation, based on what the customer says. | Green |
-| **Post-call** | Data produced once the conversation ends, such as the summary, the transcript, or the recording. | Yellow |
-| **Environment** | A fixed value of the Pearl version, such as an API base URL or an account ID, filled in everywhere before each call. | Teal |
+| **Pre-call** | Data known before the conversation starts, such as customer information, set from a lead file, the API, or the call itself. | <span className="nl-swatch" data-tone="blue" />Blue |
+| **In-call** (Collected in-call) | Data Pearl collects during the conversation, based on what the customer says. | <span className="nl-swatch" data-tone="green" />Green |
+| **Post-call** | Data produced once the conversation ends, such as the summary, the transcript, or the recording. | <span className="nl-swatch" data-tone="yellow" />Yellow |
+| **Environment** | A fixed value of the Pearl version, such as an API base URL or an account ID, filled in everywhere before each call. | <span className="nl-swatch" data-tone="teal" />Teal |
 
 <Warning>
 **Post-call variables** are predefined by the platform: they can't be created or modified, and they're available only in **Post-Call Actions**, to send structured data (summaries, recordings) to your tools after the conversation.
@@ -270,16 +270,12 @@ A value sent for a variable, through a lead file or the API, can be up to **200 
 
 ---
 
-<span style={{ fontSize: '18px', fontWeight: 600 }}>
-  Adding Variables via API
-</span>
+### Adding Variables via API
 
 1. **Use the Add Lead API Endpoint**: `PUT /v1/Outbound/{outboundId}/Lead`.
 2. **Include Variables** in the `callData` field of your JSON payload.
 
-<Card title="Example Request">
-
-```http
+```http Example Request lines
 PUT /v1/Outbound/{outboundId}/Lead
 Content-Type: application/json
 Authorization: Bearer <token>
@@ -293,20 +289,15 @@ Authorization: Bearer <token>
   }
 }
 ```
-</Card>
 
 ---
 
-<span style={{ fontSize: '18px', fontWeight: 600 }}>
-  Sending Variables in Single On-Demand Calls
-</span>
+### Sending Variables in Single On-Demand Calls
 
 1. **Use the Make Call API Endpoint**: `POST /v1/Outbound/{outboundId}/Call`.
 2. **Include Variables** in the `callData` field of your JSON payload.
 
-<Card title="Example Request">
-
-```http
+```http Example Request lines
 POST /v1/Outbound/{outboundId}/Call
 Content-Type: application/json
 Authorization: Bearer <token>
@@ -319,7 +310,6 @@ Authorization: Bearer <token>
   }
 }
 ```
-</Card>
 
 ---
 
@@ -360,17 +350,17 @@ This is automatic: you don't need to ask PearlVibe for it or mention gender in y
 
 ---
 
-<Note>
-Best Practices for Using Variables
+## Best Practices
 
-- **Use Descriptive Names**: Clearly name variables for easy identification (e.g. `customerEmail`).
-- **Describe In-call Variables**: The **Description** is what tells Pearl what to collect and when.
-- **Define Variables Early**: Plan your variables before building the conversation flow.
-- **Avoid Unnecessary Variables**: Only create variables that are essential to your conversation.
-- **Test Thoroughly**: Run test calls to make sure variables are filled as intended.
-- **Handle Data Securely**: Be cautious with personal and sensitive information.
-- **Use Allowed Values and Codes**: When appropriate, define allowed values and codes for cleaner data.
-</Note>
+A few habits keep your variables easy to find, reliable to fill, and safe to handle, from the first draft of a flow to the calls it runs in production:
+
+- **Use Descriptive Names:** clearly name variables for easy identification (e.g. `customerEmail`).
+- **Describe In-call Variables:** the **Description** is what tells Pearl what to collect and when.
+- **Define Variables Early:** plan your variables before building the conversation flow.
+- **Avoid Unnecessary Variables:** only create variables that are essential to your conversation.
+- **Test Thoroughly:** run test calls to make sure variables are filled as intended.
+- **Handle Data Securely:** be cautious with personal and sensitive information.
+- **Use Allowed Values and Codes:** when appropriate, define allowed values and codes for cleaner data.
 
 ---
 

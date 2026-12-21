@@ -37,7 +37,7 @@ The **Generic** channel connects your own messaging system to a Pearl Text agent
 
 The integration uses two webhooks:
 
-```text
+```text lines
 Your system  ──POST──▶  NLPearl inbound URL      (user messages and control actions)
 Your system  ◀──POST──  Your outbound URL        (Pearl replies and events)
 ```
@@ -116,7 +116,7 @@ https://text.inbound.platform.nlpearl.ai:8443/Generic/{channelId}
 
 Send every request as JSON and include the channel secret:
 
-```http
+```http lines
 Content-Type: application/json
 X-Pearl-Secret: <your-channel-secret>
 ```
@@ -129,7 +129,7 @@ Send a user message to:
 POST {baseUrl}/Message
 ```
 
-```json
+```json lines
 {
   "messageId": "m-12345",
   "chatId": "+1234567890",
@@ -186,7 +186,7 @@ After a human handoff, return the conversation to Pearl:
 POST {baseUrl}/HandoffToPearl
 ```
 
-```json
+```json lines
 {
   "chatId": "+1234567890"
 }
@@ -200,7 +200,7 @@ Close a conversation:
 POST {baseUrl}/EndConversation
 ```
 
-```json
+```json lines
 {
   "chatId": "+1234567890"
 }
@@ -214,7 +214,7 @@ Let a human agent take control at any time, without waiting for Pearl to hand of
 POST {baseUrl}/TakeOver
 ```
 
-```json
+```json lines
 {
   "chatId": "+1234567890"
 }
@@ -230,7 +230,7 @@ Add a reply your human agent sent from your own system to the NLPearl transcript
 POST {baseUrl}/ManualMessage
 ```
 
-```json
+```json lines
 {
   "chatId": "+1234567890",
   "text": "Sure, I can help you with that."
@@ -251,7 +251,7 @@ These control actions return `200` when successful, `400` when `chatId` is missi
 
 NLPearl sends each event to your outbound URL as a `POST` request with this envelope:
 
-```json
+```json lines
 {
   "type": "message",
   "channelId": "6a59f7e02254e81f5533f11d",
@@ -294,7 +294,7 @@ Other event types, including `typing` and `handoff`, are best-effort notificatio
 
 NLPearl includes these headers in every request to your outbound URL:
 
-```http
+```http lines
 X-Pearl-Timestamp: 1784281802
 X-Pearl-Signature: 3f1a9c...
 ```
@@ -307,7 +307,7 @@ HMAC-SHA256(secret, "{timestamp}.{rawBody}")
 
 Verify the signature and reject old timestamps to protect your endpoint against forged requests and replay attacks:
 
-```js
+```js lines
 const crypto = require("crypto");
 
 function verifyPearlWebhook(req, rawBody, secret) {

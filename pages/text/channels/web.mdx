@@ -114,7 +114,7 @@ On an **Open** channel, don't let your Pearl share personal data or act for a sp
   <Step title="Sign a token for each user">
     On your server, sign a token for the signed-in user with the secret, in **HS256**, with an expiry of **24 hours** at most. The studio shows this sample under **Signing a user's token**:
 
-    ```javascript
+    ```javascript lines
     // On your server, never in a page
     const jwt = require('jsonwebtoken');
 
@@ -141,7 +141,7 @@ On an **Open** channel, don't let your Pearl share personal data or act for a sp
   <Step title="Paste the new snippet">
     Copy the snippet again: a Verified channel's snippet hides the widget until your page calls `show()`, and asks your server for a token each time the widget connects (when the chat opens, reconnects, or continues on another page):
 
-    ```html
+    ```html lines
     <script>
       // Run this once your user is signed in. The function asks YOUR server
       // for the user's chat token each time a chat starts.

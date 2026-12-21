@@ -768,7 +768,7 @@ html:root.dark {
 [data-component-item="card-title"],
 [data-component-item="card-title"] [data-component-item="card-link"] {
   color: var(--nl-ds-neutral-1000);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 /* Tables, gridded (Noam's reference, 21/12): a 1px frame at the DS radius,
@@ -1672,16 +1672,160 @@ article.folium > div:has(img[src*="-cover."]) {
   margin-bottom: 80px;
 }
 
-/* An image inside a step: Mintlify's steps stack their content 4px apart,
-   so a screenshot sat right under the text. 16px between text and image,
-   above and below, only where text is there: a step that opens on an image
-   doesn't move. Each light/dark twin carries it, only one shows. */
-[data-component-item="steps-content"] > :is(p, ul, ol) ~ :is(div:has(> [data-component-item="frame"]), [data-component-item="frame"]) {
-  margin-top: 12px;
+/* A colour's square before its name (Noam 21/12): the variable groups on
+   Variables. The editor's variable chip colours (client: the placeholder
+   mixin), its fill (--color-<hue>-300) ringed with its text colour (-800). */
+.nl-swatch {
+  --nl-swatch-fill: #a7d2ff;
+  --nl-swatch-ring: #004dc9;
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-inline-end: 8px;
+  border-radius: 4px;
+  background-color: var(--nl-swatch-fill);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nl-swatch-ring) 60%, transparent);
+  vertical-align: -2px;
 }
 
-[data-component-item="steps-content"] > :is(div:has(> [data-component-item="frame"]), [data-component-item="frame"]):has(~ :is(p, ul, ol)) {
-  margin-bottom: 12px;
+/* The square and its name stay on one line. */
+td:has(> .nl-swatch) {
+  white-space: nowrap;
+}
+
+.nl-swatch[data-tone="green"] { --nl-swatch-fill: #a3e0af; --nl-swatch-ring: #007300; }
+.nl-swatch[data-tone="yellow"] { --nl-swatch-fill: #eeca7e; --nl-swatch-ring: #785000; }
+.nl-swatch[data-tone="teal"] { --nl-swatch-fill: #82e2dc; --nl-swatch-ring: #006c67; }
+
+:root[class~="dark"] .nl-swatch { --nl-swatch-fill: #1d4e8c; --nl-swatch-ring: #74b4ff; }
+:root[class~="dark"] .nl-swatch[data-tone="green"] { --nl-swatch-fill: #045f29; --nl-swatch-ring: #5ecd7b; }
+:root[class~="dark"] .nl-swatch[data-tone="yellow"] { --nl-swatch-fill: #694800; --nl-swatch-ring: #e4a700; }
+:root[class~="dark"] .nl-swatch[data-tone="teal"] { --nl-swatch-fill: #005e5a; --nl-swatch-ring: #00cfc7; }
+
+/* Code blocks, piste B (Noam 21/12): one block instead of Mintlify's three
+   layers (a sunken frame, a header row, a raised card with its shadow).
+   The callouts' 4% wash, 12px radius; the title, if any, small and grey
+   above the code; the copy button a square in the top-right corner; the
+   line numbers (the fence's `lines`) in grey on the left. */
+article.folium [data-component-item="code-block"] {
+  position: relative;
+  gap: 6px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--nl-ds-neutral-1000) 4%, transparent);
+}
+
+article.folium [data-component-item="code-block-header"] {
+  height: auto;
+  min-height: 0;
+}
+
+article.folium [data-component-item="code-block-title"] {
+  padding: 0;
+  color: var(--nl-ds-neutral-600);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+article.folium [data-component-item="code-block-title"]:empty {
+  display: none;
+}
+
+/* No title: the header holds only the copy, drawn out of the flow; the
+   gap under it goes too. */
+article.folium [data-component-item="code-block-header"]:not(:has([data-component-item="code-block-title"]:not(:empty))) {
+  margin-bottom: -6px;
+}
+
+article.folium [data-component-item="code-block-actions"] {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+}
+
+article.folium [data-component-item="code-block-copy"] {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--nl-ds-neutral-1000) 6%, transparent);
+  color: var(--nl-ds-neutral-600);
+}
+
+@media (hover: hover) {
+  article.folium [data-component-item="code-block-copy"]:hover {
+    background-color: color-mix(in srgb, var(--nl-ds-neutral-1000) 10%, transparent);
+    color: var(--nl-ds-neutral-1000);
+  }
+}
+
+article.folium [data-component-item="code-block-card"] {
+  background: transparent;
+  box-shadow: none;
+}
+
+article.folium [data-component-item="code-block-card"]::after {
+  display: none;
+}
+
+/* The code in regular, like the rest of the page; its column of numbers
+   just as wide as the longest number, flush with the title, 16px before
+   the code (js/code-block-shadow.js sets the code's side). */
+article.folium [data-component-item="code-block-code"] {
+  --cb-gutter: calc(var(--cb-digits) * 1ch);
+  padding-block: 0;
+  font-weight: 400;
+}
+
+/* The numbers scroll with the code rather than stay pinned on an opaque
+   strip of the page's colour, which drew a darker band in the wash. */
+article.folium [data-component-item="code-block-gutter"] {
+  position: static;
+  color: var(--nl-ds-neutral-500);
+}
+
+article.folium [data-component-item="code-block-gutter"] > span {
+  width: calc(var(--cb-gutter) + 16px);
+  padding-inline: 0 16px;
+  background: transparent;
+  line-height: 24px;
+}
+
+/* Regular everywhere in the page (Noam 21/12: no bold type, as in the DS),
+   but the titles in Familjen, which keep their 500 (the page title, h2 to
+   h4). This brings back the weights Mintlify gives its own pieces (step,
+   callout, card and code-block titles, pagination, buttons) and those
+   written in the pages (font-semibold, fontWeight: 600 in a style). Code
+   blocks keep their highlighting. */
+#mint-skip-target :not(
+    pre, pre *,
+    [data-layout-item="page-title"], [data-layout-item="page-title"] *,
+    article.folium > :is(h2, h3, h4), article.folium > :is(h2, h3, h4) *
+  ) {
+  font-weight: 400 !important;
+}
+
+/* Inside a step, the blocks breathe as in the page (Noam 21/12): Mintlify
+   stacks them 4px apart (gap-1), so a table sat against the screenshot
+   under it and a callout against its text. 16px between any two blocks,
+   their own margins dropped so none adds to it, and 8px under the step's
+   title. A hidden light/dark twin takes no room (display: none). */
+article.folium [data-component-item="steps-content"] {
+  row-gap: 16px;
+}
+
+article.folium [data-component-item="steps-content"] > * {
+  margin-block: 0;
+}
+
+article.folium [data-component-item="steps-content"] > [data-component-item="steps-title"] + * {
+  margin-top: -8px;
+}
+
+/* A step's title, in regular now, stands out by its colour: the text
+   colour, above the reading colour of what follows (Noam 21/12). */
+article.folium [data-component-item="steps-title"] {
+  color: var(--nl-ds-neutral-1000);
 }
 
 /* ==========================================================================

@@ -11,14 +11,14 @@ Whenever a field is labeled:
 
 you can insert variables using this syntax:
 
-```text
+```text lines
 {variableId}
 
 ```
 
 Example:
 
-```text
+```text lines
 Hello {firstName}, this is {agentName}.
 
 ```
@@ -43,7 +43,7 @@ Common usage:
 
 **Opening sentence example (pre-call only):**
 
-```text
+```text lines
 Hello, I’m {agentName}. Am I speaking with {firstName}?
 
 ```
@@ -62,7 +62,7 @@ Common usage:
 
 **Script example (collecting an in-call variable):**
 
-```text
+```text lines
 Please tell me your address. I will store it as {customerAddress}.
 
 ```
@@ -153,7 +153,7 @@ The one exception is the **JSON Path** column of an API action's Response Output
 
 Example script snippet:
 
-```text
+```text lines
 Ask the caller for their address and store it in {customerAddress}.
 If {customerAddress} is empty, ask again politely.
 
@@ -165,7 +165,7 @@ If {customerAddress} is empty, ask again politely.
 
 Example:
 
-```text
+```text lines
 https://example-crm.com/leads?phone={phoneNumber}&name={firstName}
 
 ```
@@ -176,7 +176,7 @@ https://example-crm.com/leads?phone={phoneNumber}&name={firstName}
 
 If a body field is a string value, it can include variables:
 
-```json
+```json lines
 {
   "key": "message",
   "type": "String",
@@ -202,7 +202,7 @@ The **JSON Path** column of a [Response Output Schema](/pages/api_action#path-sy
 
 Example path:
 
-```text
+```text lines
 collection[?(@.start_time startswith '{preferredDateIso}')][0].start_time
 
 ```
@@ -215,7 +215,7 @@ The placeholder is replaced with the variable's current value before the API res
 
 Example email body:
 
-```text
+```text lines
 Call ended for {firstName} {lastName}.
 Summary: {post_call_summary}
 Transcript: {post_call_transcript}

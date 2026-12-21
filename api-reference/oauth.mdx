@@ -75,7 +75,7 @@ NLPearl implements the **client credentials** grant: the app authenticates with 
 
 ## Requesting an Access Token
 
-```http
+```http lines
 POST https://api.nlpearl.ai/oauth/token
 Content-Type: application/x-www-form-urlencoded
 ```
@@ -101,7 +101,7 @@ Your credentials can be sent either in the request body or in an HTTP Basic head
 
 Also known as `client_secret_post`.
 
-```bash
+```bash lines
 curl -X POST "https://api.nlpearl.ai/oauth/token" \
      -H "Content-Type: application/x-www-form-urlencoded" \
      -d "grant_type=client_credentials" \
@@ -114,7 +114,7 @@ curl -X POST "https://api.nlpearl.ai/oauth/token" \
 
 Also known as `client_secret_basic`. The header value is `base64(client_id:client_secret)`.
 
-```bash
+```bash lines
 curl -X POST "https://api.nlpearl.ai/oauth/token" \
      -H "Content-Type: application/x-www-form-urlencoded" \
      -u "6a6c72b69b39e6add21204e7:YOUR_CLIENT_SECRET" \
@@ -132,7 +132,7 @@ curl -X POST "https://api.nlpearl.ai/oauth/token" \
 
 ### Response
 
-```json
+```json lines
 {
   "access_token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...",
   "token_type": "Bearer",
@@ -160,7 +160,7 @@ curl -X POST "https://api.nlpearl.ai/oauth/token" \
 
 Send the access token as a bearer token on any `/v2` endpoint:
 
-```bash
+```bash lines
 curl -X GET "https://api.nlpearl.ai/v2/Pearl" \
      -H "Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..."
 ```
@@ -247,7 +247,7 @@ Scope changes apply to **newly issued tokens**. A token issued before the change
 
 Every error comes back as JSON:
 
-```json
+```json lines
 {
   "error": "invalid_client",
   "error_description": "Client authentication failed"
@@ -263,13 +263,13 @@ Every error comes back as JSON:
 
 A `403` carries a challenge header and a machine-readable body:
 
-```http
+```http lines
 HTTP/1.1 403 Forbidden
 WWW-Authenticate: Bearer error="insufficient_scope",
                   error_description="The token does not carry the scope required by this endpoint"
 ```
 
-```json
+```json lines
 {
   "error": "insufficient_scope",
   "error_description": "The token does not carry the scope required by this endpoint"

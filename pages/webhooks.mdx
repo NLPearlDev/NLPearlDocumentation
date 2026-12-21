@@ -170,7 +170,7 @@ Each entry in the `eventLogs` array is one event of the call, as the call's **Ev
 - With **Send masked payloads** on (see [Mask Sensitive Info](/pages/inbound#mask-sensitive-info)), personal values masked in the call are also masked in the events, as `****`. With it off, the events are sent as they happened, like the transcript.
 </Info>
 
-```json
+```json lines
 "eventLogs": [
   {
     "type": "api",
@@ -270,7 +270,7 @@ Each entry in the `collectedInfo` array represents a variable captured during th
 
 ### Example Payload
 
-```json
+```json lines
 {
   "id": "64f3c300e4b0d3a5f1c9e299",
   "pearlId": "64f3b9ffe4b0d3a5f1c9e100",
@@ -375,7 +375,7 @@ The definition of **Success** and **NotSuccessful** is set at the Pearl level. R
 
 ### Example Payload
 
-```json
+```json lines
 {
   "id": "64f3c2a1e4b0d3a5f1c9e271",
   "pearlId": "64f3b9ffe4b0d3a5f1c9e100",
@@ -521,7 +521,7 @@ V1 includes an additional `RelatedId` field referencing the inbound or outbound 
 
 ### Example Payload
 
-```json
+```json lines
 {
   "Id": "64f3c300e4b0d3a5f1c9e299",
   "PearlId": "64f3b9ffe4b0d3a5f1c9e100",
@@ -618,7 +618,7 @@ V1 uses `OutboundId` to reference the campaign. V2 replaces this with `pearlId` 
 
 ### Example Payload
 
-```json
+```json lines
 {
   "Id": "64f3c2a1e4b0d3a5f1c9e271",
   "OutboundId": "64f3c1ffe4b0d3a5f1c9e200",

@@ -65,7 +65,7 @@ Sending a node type that is not allowed for the channel is rejected. For example
 
 ## Anatomy of a node
 
-```json
+```json lines
 {
   "nodeId": "triage",
   "name": "Triage the caller",
@@ -139,7 +139,7 @@ Write transition names as readable **conditions**, not code. Use "Age greater th
 
 Every flow needs an entry point. In most flows that is a single **OpeningSentence** node (`nodeType: 2`).
 
-```json
+```json lines
 {
   "nodeId": "opening",
   "name": "Greeting",
@@ -188,7 +188,7 @@ Its transitions are special: each one must set `apiResult`, and each one must le
 
 **Two openings (branch on the outcome):** the Success transition leads to the "known customer" opening, the Failure transition to the "unknown customer" opening. They must point at two different OpeningSentence nodes.
 
-```json
+```json lines
 {
   "nodeId": "lookup",
   "name": "Customer lookup",
@@ -223,7 +223,7 @@ A flow is only valid when it is fully connected. The rules:
 
 A simple linear chain looks like this (order in the array does not matter, the `toNodeId` links do the wiring):
 
-```json
+```json lines
 "nodes": [
   {
     "nodeId": "opening",
@@ -278,7 +278,7 @@ Action nodes do work instead of talking. Each carries the settings object that m
 
 `apiSettings` (`method` codes: `1` GET, `2` POST, `3` PUT, `4` DELETE, `5` PATCH):
 
-```json
+```json lines
 {
   "nodeId": "checkAvail",
   "name": "Check availability",
@@ -310,7 +310,7 @@ A TransferCall node behaves differently depending on how it is reached, and this
 | **Wired** (another node has a transition into it) | **Not allowed** | The flow decides when the transfer happens. |
 | **Floating** (no incoming transition) | **Required** | The agent fires the transfer on its own, based on the description, from anywhere in the call. |
 
-```json
+```json lines
 {
   "nodeId": "toBilling",
   "name": "Transfer to billing",
@@ -339,7 +339,7 @@ The structure has two parts:
 
 When the call ends, the platform evaluates all of EndCall's transitions at once. Each condition that is true triggers its container, and multiple containers can fire in parallel (logical OR). Use a transition named "Always" for a container that should run on every call.
 
-```json
+```json lines
 "nodes": [
   {
     "nodeId": "endCall",
@@ -418,7 +418,7 @@ The node logic above is identical for both channels. The differences are the nod
 
 By default, the agent waits for the caller to reply after a node's script. Set `autoContinue` to `true` on an OpeningSentence or Dialogue node and the agent moves on to the next step right after speaking. Use it on lines that don't ask the caller anything, such as a disclaimer or a short explanation. It is the **Auto Continue** switch of the [Dialogue node](/pages/dialogue) in the flow editor.
 
-```json
+```json lines
 {
   "nodeId": "disclaimer",
   "name": "Recording disclaimer",
@@ -439,7 +439,7 @@ By default, the agent waits for the caller to reply after a node's script. Set `
 
 The Text equivalent of a transfer. It hands the conversation to a human and can fire inline notifications through its `handOffAction` array. Those sub-actions may be SMS (`50`), Email (`51`), or API (`40`), have **no transitions** of their own, and the Hand-Off node itself transitions to EndCall.
 
-```json
+```json lines
 {
   "nodeId": "handoff",
   "name": "Escalate to a human",
@@ -475,7 +475,7 @@ See the [Hand-Off node](/pages/text/handoff_action) guide for the full behavior.
 
 Send the whole thing at once. The request wrapper is the same shape for both channels (only the settings variant differs):
 
-```json
+```json lines
 {
   "name": "Bright Dental Reception",
   "pearl": {
