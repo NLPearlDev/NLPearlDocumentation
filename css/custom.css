@@ -771,8 +771,68 @@ html:root.dark {
   font-weight: 500;
 }
 
+/* Tables, gridded (Noam's reference, 21/12): a 1px frame at the DS radius,
+   a line between the columns and under each row, the header in grey on
+   a faint band, 7/10 padding as in the reference. Lines and header are
+   washes of the text colour, so they stay a step lighter (darker in light
+   mode) than whatever they sit on, page, callout or accordion (Noam): 6%
+   and 2% give neutral-200 and the cards' fill on the page. Mintlify
+   sets every column to the same 7.5rem in a fixed layout: an auto layout
+   gives the short ones (a field name, a type) their content's width and
+   the rest to the long one. */
+[data-component-item="docs-table"] {
+  --docs-table-line: color-mix(in srgb, var(--nl-ds-neutral-1000) 6%, transparent);
+  --docs-table-frame: 1px;
+  --docs-table-radius: 8px;
+  --docs-table-room: 0px;
+  --docs-table-edge: 10px;
+  --docs-table-head-bg: color-mix(in srgb, var(--nl-ds-neutral-1000) 2%, transparent);
+  --docs-table-cell-py: 7px;
+  --docs-table-head-py: 7px;
+  --docs-table-line-start: 1px;
+  --docs-table-line-bottom: 1px;
+  /* Mintlify's "anywhere" lets a word break at any letter, so in an auto
+     layout a column of field names shrinks to a few letters; "break-word"
+     keeps words whole and breaks one only if it can't fit at all. */
+  --docs-table-wrap: break-word;
+}
+
+/* The table sets its own --docs-table-wrap: the value goes here too. */
+[data-component-item="docs-table"] table {
+  --docs-table-wrap: break-word;
+  table-layout: auto;
+}
+
+[data-component-item="docs-table"] :is(th, td) {
+  width: auto;
+  padding-inline: 10px;
+}
+
+/* The first column holds labels ("Manual edit", "Outbound campaigns"): in
+   an auto layout a long description leaves it its narrowest width, one
+   word a line. 11rem keeps the short ones on one line; the 43 long ones
+   (sentences, URLs) still wrap. */
+[data-component-item="docs-table"] :is(th, td):first-child {
+  min-width: 11rem;
+  border-inline-start-width: 0;
+}
+
+[data-component-item="docs-table"] tbody tr:last-child > td {
+  border-bottom-width: 0;
+}
+
+article.folium thead [data-component-item="docs-table-header-cell"] {
+  color: var(--nl-ds-neutral-600);
+}
+
 [data-component-item="alert"] [data-slot="alert-description"] :is(strong, b) {
   color: var(--nl-alert-fg);
+}
+
+/* In the grey callout, whose text is the page's, bold stays the page's
+   bold: the text colour, not the callout's grey. */
+[data-component-item="alert"][data-variant="default"] [data-slot="alert-description"] :is(strong, b) {
+  color: var(--nl-ds-neutral-1000);
 }
 
 /* Text drawn as on the platform (client: styles/_reset.scss). Without it,
@@ -1220,19 +1280,17 @@ body {
 }
 
 /* ==========================================================================
-   Reading text, at the website's scale (d_website: --texte-lecture-taille
-   and blog-post.ds.scss), sized down for the docs. The website reads at
-   20px over 672px (67 characters a line); the docs at 15px over 704px made
-   95. Here 18px, line-height 1.65: about 78 a line.
+   Reading text: one size, 16px, for the page and for everything boxed in
+   it (callouts, cards, accordions, tables). It read at 18px with the boxes
+   at 15px: two sizes for the same kind of text, Noam 21/12 (15px tried,
+   16 kept). 16px over 704px is about 85 characters a line.
    Mintlify sizes its text from --folium-size on the article (.folium), the
    headings in em of it. The headings take the website's: h2 in Familjen
    26px, h3 20px, h4 18px, all 500 (Mintlify drew them 600), -0.02em on h2.
-   Boxed pieces (callouts, cards, tables, code) stay at 15px: they are
-   interface, not reading.
    ========================================================================== */
 
 article.folium {
-  --folium-size: 18px;
+  --folium-size: 16px;
   --folium-leading: 1.65;
 }
 
@@ -1258,10 +1316,11 @@ article.folium > h4 {
   letter-spacing: normal;
 }
 
-/* Callouts set their own 15px; cards, accordions and tables outside a
-   callout inherit the article's, so they get it back here. */
-article.folium :is([data-component-item="card"], [data-component-item*="accordion"], [data-component-item="docs-table"]) {
-  font-size: 15px;
+/* Boxes at the page's size: Mintlify writes 15px on callouts (and on
+   cards, accordions and tables outside the article). */
+article.folium :is([data-component-item="card"], [data-component-item*="accordion"], [data-component-item="docs-table"]),
+[data-component-item="alert"] :is([data-slot="alert-title"], [data-slot="alert-description"]) {
+  font-size: 16px;
   line-height: 1.6;
 }
 
