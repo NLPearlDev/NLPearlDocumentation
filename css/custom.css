@@ -825,6 +825,91 @@ article.folium thead [data-component-item="docs-table-header-cell"] {
   color: var(--nl-ds-neutral-600);
 }
 
+/* Accordions as the platform's (client: ds/accordion, the Find Call pane),
+   Noam 21/12:
+   - no line between them (Mintlify draws a top border on each but the
+     first) and no band over the whole item on hover;
+   - the head in grey (text-tint, neutral-900); on hover a stronger wash
+     and the title and chevron in the text colour;
+   - the open content in a full block, 12px radius, 4px under its head.
+   - one open at a time in a group: js/accordion-single.js.
+   The fills are washes of the text colour, so they follow a callout's
+   fill as the tables do. */
+article.folium [data-component-item="accordion"] {
+  --accordion-item-hover: linear-gradient(transparent, transparent);
+  --accordion-indicator-color: var(--nl-ds-neutral-900);
+  --accordion-indicator-hover: var(--nl-ds-neutral-1000);
+  --accordion-trigger-hover: var(--nl-ds-neutral-1000);
+  gap: 4px;
+  background: transparent;
+}
+
+article.folium [data-component-item="accordion"] > [data-component-item="accordion-item"] {
+  border-top-width: 0;
+}
+
+/* The head has its own fill (Noam 21/12), a 2.5% wash, under the block's
+   4%, at the column's width: its text lines up with the block's (16px in).
+   The open one's head stands out from the others: a 6% wash and the text
+   colour, chevron included, as on hover. */
+/* The heads' fills are washes of a cool grey, not of the text colour: on
+   the warm page (#212120, #f5f3f0) the text colour's wash read reddish
+   next to the blue callouts (Noam 21/12). These two come out neutral grey:
+   about rgb(39) closed and rgb(46) open in dark mode. */
+article.folium [data-component-item="accordion"] {
+  --nl-accordion-head: color-mix(in srgb, #9ea3b0 5%, transparent);
+  --nl-accordion-head-strong: color-mix(in srgb, #9ea3b0 10%, transparent);
+}
+
+/* Light mode: a darker cool grey, for the same neutral grey. */
+:root:not([class~="dark"]) article.folium [data-component-item="accordion"] {
+  --nl-accordion-head: color-mix(in srgb, #5f6672 5%, transparent);
+  --nl-accordion-head-strong: color-mix(in srgb, #5f6672 10%, transparent);
+}
+
+article.folium [data-component-item="accordion-trigger"] {
+  padding: 6px 16px;
+  border-radius: 12px;
+  background-color: var(--nl-accordion-head);
+  color: var(--nl-ds-neutral-900);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+article.folium [data-component-item="accordion-trigger"][aria-expanded="true"] {
+  --accordion-indicator-color: var(--nl-ds-neutral-1000);
+  background-color: var(--nl-accordion-head-strong);
+  color: var(--nl-ds-neutral-1000);
+}
+
+@media (hover: hover) {
+  article.folium [data-component-item="accordion-trigger"]:hover {
+    background-color: var(--nl-accordion-head-strong);
+    color: var(--nl-ds-neutral-1000);
+  }
+}
+
+article.folium [data-component-item="accordion-trigger"]:focus-visible {
+  background-color: var(--nl-accordion-head-strong);
+  color: var(--nl-ds-neutral-1000);
+}
+
+article.folium [data-component-item="accordion-panel-box"] {
+  margin: 4px 0 8px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--nl-ds-neutral-1000) 4%, transparent);
+}
+
+article.folium [data-component-item="accordion-panel-box"] > :first-child {
+  margin-top: 0;
+}
+
+article.folium [data-component-item="accordion-panel-box"] > :last-child {
+  margin-bottom: 0;
+}
+
 [data-component-item="alert"] [data-slot="alert-description"] :is(strong, b) {
   color: var(--nl-alert-fg);
 }
