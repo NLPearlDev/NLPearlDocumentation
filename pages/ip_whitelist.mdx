@@ -29,13 +29,9 @@ iconType: "light"
   </Frame>
 </div>
 
----
-
 ## Overview
 
 Every HTTP request that NLPearl sends to your systems comes from a **fixed set of public IP addresses**. If your server is behind a firewall, a WAF, a cloud security group, or any policy that only accepts known sources, add these addresses to its allowlist so the requests reach your endpoint.
-
----
 
 ## IP Addresses to Allow
 
@@ -57,8 +53,6 @@ Allow **all** the addresses below. A request can come from any of them, so allow
 <Check>
 If your firewall expects CIDR notation, add each address as a single host with the `/32` suffix (for example `18.156.70.239/32`).
 </Check>
-
----
 
 ## Where It Applies
 
@@ -83,8 +77,6 @@ These addresses cover every request NLPearl sends to a URL you configured:
 This page covers the HTTP requests NLPearl **sends** to you. To receive calls from your own SIP infrastructure, the SIP trunk has its own IP settings: see [Custom VoIP](/pages/custom_voip).
 </Note>
 
----
-
 ## Setting Up the Allowlist
 
 <Steps>
@@ -108,8 +100,6 @@ This page covers the HTTP requests NLPearl **sends** to you. To receive calls fr
 <Check>
 An IP allowlist works best **alongside** authentication, not instead of it. Keep verifying requests with [Credentials](/pages/api_action#credentials-authentication) on your webhooks and API nodes, or with the [webhook signatures](/pages/text/channels/generic#verify-webhook-signatures) of the Generic channel.
 </Check>
-
----
 
 <Columns cols={2}>
   <Card title="Webhooks" icon="/icons/hugeicons/webhook.svg" iconType="light" href="/pages/webhooks">

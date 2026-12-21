@@ -155,12 +155,19 @@ details.accordion p[data-component-part="accordion-title"] {
   border-color: rgb(255 255 255 / 0.1);
 }
 
-/* Tabs framed like a card. */
+/* Tabs framed like a card. As much room under the panel as on its sides
+   (Noam 21/12: a code block ended 7px from the bottom, a text 11px, for
+   21px on the sides). A closing paragraph gives back the 4px of its line
+   under the letters, so a text ends 21px from the edge too. */
 .tabs-frame {
   margin: 1.25rem 0;
-  padding: 4px 20px 6px;
+  padding: 4px 20px 20px;
   border: 1px solid rgb(3 7 18 / 0.1);
   border-radius: 16px;
+}
+
+.tabs-frame [role="tabpanel"] > p:last-child {
+  margin-bottom: -4px;
 }
 
 :root[class~="dark"] .tabs-frame {
@@ -1641,12 +1648,31 @@ article.folium :is(strong, b) {
   border-radius: var(--nl-frame-inner-radius);
 }
 
+/* Mintlify turns a YouTube iframe into its own player (video-embed), framed
+   as ours (4px around, 12 and 8px corners) but on the page's colour, so the
+   frame did not show: it takes the frames' neutral-100. */
+[data-component-item="video-embed"] {
+  background-color: var(--nl-ds-neutral-100);
+}
+
+/* A cover that is not a -cover. picture (Noam 21/12): a page's top video
+   (<div className="nl-cover"><iframe>), or the docs' cover (DocsCover, world
+   map and wordmark) given by default to a page that had no picture
+   (<div className="nl-cover"><Frame><DocsCover>). They take the covers'
+   width and room; DocsCover drops its own margin and corners for the
+   frame's. */
+.nl-cover [data-component-item="frame"] [role="img"] {
+  margin: 0 !important;
+  border-radius: var(--nl-frame-inner-radius) !important;
+}
+
 /* The cover (the picture whose file ends in -cover.) runs wider than the
    text on a wide screen: up to 800px against the text's 704px (48px out on
    each side), centred on it, keeping 48px from the menu and from the right
    edge. Never narrower than the text. */
 @media (width >= 63.875rem) {
-  [data-component-item="frame"]:has(img[src*="-cover."]) {
+  [data-component-item="frame"]:has(img[src*="-cover."]),
+  .nl-cover :is([data-component-item="frame"], [data-component-item="video-embed"]) {
     --nl-cover-width: clamp(100%, calc(100vw - 284px - 96px), 800px);
 
     width: var(--nl-cover-width);
@@ -1661,11 +1687,13 @@ article.folium :is(strong, b) {
    the top of the page; above the cover, Mintlify's 48px from the
    description stay. The separator follows the second twin (dark), the
    space goes under each twin, of which only one shows. */
-article.folium > div:has(img[src*="-cover."]) + hr {
+article.folium > div:has(img[src*="-cover."]) + hr,
+article.folium > .nl-cover + hr {
   display: none;
 }
 
-article.folium > div:has(img[src*="-cover."]) {
+article.folium > div:has(img[src*="-cover."]),
+article.folium > .nl-cover {
   margin-bottom: 80px;
 }
 

@@ -29,8 +29,6 @@ iconType: "light"
   </Frame>
 </div>
 
----
-
 ## Web Channel
 
 The **Web** channel adds an NLPearl chat widget to your website. Your visitors chat with your Pearl in a window at the corner of the page: they can type, send voice notes and files, and continue the conversation as a voice call.
@@ -40,8 +38,6 @@ You design the widget on the platform, copy one snippet, and paste it on your si
 <Note>
 A Web channel works with **inbound** text Pearls only. It can't be used for outbound campaigns.
 </Note>
-
----
 
 ## Set Up the Channel
 
@@ -85,8 +81,6 @@ A Web channel works with **inbound** text Pearls only. It can't be used for outb
 You can also connect a Web channel from the Pearl itself: in **Text Channel**, click **Add a channel** and choose **Web**. Its studio opens once it's connected.
 
 To come back to the studio later, click the **⋯** menu of your channel in **Text Channels**, then **Manage**.
-
----
 
 ## Open or Verified
 
@@ -159,8 +153,6 @@ Treat the secret like a password. **Rotate secret** stops the tokens signed with
 
 On a Verified channel, the same signed-in user continues the same conversation from any device or browser. New `vars` in a token apply from the user's next conversation.
 
----
-
 ## Design the widget
 
 The studio shows a live preview of your widget on a sample website. Its **Design** tab sets the look:
@@ -184,8 +176,6 @@ The studio shows a live preview of your widget on a sample website. Its **Design
 The look travels inside the snippet. After you save a design change, copy the snippet again and paste it on your site. The settings of the **Settings** tab don't need a new snippet.
 </Warning>
 
----
-
 ## Channel settings
 
 The studio's **Settings** tab holds the channel's details (name, websites, Who can chat, Voice notes, Files) and its **Widget key**.
@@ -194,8 +184,6 @@ The studio's **Settings** tab holds the channel's details (name, websites, Who c
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/web-channel-studio-settings.png" alt="The Settings tab of the Web channel studio, with the widget key" className="rounded-[14px]" /></Frame></div>
 
 The **Widget key** identifies your channel in the snippet. **Rotate widget key** gives it a new one: every snippet with the current key stops opening chats at once, so paste the new snippet on your site afterwards.
-
----
 
 ## Voice notes and files
 
@@ -211,8 +199,6 @@ Listening to a voice note uses credits per minute of audio. A voice reply costs 
 
 A visitor can send up to **5 files** per message, by the attach button, by dragging them onto the chat, or by pasting them. Files the channel doesn't take (turned off, too large, or of an unsupported kind) are refused when the visitor attaches them: they never reach your Pearl and use no credits.
 
----
-
 ## Voice calls
 
 With **Voice Calls** on in your Pearl's settings, the widget shows a call button (**Start a voice call**). A visitor who presses it continues the same conversation by voice, and what was said comes back to the chat when the call ends. See [Voice Calls](/pages/text/agent_customization#voice-calls).
@@ -225,8 +211,6 @@ With **Voice Calls** on in your Pearl's settings, the widget shows a call button
 - The call button is hidden while a team member has taken over the chat, and taking a chat over during a call ends the call. Closing or minimizing the widget hangs up the call.
 - If your Pearl says goodbye on the call, the conversation closes as after a written goodbye. A handoff on the call gives the chat to a team member.
 - A call uses one of your Pearl's agents until it ends. While all its agents are on calls, your Pearl's written replies wait.
-
----
 
 ## What your visitors see
 
@@ -251,8 +235,6 @@ When the chat can't open, the widget tells the visitor why, in the widget's lang
 
 If the chat server can't be reached, the widget shows *Connection error* and tries again on its own. While a conversation is on screen, the widget shows *The chat is unavailable right now.* whatever the reason.
 
----
-
 ## Control the widget from your page
 
 The snippet adds an `nlpearlChat` object to your page. Its methods can be chained:
@@ -274,8 +256,6 @@ If your site sets a Content Security Policy, allow the widget: `https://text.age
 
 The widget keeps the visitor's chat in your site's `localStorage` (under `nlpearl.wex.<widget key>`), so it can continue from page to page. It sets no cookies.
 
----
-
 ## Conversations, API, and webhooks
 
 - A Web conversation shows in your Pearl's conversations like any other chat. Its `to` is the channel's name.
@@ -284,8 +264,6 @@ The widget keeps the visitor's chat in your site's `localStorage` (under `nlpear
 - A voice call is part of its chat: the conversation's transcript includes what was said on the call, and its credits include the call's. The call's spoken lines are timed within that call's recording.
 - One [Call Webhook](/pages/webhooks) is sent when the conversation ends, for the whole conversation, calls included.
 - In [Get Text Channels](/api-reference/v2/pearlSettings/get-text-channels), a Web channel has `channel` `8`.
-
----
 
 <Columns cols={2}>
   <Card title="Inbound Settings" icon="/icons/hugeicons/message-incoming-02.svg" iconType="light" href="/pages/text/inbound">

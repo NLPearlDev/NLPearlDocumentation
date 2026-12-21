@@ -5,6 +5,10 @@ icon: "/icons/hugeicons/security-check.svg"
 iconType: "light"
 ---
 
+import { DocsCover } from "/snippets/docs-cover.jsx";
+
+<div className="nl-cover"><Frame><DocsCover badge="api" alt="NLPearl API cover" /></Frame></div>
+
 <Note>
   Looking for the simpler scheme? An **API key** is one secret with full access
   to your workspace, best for your own backend code - see [API Secret
@@ -21,8 +25,6 @@ NLPearl implements the **client credentials** grant: the app authenticates with 
   OAuth 2.0 apps and API keys both live on the **API Access** page of your
   workspace settings. Creating either one requires an active subscription.
 </Info>
-
----
 
 ## Creating an OAuth 2.0 App
 
@@ -70,8 +72,6 @@ NLPearl implements the **client credentials** grant: the app authenticates with 
   never ship it in a browser, a mobile app or a public repository. If you lose
   it or it leaks, [rotate it](#rotating-the-client-secret).
 </Warning>
-
----
 
 ## Requesting an Access Token
 
@@ -154,8 +154,6 @@ curl -X POST "https://api.nlpearl.ai/oauth/token" \
   Do not request a new one on every API call.
 </Note>
 
----
-
 ## Calling the API
 
 Send the access token as a bearer token on any `/v2` endpoint:
@@ -170,8 +168,6 @@ curl -X GET "https://api.nlpearl.ai/v2/Pearl" \
   scheme](/api-reference/api_secret_key) - the workspace the token belongs to is
   already part of the token.
 </Note>
-
----
 
 ## Scopes
 
@@ -231,8 +227,6 @@ Open the app with the **edit** button, tick or untick scopes, then click **Save 
 
 Scope changes apply to **newly issued tokens**. A token issued before the change keeps the scopes it was created with until it expires.
 
----
-
 ## Errors
 
 ### Token endpoint
@@ -282,8 +276,6 @@ WWW-Authenticate: Bearer error="insufficient_scope",
   return the same result. Retrying a `403` in a loop will never succeed.
 </Warning>
 
----
-
 ## Rotating the Client Secret
 
 Rotation replaces an app's secret without changing its Client ID, its scopes, or anything else about it. Use it when a secret may have been exposed, or as routine hygiene.
@@ -309,8 +301,6 @@ Rotation replaces an app's secret without changing its Client ID, its scopes, or
 </Warning>
 
 Access tokens that were already issued stay valid until they expire - rotation blocks new tokens, it does not revoke the ones already in circulation. To cut an integration off immediately, delete the app with the **delete** button on the API Access page.
-
----
 
 ## Token Format and Discovery
 

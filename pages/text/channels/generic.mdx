@@ -29,8 +29,6 @@ iconType: "light"
   </Frame>
 </div>
 
----
-
 ## Generic Channel
 
 The **Generic** channel connects your own messaging system to a Pearl Text agent. Use it with your own web chat, mobile app, CRM inbox, or any custom platform instead of one of NLPearl's built-in integrations. For a ready-made chat widget on your website, use the [Web](/pages/text/channels/web) channel.
@@ -43,8 +41,6 @@ Your system  ◀──POST──  Your outbound URL        (Pearl replies and ev
 ```
 
 The exchange is asynchronous. When you send a user message, NLPearl immediately returns `202 Accepted`. Pearl's reply is delivered shortly afterward as a separate `POST` request to your outbound URL.
-
----
 
 ## Set Up the Channel
 
@@ -109,8 +105,6 @@ Your inbound base URL is:
 ```text
 https://text.inbound.platform.nlpearl.ai:8443/Generic/{channelId}
 ```
-
----
 
 ## Send Requests to NLPearl
 
@@ -245,8 +239,6 @@ NLPearl records the message but does **not** deliver it, since your platform alr
 
 These control actions return `200` when successful, `400` when `chatId` is missing, or `404` when no active conversation exists for the supplied `chatId`.
 
----
-
 ## Receive Events from NLPearl
 
 NLPearl sends each event to your outbound URL as a `POST` request with this envelope:
@@ -287,8 +279,6 @@ Your HTTP response controls delivery retries for `message` events:
 | Other `4xx` | The failure is treated as permanent and is not retried. |
 
 Other event types, including `typing` and `handoff`, are best-effort notifications and are not retried.
-
----
 
 ## Verify Webhook Signatures
 
@@ -340,8 +330,6 @@ Compute the HMAC over the raw request body bytes before parsing the JSON. Re-ser
 
 If you configured a custom authentication header, NLPearl includes it alongside the signature headers.
 
----
-
 ## Handle Human Handoffs
 
 A handoff can start in two ways: Pearl steps aside on its own and sends a `handoff` event, or your agent takes control directly with `/TakeOver`. Either way, Pearl stays silent until the conversation is returned to it.
@@ -358,8 +346,6 @@ A handoff can start in two ways: Pearl steps aside on its own and sends a `hando
   </Step>
 </Steps>
 
----
-
 ## Rotate the Secret
 
 Open the Generic channel window (**⋯** → **Manage** in **Text Channels**) and click **Rotate** beside the **Signing secret**. Confirm with **Rotate secret** to generate a new one.
@@ -370,8 +356,6 @@ Open the Generic channel window (**⋯** → **Manage** in **Text Channels**) an
 The previous secret becomes invalid immediately.
 
 Update the secret used for both the `X-Pearl-Secret` request header and webhook signature verification at the same time. Otherwise, your inbound requests and outbound webhook verification will fail until both sides use the new value.
-
----
 
 ## Limits
 
@@ -387,8 +371,6 @@ Update the secret used for both the `X-Pearl-Secret` request header and webhook 
 <Warning>
 The channel must be assigned to a running Pearl. If the Pearl is stopped or no Pearl is connected, inbound calls return `400` with `"This channel is not connected to a Pearl."`.
 </Warning>
-
----
 
 <Card title="Inbound" icon="/icons/hugeicons/call-incoming-03.svg" iconType="light" href="/pages/text/inbound">
   Configure how your Pearl handles incoming conversations, inactivity, transcripts, and webhooks.

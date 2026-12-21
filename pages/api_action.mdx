@@ -41,8 +41,6 @@ The **API** node sends an HTTP request to your own system or to a third-party se
 
 The form is the same in all three cases. Only the available variables, the response handling, and the transitions differ (see [Context Differences](#context-differences)). It works on voice and text Pearls alike: on a text Pearl, the tabs are called **Pre-Chat**, **In-Chat**, and **Post-Chat**.
 
----
-
 ## Adding an API Node
 
 In the [PearlVibe editor](/pages/pearl_vibe), click **Add Node** at the bottom of the canvas, then pick the moment the request should run. You can also ask PearlVibe to add one for you in the chat (**Build** mode).
@@ -73,8 +71,6 @@ In the [PearlVibe editor](/pages/pearl_vibe), click **Add Node** at the bottom o
 </Check>
 
 To configure the node by hand, click it on the canvas and open it with the pencil of its tile in the chat (**Manual edit**), or hover it and click **Edit Manually**. Your changes are kept once you click **Save Changes**.
-
----
 
 ## Configuring the Request
 
@@ -198,8 +194,6 @@ Many APIs expect a **nested JSON structure** in their request body. Use dot nota
   ```
 </Card>
 
----
-
 ## Response Output Schema & Variable Assignment
 
 <Warning>
@@ -291,8 +285,6 @@ A slice or a recursive `..` search can match several values at once. Assign one 
   </Info>
 </Card>
 
----
-
 ## Credentials (Authentication)
 
 If your API requires authentication, use a **Credential**. In the node's **Options**, turn on **Credentials** and pick one in **Token**. **Add New** opens your Pearl's credentials, and the pencil next to the selected one (**Edit**) opens its settings. Leave **Credentials** off if no authentication is needed. Credentials are shared by the whole Pearl.
@@ -314,8 +306,6 @@ The platform adds the selected credential to each request. A **Refresh Token** c
   - Centralized management when multiple API nodes reuse the same token
   - No need to parse token responses manually, the platform extracts the token for you
 </Check>
-
----
 
 ## Context Differences
 
@@ -368,8 +358,6 @@ Environment variables are available in all three.
   </Tab>
 </Tabs>
 
----
-
 ## Testing Your API
 
 Use the **Test the API** block at the bottom of the form. Testing sends a real request to your API.
@@ -398,8 +386,6 @@ Use the **Test the API** block at the bottom of the form. Testing sends a real r
 <Check>
   Test and perfect your setup before putting the Pearl in production.
 </Check>
-
----
 
 <Columns cols={1}>
   <Card title="Variables" icon="/icons/hugeicons/2nd-bracket.svg" iconType="light" href="/pages/variables">

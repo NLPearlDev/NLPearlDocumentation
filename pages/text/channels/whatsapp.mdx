@@ -29,8 +29,6 @@ iconType: "light"
   </Frame>
 </div>
 
----
-
 ## WhatsApp Channel
 
 Connect your Pearl Text agent to **WhatsApp** through your WhatsApp Business account. Pearl replies using the flow, knowledge, and actions defined in your Pearl, across both [inbound](/pages/text/inbound) conversations and [outbound](/pages/text/outbound) campaigns. Outbound campaigns open each conversation with a WhatsApp template approved by Meta (see [Outbound campaigns and templates](#outbound-campaigns-and-templates)).
@@ -46,8 +44,6 @@ The connection runs through **Meta Embedded Signup**: a Meta window opens on the
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/whatsapp-add-channel-chooser.png" alt="WhatsApp in the Add a Channel window opened from a Pearl's Settings" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/whatsapp-add-channel-chooser.png" alt="WhatsApp in the Add a Channel window opened from a Pearl's Settings" className="rounded-[14px]" /></Frame></div>
-
----
 
 ### Choose a connection mode
 
@@ -67,8 +63,6 @@ Both modes share WhatsApp's [messaging limits](https://developers.facebook.com/d
 <Note>
 If you already use the number in the WhatsApp Business app, choose **Coexistence** - you keep your app and chat history while Pearl handles conversations on the same number. Choose **Dedicated** for high-volume campaigns or when the channel must not depend on a phone.
 </Note>
-
----
 
 ### Connect in Coexistence mode
 
@@ -171,8 +165,6 @@ Before you start, keep your number active in the **WhatsApp Business app** on yo
 - For the full technical details, see [Meta's coexistence documentation](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users).
 </Info>
 
----
-
 ### Connect in Dedicated mode
 
 <Steps>
@@ -232,8 +224,6 @@ Before you start, keep your number active in the **WhatsApp Business app** on yo
   </Step>
 </Steps>
 
----
-
 ### Import your numbers
 
 Once connected, the platform lists the phone numbers of your WhatsApp Business account, under **WhatsApp Business Account**. Click **Add to account** next to each number you want to use - each one becomes a text channel on the platform, tagged **Dedicated**.
@@ -258,8 +248,6 @@ To use the channel, open the Pearl you want for [inbound](/pages/text/inbound) o
 <Note>
 A WhatsApp number can be used by only one Pearl at a time, live or not.
 </Note>
-
----
 
 ### Outbound campaigns and templates
 
@@ -395,8 +383,6 @@ The reason appears in a red banner on the conversation.
 | A payment issue on your WhatsApp Business account | The conversation and the lead move to **Error**. Add or update the payment method in Meta Business Suite → **Billing & payments**. |
 | A temporary error on WhatsApp's side | The lead moves to **Need Retry** and is contacted again, then to **Unreachable** once the attempts run out. |
 
----
-
 ### Manage the connection
 
 To come back to your connection, open **Settings** → **Text Channels**, click **Connect Channel**, and choose **WhatsApp**. A mode that already has numbers is marked **Connected**: pick it and click **Manage numbers**.
@@ -408,8 +394,6 @@ To come back to your connection, open **Settings** → **Text Channels**, click 
 ### Voice notes and files
 
 In **Text Channels**, click the **⋯** menu of a WhatsApp number, then **Manage**. The **WhatsApp channel** window sets **Voice notes** (**Off** or **On**, with **Reply with a voice note** under On) and **Files** (**Off** or **On**): click **Save changes**. With **Reply with a voice note** on, Pearl answers a voice note with a WhatsApp voice message. See [Media settings](/pages/text/pearl_text#media-settings).
-
----
 
 ### Troubleshooting
 
@@ -430,8 +414,6 @@ In **Text Channels**, click the **⋯** menu of a WhatsApp number, then **Manage
     - Otherwise, release the number by deleting its account in the app (**Settings** → **Account** → **Delete account**), then try again. It can take up to 3 minutes for Meta to refresh the number's status.
   </Accordion>
 </AccordionGroup>
-
----
 
 <Columns cols={2}>
   <Card title="Inbound" icon="/icons/hugeicons/call-incoming-03.svg" iconType="light" href="/pages/text/inbound">

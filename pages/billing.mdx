@@ -5,13 +5,15 @@ icon: "/icons/hugeicons/wallet-01.svg"
 iconType: "light"
 ---
 
+import { DocsCover } from "/snippets/docs-cover.jsx";
+
+<div className="nl-cover"><Frame><DocsCover /></Frame></div>
+
 Everything related to payments lives in **Settings → Subscriptions & Payments**, in the **Billing** group of the Settings. The page has four tabs: **Subscription**, **Payment Method**, **Credits**, and **Invoices**.
 
 <Info>
   Opening this page requires the **Billing** permission (*Manage account billing*). The **Usage** page, in the same group, requires the **Usage** permission. See [Users & Workspaces](/pages/users_workspaces).
 </Info>
-
----
 
 ## Subscription
 
@@ -52,8 +54,6 @@ A plan with a shorter billing cycle that doesn't cost less shows **Change at ren
 
 Once a change is scheduled, the tab tells you *Your plan switches to … on … at renewal*, and the button of that plan reads **Scheduled for renewal**.
 
----
-
 ## Payment Method
 
 The **Payment Method** tab holds the card that pays your subscription, your agents, and your credits, and the **Billing Details** printed on your invoices.
@@ -63,8 +63,6 @@ The **Payment Method** tab holds the card that pays your subscription, your agen
 
 - **Payment Method**: one card per account. To replace it, click the edit button next to it, enter the new card, then click **Update card**. The new card is used for your next charge.
 - **Billing Details**: the **Invoice name**, **Invoice email**, and **Billing address** printed on your invoices. The Invoice email is pre-filled with your login email until you change it.
-
----
 
 ## Credits
 
@@ -126,8 +124,6 @@ Each recharge charges the same fixed amount: it doesn't top your balance up to a
 
 As soon as credits are added (a purchase, a recharge, or your plan's renewal), suspended activities start running again on their own.
 
----
-
 ## Invoices
 
 The **Invoices** tab lists your invoices. Click an invoice to see its date, its lines, and its total, and use the download button to save it. Search them by invoice number or amount.
@@ -142,8 +138,6 @@ Invoices and receipts are emailed to the workspace **Billing Email** (see [Users
 Unpaid invoices are listed separately at the top of the tab, with a **Retry Payment** button. They can't be downloaded until they're paid.
 
 A declined payment is retried once a day, and each failure is emailed to your Billing Email. If it still fails after three retries, your account is restricted: all its activities are suspended until the payment goes through.
-
----
 
 ## Next steps
 

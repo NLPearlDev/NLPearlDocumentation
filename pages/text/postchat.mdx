@@ -29,8 +29,6 @@ iconType: "light"
   </Frame>
 </div>
 
----
-
 ## What is a Post-Chat?
 In NLPearl, a **post-chat** is the view of a single conversation handled by your text Pearl. It centralizes all key information captured before, during, and after the conversation to ensure full traceability, improve quality, and support human follow‑up when needed.
 
@@ -42,8 +40,6 @@ To open one, go to your Pearl's page, open the **Chats** tab, and click a conver
 <Note>
 The view also works while a conversation is still ongoing: you can follow it live, generate a summary, take over from Pearl, or close the conversation (see below).
 </Note>
-
----
 
 ## What Does the Post-Chat Include?
 
@@ -58,8 +54,6 @@ A unique identifier for each conversation. Click **Chat ID** at the top right of
 <Check>
 Next to it, the **PearlVibe** button (*Review this chat with PearlVibe*) opens your Pearl's [PearlVibe](/pages/pearl_vibe) chat with this conversation as context, to understand what happened and improve your flow.
 </Check>
-
----
 
 <a id="conversation-details"></a>
 
@@ -86,8 +80,6 @@ Some fields only appear when they apply: **Lead Name** when the name is known, *
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/post-chat-details.png" alt="The Chat Details section" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/post-chat-details.png" alt="The Chat Details section" className="rounded-[14px]" /></Frame></div>
-
----
 
 ### Conversation Status
 
@@ -128,15 +120,11 @@ While a conversation is **In Chat**, a **✕** button next to the badge lets you
 Unlike voice calls, a chat has no separate technical status: the telephony-level **Call Status** doesn't apply to conversations and isn't shown in the post-chat.
 </Note>
 
----
-
 ### Tags
 The [Indicator Tags](/pages/text/pearl_analytics#indicator-tags) this conversation received, shown as colored chips at the top of the left column. Pearl assigns them automatically, based on the conditions you set for each tag.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/post-chat-tags.png" alt="The tags of a conversation" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/post-chat-tags.png" alt="The tags of a conversation" className="rounded-[14px]" /></Frame></div>
-
----
 
 ### Events
 A log of the actions triggered by Pearl during the conversation. Each event includes a timestamp, the action details, and an execution status. The **Events** row in Chat Details shows one icon per event (hover it for its name) — click **View** to jump straight to the **Event Log**.
@@ -159,8 +147,6 @@ Each event carries an execution status: the **HTTP status code** for API calls (
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/post-chat-events.png" alt="The Events row of Chat Details, with View" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/post-chat-events.png" alt="The Events row of Chat Details, with View" className="rounded-[14px]" /></Frame></div>
 
----
-
 ### Sentiment Analysis
 An automatic classification of the customer's tone and emotional state throughout the conversation, shown as the **Sentiment** row of Chat Details. Possible values include:
 
@@ -174,8 +160,6 @@ An automatic classification of the customer's tone and emotional state throughou
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/post-chat-sentiment.png" alt="The Sentiment row of Chat Details" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/post-chat-sentiment.png" alt="The Sentiment row of Chat Details" className="rounded-[14px]" /></Frame></div>
-
----
 
 ### Summary
 
@@ -198,8 +182,6 @@ Once a conversation is **closed or completed**, the summary is generated **autom
 Generating a summary **on demand** (while the chat is ongoing) costs **2 credits**. The automatic summary produced when the conversation ends is included.
 </Note>
 
----
-
 ### Transcript & Event Log
 
 A toggle at the top of the right-hand column switches between the **Transcript** and the **Event Log**.
@@ -218,8 +200,6 @@ A toggle at the top of the right-hand column switches between the **Transcript**
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/post-chat-event-log.png" alt="The Event Log with an API request expanded" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/post-chat-event-log.png" alt="The Event Log with an API request expanded" className="rounded-[14px]" /></Frame></div>
 
----
-
 ### Variables
 
 This section, labeled **Variables** in the UI, lists every variable of your Pearl that has a value for this conversation: data provided before the conversation (such as the lead's details) and data collected during it.
@@ -236,8 +216,6 @@ When [Mask Sensitive Info](/pages/text/inbound#mask-sensitive-info) is on, maske
 <Info>
 You can learn more about creating variables in the Pearl [here](/pages/variables).
 </Info>
-
----
 
 ### Human Takeover
 
@@ -282,8 +260,6 @@ If the chat is in a [voice call](/pages/text/agent_customization#voice-calls) wh
 A takeover does **not** close the conversation. Pearl simply stops responding so the human agent can reply, and everything stays logged in the post-chat for full traceability. To end the conversation, use the **✕** next to the status badge (see [Conversation Status](#conversation-status)).
 </Note>
 
----
-
 <Check>
 **Navigation & shortcuts** — a few actions make it faster to move around and act on a conversation:
 
@@ -291,8 +267,6 @@ A takeover does **not** close the conversation. Pearl simply stops responding so
 - **Move between conversations** — use the **Previous** / **Next** arrows or the **↑ / ↓** keyboard keys.
 - **Jump to the Event Log** — click **View** on the Events row in Chat Details to switch straight to the Event Log.
 </Check>
-
----
 
 ## Why the Post-Chat Matters
 
@@ -314,7 +288,5 @@ A takeover does **not** close the conversation. Pearl simply stops responding so
   Provides an auditable record of AI-driven conversations to meet regulatory or internal policy needs.
 </Card>
 </Columns>
-
----
 
 By consolidating all these elements, the **Post-Chat** view provides a complete overview of each AI-handled conversation, ensuring transparency, traceability, and actionable insights for your team.

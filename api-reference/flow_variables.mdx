@@ -5,6 +5,10 @@ icon: "/icons/hugeicons/2nd-bracket.svg"
 iconType: "light"
 ---
 
+import { DocsCover } from "/snippets/docs-cover.jsx";
+
+<div className="nl-cover"><Frame><DocsCover badge="api" alt="NLPearl API cover" /></Frame></div>
+
 Whenever a field is labeled:
 
 `🧩 May support variables`
@@ -22,8 +26,6 @@ Example:
 Hello {firstName}, this is {agentName}.
 
 ```
-
----
 
 ## Variable Groups
 
@@ -48,8 +50,6 @@ Hello, I’m {agentName}. Am I speaking with {firstName}?
 
 ```
 
----
-
 ### In-call variables (Group = `InCall`)
 
 In-call variables are collected or updated **during** the call.
@@ -67,8 +67,6 @@ Please tell me your address. I will store it as {customerAddress}.
 
 ```
 
----
-
 ### Post-call variables (Group = `PostCall`)
 
 Post-call variables are generated **after** the call ends (transcript, summary, duration, etc.).
@@ -78,8 +76,6 @@ You **cannot create** post-call variables manually, as they are pre-defined by t
 Common usage:
 
 * End-call notifications (Email / API)
-
----
 
 ## Built-in Variables (Reserved IDs)
 
@@ -119,8 +115,6 @@ In-call variables are typically created per Pearl to match what you want to coll
 | `post_call_call_time` | Call Time | Timestamp indicating when the call occurred. |
 | `post_call_recording` | Recording Link | Link to the call recording. |
 
----
-
 ## Where Variables Are Supported
 
 Only fields explicitly marked with:
@@ -145,8 +139,6 @@ If the field is not labeled, assume it is static-only.
 The one exception is the **JSON Path** column of an API action's Response Output Schema: it carries no label, but it does accept `{variableId}` placeholders. See [Using variables in API response output paths](#4-use-variables-in-api-response-output-paths).
 </Note>
 
----
-
 ## Using Variables in API Requests
 
 ### 1) Use variables inside scripts
@@ -159,8 +151,6 @@ If {customerAddress} is empty, ask again politely.
 
 ```
 
----
-
 ### 2) Use variables in API action endpoint URLs
 
 Example:
@@ -169,8 +159,6 @@ Example:
 https://example-crm.com/leads?phone={phoneNumber}&name={firstName}
 
 ```
-
----
 
 ### 3) Use variables in API action body values (string)
 
@@ -194,8 +182,6 @@ Example: use `firstName` (not `{firstName}`).
 This is a special case for the API body schema only. Everywhere else, variables are inserted using `{variableId}`.
 </Note>
 
----
-
 ### 4) Use variables in API response output paths
 
 The **JSON Path** column of a [Response Output Schema](/pages/api_action#path-syntax) accepts variables, so the value you extract can depend on what the conversation has already collected.
@@ -208,8 +194,6 @@ collection[?(@.start_time startswith '{preferredDateIso}')][0].start_time
 ```
 
 The placeholder is replaced with the variable's current value before the API response is read.
-
----
 
 ### 5) Use post-call variables in End-call notifications
 
@@ -224,16 +208,12 @@ Duration: {post_call_duration}
 
 ```
 
----
-
 ## Best Practices
 
 * Use short, stable variable IDs (e.g., `customerAddress`, `membershipStatus`).
 * Treat built-in variable IDs as reserved keywords.
 * Use post-call variables only in end-call notifications.
 * Avoid defining variables you never reference in your flow.
-
----
 
 ## Quick Reference
 

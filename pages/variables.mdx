@@ -29,8 +29,6 @@ iconType: "light"
   </Frame>
 </div>
 
----
-
 ## Introduction
 
 Variables are placeholders that hold data during a conversation. They hold information such as:
@@ -49,8 +47,6 @@ Variables are placeholders that hold data during a conversation. They hold infor
 - **Integrate with External Systems**: Send collected data to your tools, and pull data from them.
 - **Enhance Actions**: Use variables in actions like personalized emails, SMS, or API requests.
 </Check>
-
----
 
 ## Variable Manager Overview
 
@@ -193,8 +189,6 @@ Environment variables can't receive an API response and aren't part of lead file
   <div className="hidden dark:block"><Frame><img src="/images/dark_mode/variables-delete.png" alt="Two variables ticked, with the Delete bar" className="rounded-[14px]" /></Frame></div>
 </Card>
 
----
-
 ## Using Variables in Conversations
 
 Insert a variable in any field that supports them with the **Variable** button: a node's script, an SMS or email, an API URL or body, a transition. It shows as a coloured chip in the field, and Pearl replaces it with its value during the conversation.
@@ -213,8 +207,6 @@ In an SMS node's **SMS Content**: `Hi {firstName}, your appointment on {preferre
 In a post-call email, combine call results with collected data: `Summary of your call with {firstName}: {post_call_summary}`.
 </Card>
 
----
-
 ## Implementing Conditional Logic with Variables
 
 Each transition of a node is a condition written in plain language, and it can mention variables. Pearl reads the condition and decides which transition to follow, based on the conversation and the variables' values.
@@ -228,8 +220,6 @@ A survey node with two transitions:
 - *"`{satisfactionScore}` is 4 or 5"* → a node thanking the customer.
 - *"`{satisfactionScore}` is 3 or less"* → a node asking how to improve.
 </Card>
-
----
 
 ## Populating Variables from External Data
 
@@ -268,8 +258,6 @@ In **Manually**, enter the **Phone number**, then a value for each variable, the
 A value sent for a variable, through a lead file or the API, can be up to **200 characters**.
 </Note>
 
----
-
 ### Adding Variables via API
 
 1. **Use the Add Lead API Endpoint**: `PUT /v1/Outbound/{outboundId}/Lead`.
@@ -290,8 +278,6 @@ Authorization: Bearer <token>
 }
 ```
 
----
-
 ### Sending Variables in Single On-Demand Calls
 
 1. **Use the Make Call API Endpoint**: `POST /v1/Outbound/{outboundId}/Call`.
@@ -310,8 +296,6 @@ Authorization: Bearer <token>
   }
 }
 ```
-
----
 
 ### Passing Data on Inbound Calls with Custom SIP Headers
 
@@ -348,8 +332,6 @@ If none of these gives an answer, Pearl's speech isn't adjusted for gender.
 This is automatic: you don't need to ask PearlVibe for it or mention gender in your prompt.
 </Note>
 
----
-
 ## Best Practices
 
 A few habits keep your variables easy to find, reliable to fill, and safe to handle, from the first draft of a flow to the calls it runs in production:
@@ -361,8 +343,6 @@ A few habits keep your variables easy to find, reliable to fill, and safe to han
 - **Test Thoroughly:** run test calls to make sure variables are filled as intended.
 - **Handle Data Securely:** be cautious with personal and sensitive information.
 - **Use Allowed Values and Codes:** when appropriate, define allowed values and codes for cleaner data.
-
----
 
 ## Examples
 
@@ -410,8 +390,6 @@ A few habits keep your variables easy to find, reliable to fill, and safe to han
 3. **Follow-up**: a post-call email using the collected data, thanking them or addressing their concerns.
 </Card>
 
----
-
 ## Frequently Asked Questions (FAQ)
 
 <AccordionGroup>
@@ -444,8 +422,6 @@ A few habits keep your variables easy to find, reliable to fill, and safe to han
   </Accordion>
 </AccordionGroup>
 
----
-
 ## Conclusion
 
 Variables make your conversations dynamic and personalized. With them, you can:
@@ -454,7 +430,5 @@ Variables make your conversations dynamic and personalized. With them, you can:
 - **Personalize Interactions**: Create tailored experiences for each customer.
 - **Control Conversation Flow**: Direct the conversation based on answers and data.
 - **Integrate External Data**: Bring in information from your systems, and send results back.
-
----
 
 For additional support, contact our support team at [support@nlpearl.ai](mailto:support@nlpearl.ai).

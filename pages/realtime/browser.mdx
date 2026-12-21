@@ -5,6 +5,10 @@ icon: "/icons/hugeicons/browser.svg"
 iconType: "light"
 ---
 
+import { DocsCover } from "/snippets/docs-cover.jsx";
+
+<div className="nl-cover"><Frame><DocsCover /></Frame></div>
+
 A web page that talks to your Pearl, in four small files. Your server creates the stream token and keeps the [API key](/api-reference/authorization); the page connects with the token, streams the microphone and plays Pearl's voice through a small jitter buffer. The audio is HD Opus, coded by the browser itself with [WebCodecs](https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API), with no library to add.
 
 ```text

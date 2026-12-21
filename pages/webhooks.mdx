@@ -29,8 +29,6 @@ iconType: "light"
   </Frame>
 </div>
 
----
-
 ## Overview
 
 When configuring a Pearl, you can set up webhooks to receive real-time notifications at key moments of the call lifecycle. The webhooks available to you depend on whether your Pearl is configured for **Inbound** or **Outbound** activity.
@@ -60,8 +58,6 @@ The **Call Webhook** payload is identical whether it originates from an Inbound 
 Use webhooks only when an **external tool needs event notifications**. For actual automations tied to how a call ended, rely on **[Post-Call Actions](/pages/postcall)** instead.
 </Check>
 
----
-
 ## Webhook Types
 
 <Columns cols={2}>
@@ -83,8 +79,6 @@ Use webhooks only when an **external tool needs event notifications**. For actua
   </Card>
 </Columns>
 
----
-
 ## Webhook Version
 
 Select the version that matches your Pearl configuration. **V2 is the recommended version** and is selected by default.
@@ -95,8 +89,6 @@ Select the version that matches your Pearl configuration. **V2 is the recommende
 <Note>
 In V2, all JSON payload keys use **camelCase** (e.g. `pearlId`, `phoneNumber`, `collectedData`). Statuses, roles, and sentiments are sent as numbers: use the **Code** column of the tables below. The keys of `callData` and `collectedData` are sent exactly as stored, i.e. your variable IDs.
 </Note>
-
----
 
 ## Call Webhook Payload
 
@@ -321,8 +313,6 @@ Each entry in the `collectedInfo` array represents a variable captured during th
 }
 ```
 
----
-
 ## Lead Webhook Payload
 
 The **Lead Webhook** is sent when an outbound call starts and when it ends, and again after a transfer. It contains all relevant information about the lead and its current status. Nothing is sent when a lead is added, edited, or deleted.
@@ -411,8 +401,6 @@ The definition of **Success** and **NotSuccessful** is set at the Pearl level. R
 <Note>
 In V1, all JSON payload keys use **PascalCase** (e.g. `PearlId`, `PhoneNumber`, `CollectedInfo`). Statuses, roles, and sentiments are sent as numbers: use the **Code** column of the tables below. The keys of `CallData` are sent exactly as stored, i.e. your variable IDs.
 </Note>
-
----
 
 ## Call Webhook Payload
 
@@ -573,8 +561,6 @@ V1 includes an additional `RelatedId` field referencing the inbound or outbound 
 }
 ```
 
----
-
 ## Lead Webhook Payload
 
 The **Lead Webhook** is sent when an outbound call starts and when it ends, and again after a transfer.
@@ -641,8 +627,6 @@ V1 uses `OutboundId` to reference the campaign. V2 replaces this with `pearlId` 
   </Tab>
 </Tabs>
 
----
-
 ## Differences Between V1 and V2
 
 | | V1 | V2 |
@@ -652,8 +636,6 @@ V1 uses `OutboundId` to reference the campaign. V2 replaces this with `pearlId` 
 | **Lead: post-call collected data** | ❌ Not available | ✅ `collectedData` |
 | **Call: entity reference** | `RelatedId` | ❌ Removed |
 | **Call: events** | `EventLogs` | `eventLogs` |
-
----
 
 ## Setting Up Webhooks
 
@@ -705,8 +687,6 @@ Each request is a `POST` with the headers `Content-Type: application/json; chars
 If your endpoint is behind a firewall, allow the NLPearl IP addresses listed in [IP Whitelisting](/pages/ip_whitelist).
 </Info>
 
----
-
 ## Checking Webhook Deliveries
 
 Every webhook sent for a call appears in the **Event Log** of that call's details. Each **Call Webhook** or **Lead Webhook** event shows the endpoint URL, the number of attempts, and the final status code, or **Not sent** when the delivery could not leave (for example, when its credential was deleted).
@@ -717,8 +697,6 @@ The other events of this Event Log are the ones the Call Webhook sends in `event
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/webhooks-delivery.png" alt="Call Webhook event expanded in a conversation's Event Log, with its attempt, status code and error" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/webhooks-delivery.png" alt="Call Webhook event expanded in a conversation's Event Log, with its attempt, status code and error" className="rounded-[14px]" /></Frame></div>
-
----
 
 <Columns cols={2}>
   <Card
