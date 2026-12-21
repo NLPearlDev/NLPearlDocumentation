@@ -773,7 +773,7 @@ html:root.dark {
 
 /* Tables, gridded (Noam's reference, 21/12): a 1px frame at the DS radius,
    a line between the columns and under each row, the header in grey on
-   a faint band, 7/10 padding as in the reference. Lines and header are
+   a faint band, 6/8 padding (the reference's 7/10, tightened). Lines and header are
    washes of the text colour, so they stay a step lighter (darker in light
    mode) than whatever they sit on, page, callout or accordion (Noam): 6%
    and 2% give neutral-200 and the cards' fill on the page. Mintlify
@@ -785,10 +785,10 @@ html:root.dark {
   --docs-table-frame: 1px;
   --docs-table-radius: 8px;
   --docs-table-room: 0px;
-  --docs-table-edge: 10px;
+  --docs-table-edge: 8px;
   --docs-table-head-bg: color-mix(in srgb, var(--nl-ds-neutral-1000) 2%, transparent);
-  --docs-table-cell-py: 7px;
-  --docs-table-head-py: 7px;
+  --docs-table-cell-py: 6px;
+  --docs-table-head-py: 6px;
   --docs-table-line-start: 1px;
   --docs-table-line-bottom: 1px;
   /* Mintlify's "anywhere" lets a word break at any letter, so in an auto
@@ -805,7 +805,7 @@ html:root.dark {
 
 [data-component-item="docs-table"] :is(th, td) {
   width: auto;
-  padding-inline: 10px;
+  padding-inline: 8px;
 }
 
 /* The first column holds labels ("Manual edit", "Outbound campaigns"): in
@@ -1302,18 +1302,37 @@ article.folium > h2 {
   letter-spacing: -0.02em;
 }
 
+/* Every heading in Familjen, as the page title and h2 (Noam 21/12). */
 article.folium > h3 {
+  font-family: "Familjen Grotesk", var(--font-family-headings, sans-serif);
   font-size: 20px;
   font-weight: 500;
   line-height: 1.35;
-  letter-spacing: normal;
+  letter-spacing: -0.01em;
 }
 
 article.folium > h4 {
+  font-family: "Familjen Grotesk", var(--font-family-headings, sans-serif);
   font-size: 18px;
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: normal;
+}
+
+/* Bulleted and numbered lists, everywhere (page, callouts, accordions):
+   12px between items instead of Mintlify's 6px, so each item reads as
+   its own, and set in from the text's edge (Noam 21/12, from a
+   reference): Mintlify drew the bullet on the edge and the text 24px in;
+   here the bullet 16px in and the text 16px after its start. Numbered
+   lists keep Mintlify's 24px after the number, which needs the room.
+   Steps are not lists of list-items: untouched. */
+article.folium :is(ul, ol):has(> [data-component-item="list-item"]) {
+  row-gap: 12px;
+  padding-inline-start: 16px;
+}
+
+article.folium ul:has(> [data-component-item="list-item"]) {
+  --list-gutter: 16px;
 }
 
 /* Boxes at the page's size: Mintlify writes 15px on callouts (and on
