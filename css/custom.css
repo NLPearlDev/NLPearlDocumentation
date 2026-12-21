@@ -8,7 +8,7 @@ a[href="https://platform.nlpearl.ai/"]:hover {
   color: #006FFE;  /* Your desired hover color */
 }
 
-/* 
+/*
    For inline SVG icons, force the fill to change on hover.
    This targets both the <svg> element and its <path> children.
 */
@@ -17,7 +17,7 @@ a[href="https://platform.nlpearl.ai/"]:hover svg path {
   fill: #1620aa !important;
 }
 
-/* 
+/*
    If the icon is rendered via an icon font and uses a pseudo-element,
    this rule may help. Uncomment it if needed.
 */
@@ -280,930 +280,173 @@ details.accordion p[data-component-part="accordion-title"] {
   stroke: #8f8f8f !important;
 }
 
-/* Voice agent diagram (Welcome page, "How a voice agent works"). */
-/* ── vflow ───────────────────────────────────────────────────────────────
-   Drawn in the language of the docs' cover illustrations: a warm grey canvas
-   with a faded dot matrix, cards with a 2px edge and an inner head band, round
-   state icons, thin light links. Colour is kept for the icons, for Pearl's
-   edge and for the link that is live in the call animation.
-   Reads left to right. The customer and Pearl talk over the phone line; from
-   Pearl, the call can be transferred to your team, and Pearl exchanges
-   requests and responses with your systems. After the call, Pearl produces
-   the results and webhooks deliver them to your systems.
-   Layout: a CSS grid. Cards are .vflow-node; a .vflow-link cell sits between
-   cards and holds lanes. A lane holds a thin line (.vflow-wire), its animated
-   copy (.vflow-hot) and an arrowhead that touches the card it points at. */
-
+/* Voice agent diagram (Welcome page, "How a voice agent works"), drawn by
+   snippets/voice-flow.jsx. Round nodes with a line icon, Pearl as the dark
+   (light, on the dark theme) centre, thin links with their label in a pill.
+   A link fades out under its pill and carries a green shimmer during the
+   animation. Two drawings of the same picture: .vflow-wide (730 px, with
+   14 and 12 px text) and .vflow-tall (320 px, 13 and 11 px); the container
+   query shows the one that fits. */
+/* Warm neutral greys, as in the docs' covers: no blue cast in either theme. */
 .vflow {
-  --vflow-canvas: #f6f5f3;
-  --vflow-card: #fefefe;
-  --vflow-band: #f6f5f3;
-  --vflow-rule: #dedcd9;
+  --vflow-node: #ffffff;
+  --vflow-edge: rgb(0 0 0 / 0.13);
+  --vflow-line: rgb(0 0 0 / 0.18);
   --vflow-ink: #32312f;
-  --vflow-muted: #77736f;
-  --vflow-line: #8f8b86;
-  --vflow-dot: rgb(50 49 47 / 0.16);
-  --vflow-icon: #32312f;
-  --vflow-icon-ink: #fefefe;
-  --vflow-blue: #0672e1;
-  --vflow-purple: #896ac4;
-  --vflow-yellow: #fecb00;
-  --vflow-yellow-ink: color-mix(in srgb, #fecb00 45%, #000);
-  --vflow-after: #d9a600; /* the yellow of the live link, readable on a light ground */
-  --vflow-frame-rule: rgb(50 49 47 / 0.1);
-  --vflow-shadow: rgb(50 49 47 / 0.16);
-  container: vflow / inline-size;
-  margin: 1.5rem 0;
+  --vflow-muted: #6f6c68;
+  --vflow-pearl: #111111;
+  --vflow-shimmer: rgb(98 150 48);
+  --vflow-shimmer-core: rgb(86 138 38);
+  container-type: inline-size;
+  margin: 1.25rem 0;
+  padding: 24px 16px;
+  border: 1px solid rgb(3 7 18 / 0.1);
+  border-radius: 16px;
 }
 
 :root[class~="dark"] .vflow {
-  --vflow-canvas: #252423;
-  --vflow-card: #343332;
-  --vflow-band: #3b3937;
-  --vflow-rule: #4d4a48;
+  --vflow-node: #232322;
+  --vflow-edge: rgb(255 255 255 / 0.13);
+  --vflow-line: rgb(255 255 255 / 0.18);
   --vflow-ink: #fbf9f6;
   --vflow-muted: #aaa7a3;
-  --vflow-line: #a19e9a;
-  --vflow-dot: rgb(251 249 246 / 0.15);
-  --vflow-icon: #fbf9f6;
-  --vflow-icon-ink: #32312f;
-  --vflow-blue: #2186fd;
-  --vflow-purple: #9978d9;
-  --vflow-after: #fecb00;
-  --vflow-frame-rule: rgb(255 255 255 / 0.08);
-  --vflow-shadow: rgb(0 0 0 / 0.55);
+  --vflow-pearl: #fbf9f6;
+  --vflow-shimmer: rgb(155 193 94);
+  --vflow-shimmer-core: rgb(228 243 204);
+  border-color: rgb(255 255 255 / 0.1);
 }
 
-.vflow-frame {
-  --vflow-pad-x: 16px;
+.vflow-stage {
   position: relative;
-  box-sizing: border-box;
-  padding: 30px var(--vflow-pad-x);
-  border: 1px solid var(--vflow-frame-rule);
-  border-radius: 16px;
-  background-color: var(--vflow-canvas);
-  color: var(--vflow-ink);
-  font-size: 12px;
-  line-height: 16px;
-  -webkit-font-smoothing: antialiased;
-  overflow: hidden;
-}
-
-/* The dot matrix of the covers: fine dots that come and go in soft patches. */
-.vflow-frame::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle, var(--vflow-dot) 1px, transparent 1.5px);
-  background-position: center;
-  background-size: 8px 8px;
-  -webkit-mask-image:
-    radial-gradient(ellipse 36% 60% at 20% 34%, #000 0%, transparent 72%),
-    radial-gradient(ellipse 34% 62% at 80% 60%, #000 0%, transparent 72%),
-    radial-gradient(ellipse 30% 42% at 50% 4%, #000 0%, transparent 72%),
-    radial-gradient(ellipse 28% 40% at 44% 100%, #000 0%, transparent 72%);
-  mask-image:
-    radial-gradient(ellipse 36% 60% at 20% 34%, #000 0%, transparent 72%),
-    radial-gradient(ellipse 34% 62% at 80% 60%, #000 0%, transparent 72%),
-    radial-gradient(ellipse 30% 42% at 50% 4%, #000 0%, transparent 72%),
-    radial-gradient(ellipse 28% 40% at 44% 100%, #000 0%, transparent 72%);
-  pointer-events: none;
-}
-
-/* Wide: Customer, the phone line, Pearl (two cards tall), then Your team and
-   Your systems stacked on the right. Results runs across the bottom. */
-.vflow-grid {
-  position: relative;
-  display: grid;
-  grid-template-columns: 132px minmax(140px, 1.4fr) 168px minmax(96px, 1fr) 150px;
-  grid-template-rows: 102px 26px 102px 48px auto;
-  max-width: 760px;
   margin: 0 auto;
 }
 
-.vflow-caller { grid-area: 1 / 1 / 4 / 2; align-self: center; }
-.vflow-p1 { grid-area: 1 / 2 / 4 / 3; align-self: center; height: 150px; }
-.vflow-pearl { grid-area: 1 / 3 / 4 / 4; }
-.vflow-fan { grid-area: 1 / 4 / 4 / 5; }
-.vflow-team { grid-area: 1 / 5; }
-.vflow-sys { grid-area: 3 / 5; }
-.vflow-dr { grid-area: 4 / 3; }
-.vflow-dw { grid-area: 4 / 5; }
-.vflow-results { grid-area: 5 / 1 / 6 / -1; }
-
-/* ── Cards ─────────────────────────────────────────────────────────────── */
-
-.vflow-node {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  min-width: 0;
-  padding: 5px;
-  border: 2px solid var(--vflow-rule);
-  border-radius: 16px;
-  background-color: var(--vflow-card);
-  box-shadow: 0 10px 28px -12px var(--vflow-shadow);
+.vflow-tall {
+  display: none;
 }
 
-/* The head band: the round icon above the title. */
-.vflow-head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  box-sizing: border-box;
-  min-width: 0;
-  padding: 8px 8px 7px;
-  border: 1px solid var(--vflow-rule);
-  border-radius: 11px;
-  background-color: var(--vflow-band);
-  text-align: center;
+@container (max-width: 729.98px) {
+  .vflow-wide {
+    display: none;
+  }
+
+  .vflow-tall {
+    display: block;
+  }
+}
+
+.vflow-stage > svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.vflow-line {
+  fill: none;
+  stroke: var(--vflow-line);
+  stroke-width: 1.5;
+}
+
+.vflow-node {
+  fill: var(--vflow-node);
+  stroke: var(--vflow-edge);
+  stroke-width: 1;
 }
 
 .vflow-icon {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background-color: var(--vflow-icon);
-  color: var(--vflow-icon-ink);
-}
-
-.vflow-icon svg {
-  display: block;
-  width: 14px;
-  height: 14px;
-}
-
-.vflow-is-api {
-  background-color: var(--vflow-purple);
-  color: #fff;
-}
-
-.vflow-is-post {
-  background-color: var(--vflow-yellow);
-  color: var(--vflow-yellow-ink);
-}
-
-/* Pearl: the black mark on a white round, in both themes. */
-.vflow-is-pearl {
-  width: 34px;
-  height: 34px;
-  background-color: #fff;
-  box-shadow: 0 0 0 1px var(--vflow-rule);
-}
-
-.vflow .vflow-logo {
-  display: block;
-  width: 18px;
-  height: 18px;
-  margin: 0;
-}
-
-.vflow-titles {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-}
-
-.vflow-title {
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 17px;
-  white-space: nowrap;
-}
-
-.vflow-sub {
-  color: var(--vflow-muted);
-  font-size: 11.5px;
-  line-height: 15px;
-  white-space: nowrap;
-}
-
-/* Details: one muted line under the band, a dot between the items. */
-.vflow-rows {
-  padding: 5px 2px 3px;
-  color: var(--vflow-muted);
-  font-size: 12px;
-  line-height: 18px;
-  text-align: center;
-  white-space: nowrap;
-}
-
-.vflow-row + .vflow-row::before {
-  content: "·";
-  margin: 0 5px;
-}
-
-/* Pearl, the centre of the picture: the selected edge and glow, and its three
-   parts as rows that fill the card. */
-.vflow-pearl {
-  gap: 5px;
-  border-color: var(--vflow-blue);
-  box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--vflow-blue) 18%, transparent),
-    0 0 40px -6px color-mix(in srgb, var(--vflow-blue) 45%, transparent);
-}
-
-.vflow-pearl .vflow-head {
-  gap: 5px;
-  padding: 10px 8px 9px;
-}
-
-.vflow-pearl .vflow-title {
-  font-size: 14.5px;
-  line-height: 18px;
-}
-
-.vflow-parts {
-  display: grid;
-  flex: 1;
-  grid-auto-rows: minmax(30px, 1fr);
-  gap: 5px;
-}
-
-.vflow-part {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  box-sizing: border-box;
-  min-width: 0;
-  padding: 0 10px;
-  border: 1px solid var(--vflow-rule);
-  border-radius: 10px;
-  background-color: var(--vflow-band);
-  font-size: 12.5px;
-  white-space: nowrap;
-}
-
-.vflow-part svg {
-  flex: none;
-  width: 14px;
-  height: 14px;
-  color: var(--vflow-muted);
-}
-
-/* Results: one card across the bottom, its band on the left and the three
-   results as rows beside it. */
-.vflow-results {
-  flex-direction: row;
-  gap: 5px;
-}
-
-.vflow-results .vflow-head {
-  flex: none;
-  flex-direction: row;
-  gap: 8px;
-  height: 40px;
-  padding: 0 16px 0 8px;
-}
-
-.vflow-results .vflow-rows {
-  display: grid;
-  flex: 1;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 5px;
-  padding: 0;
-}
-
-.vflow-results .vflow-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  border: 1px solid var(--vflow-rule);
-  border-radius: 10px;
-  background-color: var(--vflow-band);
-  color: var(--vflow-ink);
-  font-size: 12.5px;
-}
-
-.vflow-results .vflow-row + .vflow-row::before {
-  content: none;
-}
-
-.vflow-results .vflow-row svg {
-  flex: none;
-  width: 14px;
-  height: 14px;
-  margin-right: 7px;
-  color: var(--vflow-muted);
-}
-
-/* The ring a card takes when a signal reaches it. Two layers, for cards
-   reached twice. */
-.vflow-node::before,
-.vflow-node::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border: 2px solid var(--vflow-blue);
-  border-radius: 16px;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--vflow-blue) 24%, transparent);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.vflow-results::before,
-.vflow-sys::after {
-  border-color: var(--vflow-after);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--vflow-after) 26%, transparent);
-}
-
-/* ── Links ─────────────────────────────────────────────────────────────── */
-
-.vflow-link {
-  position: relative;
-  z-index: 2;
-  min-width: 0;
-}
-
-.vflow-lane {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 12px;
-  color: var(--vflow-line);
-}
-
-/* The live link: blue during the call, yellow after it. */
-.vflow-hot,
-.vflow-arrow-hot {
-  color: var(--vflow-blue);
-}
-
-.vflow-after .vflow-hot,
-.vflow-after .vflow-arrow-hot {
-  color: var(--vflow-after);
-}
-
-.vflow-fwd {
-  --vflow-clip0: inset(-12px 100% -12px 0);
-  --vflow-clip1: inset(-12px 0 -12px 0);
-}
-
-.vflow-back {
-  --vflow-clip0: inset(-12px 0 -12px 100%);
-  --vflow-clip1: inset(-12px 0 -12px 0);
-}
-
-/* The phone line: one straight line with a head at each end. Its two lanes
-   share a height. */
-.vflow-p1 .vflow-lane {
-  top: calc(50% - 6px);
-}
-
-.vflow-wire,
-.vflow-hot {
-  position: absolute;
-  top: 5px;
-  left: 0;
-  width: calc(100% - 8px);
-  height: 2px;
-  overflow: hidden;
   fill: none;
-}
-
-.vflow-back > .vflow-wire,
-.vflow-back > .vflow-hot {
-  left: 8px;
-}
-
-.vflow-p1 .vflow-wire,
-.vflow-p1 .vflow-hot {
-  left: 8px;
-  width: calc(100% - 16px);
-}
-
-.vflow-v {
-  display: none;
-}
-
-.vflow-wire path,
-.vflow-hot path {
-  stroke: currentColor;
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-}
-
-.vflow-arrow {
-  position: absolute;
-  top: 0;
-  width: 10px;
-  height: 12px;
-  fill: currentColor;
-}
-
-.vflow-fwd > .vflow-arrow {
-  right: 0;
-}
-
-.vflow-back > .vflow-arrow {
-  left: 0;
-  transform: rotate(180deg);
-}
-
-/* The live lane: thicker, with a glow, drawn in its direction by the call
-   sequence. Hidden at rest. */
-.vflow-hot {
-  overflow: visible;
-  opacity: 0;
-  clip-path: inset(-12px 0 -12px 0);
-  filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 70%, transparent));
-}
-
-.vflow-hot path {
-  stroke-width: 2.5;
+  stroke: var(--vflow-ink);
+  stroke-width: 1.8;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.vflow-arrow-hot {
-  opacity: 0;
+.vflow-pearl {
+  fill: var(--vflow-pearl);
 }
 
-/* The three lanes out of Pearl's right edge: Transfer to Your team, then
-   Request and Response, 26px apart, to Your systems. */
-.vflow-c1 { top: 45px; }
-.vflow-c2 { top: 160px; }
-.vflow-c3 { top: 186px; }
-
-/* Vertical lanes: Pearl down to Results, Results up to Your systems. */
-.vflow-down,
-.vflow-up {
-  top: 0;
-  bottom: 0;
-  left: calc(50% - 6px);
-  right: auto;
-  width: 12px;
-  height: auto;
+/* The Pearl mark is black: white on the dark round of the light theme. */
+.vflow-mark {
+  filter: invert(1);
 }
 
-.vflow-down {
-  --vflow-clip0: inset(0 -12px 100% -12px);
-  --vflow-clip1: inset(0 -12px 0 -12px);
+:root[class~="dark"] .vflow-mark {
+  filter: none;
 }
 
-.vflow-up {
-  --vflow-clip0: inset(100% -12px 0 -12px);
-  --vflow-clip1: inset(0 -12px 0 -12px);
-}
-
-.vflow-down > .vflow-wire,
-.vflow-down > .vflow-hot,
-.vflow-up > .vflow-wire,
-.vflow-up > .vflow-hot {
-  top: 0;
-  left: 5px;
-  width: 2px;
-  height: calc(100% - 8px);
-}
-
-.vflow-up > .vflow-wire,
-.vflow-up > .vflow-hot {
-  top: 8px;
-}
-
-.vflow-down > .vflow-hot,
-.vflow-up > .vflow-hot {
-  clip-path: inset(0 -12px 0 -12px);
-}
-
-.vflow-down .vflow-h,
-.vflow-up .vflow-h {
-  display: none;
-}
-
-.vflow-down .vflow-v,
-.vflow-up .vflow-v {
-  display: inline;
-}
-
-.vflow-down > .vflow-arrow {
-  top: auto;
-  bottom: -1px;
-  left: 1px;
-  right: auto;
-  transform: rotate(90deg);
-}
-
-.vflow-up > .vflow-arrow {
-  top: -1px;
-  left: 1px;
-  right: auto;
-  transform: rotate(-90deg);
-}
-
-/* ── Labels ────────────────────────────────────────────────────────────── */
-
-/* A chip sits on its lane, or beside a vertical one. --vflow-tone is the
-   colour it takes when its lane is live. */
-.vflow-chip {
-  --vflow-tone: var(--vflow-blue);
+.vflow-name,
+.vflow-pill {
   position: absolute;
-  z-index: 1;
-  left: 50%;
-  display: inline-flex;
-  align-items: center;
-  box-sizing: border-box;
-  height: 20px;
-  padding: 0 8px;
-  border: 1px solid var(--vflow-rule);
-  border-radius: 999px;
-  background-color: var(--vflow-canvas);
-  color: var(--vflow-ink);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 16px;
   white-space: nowrap;
-  transform: translateX(-50%);
-}
-
-.vflow-chip-tr { top: 41px; }
-.vflow-chip-req { top: 156px; }
-.vflow-chip-res { top: 182px; }
-
-.vflow-chip-after,
-.vflow-chip-hook {
-  --vflow-tone: var(--vflow-after);
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.vflow-chip-after {
-  left: calc(50% + 14px);
-}
-
-.vflow-chip-hook {
-  left: auto;
-  right: calc(50% + 14px);
-}
-
-/* The phone line: a pill on the line between Customer and Pearl, "Voice"
-   above it and the three ways to connect a line below. */
-.vflow-pipe {
-  position: absolute;
-  z-index: 1;
-  top: 50%;
-  left: 50%;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  box-sizing: border-box;
-  height: 30px;
-  padding: 0 12px 0 10px;
-  border: 1px solid color-mix(in srgb, var(--vflow-line) 55%, var(--vflow-rule));
-  border-radius: 999px;
-  background-color: var(--vflow-band);
-  box-shadow: 0 6px 16px -8px var(--vflow-shadow);
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 16px;
-  white-space: nowrap;
+  line-height: 1.3;
   transform: translate(-50%, -50%);
 }
 
-.vflow-pipe svg {
-  flex: none;
-  width: 14px;
-  height: 14px;
+.vflow-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vflow-ink);
 }
 
-.vflow-voice,
-.vflow-opts {
-  position: absolute;
-  left: 50%;
-  color: var(--vflow-muted);
-  font-size: 11.5px;
-  line-height: 16px;
-  white-space: nowrap;
-  transform: translateX(-50%);
+.vflow-name-left {
+  transform: translateY(-50%);
 }
 
-.vflow-voice {
-  top: calc(50% - 40px);
-}
-
-.vflow-opts {
-  top: calc(50% + 23px);
-  display: flex;
-  flex-direction: column;
+.vflow-pill {
+  display: inline-flex;
   align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  font-size: 11px;
+  color: var(--vflow-muted);
+  background: var(--vflow-node);
+  border: 1px solid var(--vflow-edge);
+  border-radius: 999px;
 }
 
-/* ── Narrower (container queries on .vflow) ──────────────────────────────
-   The docs column is 520 to 770px wide on a desktop, so three layouts:
-   716px and up, the layout above. 596 to 715px, the same one, tightened.
-   Below 596px the picture is redrawn for a narrow column and reads top to
-   bottom: Customer, the phone line, Pearl, then Your systems and Your team
-   side by side under it, and Results at the bottom; Pearl's link to Results
-   runs down the middle, between the two cards. Below 340px the type tightens. */
-@container vflow (min-width: 596px) and (max-width: 715px) {
-  .vflow-frame { --vflow-pad-x: 12px; }
-  .vflow-grid { grid-template-columns: 96px minmax(92px, 1fr) 146px minmax(92px, 1fr) 136px; }
-  .vflow-rows { font-size: 11.5px; }
-  .vflow-row + .vflow-row::before { margin: 0 4px; }
-  .vflow-caller .vflow-rows { line-height: 17px; }
-  .vflow-caller .vflow-row { display: block; }
-  .vflow-caller .vflow-row + .vflow-row::before { content: none; }
-  .vflow-part { gap: 7px; padding: 0 8px; font-size: 12px; }
-  .vflow-chip { padding: 0 7px; }
-
-  /* The phone line has no room for a pill here: its name sits above the line. */
-  .vflow-pipe { top: calc(50% - 18px); height: auto; padding: 0; border: 0; background: none; box-shadow: none; }
-  .vflow-voice { display: none; }
-  .vflow-opts { top: calc(50% + 10px); }
+.vflow-wide .vflow-name {
+  font-size: 14px;
 }
 
-@container vflow (max-width: 595px) {
-  .vflow-frame { --vflow-pad-x: 10px; padding: 22px var(--vflow-pad-x); }
-  .vflow-grid { --vflow-gap: 32px; --vflow-q: calc((100% - var(--vflow-gap)) / 4); grid-template-columns: minmax(0, 1fr) var(--vflow-gap) minmax(0, 1fr); grid-template-rows: auto 92px auto 76px auto 48px auto; max-width: 400px; }
-  .vflow-caller { grid-area: 1 / 1 / 2 / -1; align-self: auto; justify-self: center; width: 176px; }
-  .vflow-p1 { grid-area: 2 / 1 / 3 / -1; align-self: stretch; height: auto; }
-  .vflow-pearl { grid-area: 3 / 1 / 4 / -1; }
-  .vflow-fan { grid-area: 4 / 1 / 5 / -1; }
-  .vflow-sys { grid-area: 5 / 1; }
-  .vflow-team { grid-area: 5 / 3; }
-  .vflow-dr { grid-area: 4 / 2 / 7 / 3; }
-  .vflow-dw { grid-area: 6 / 1; }
-  .vflow-results { grid-area: 7 / 1 / 8 / -1; }
-
-  /* Pearl and Results: the band, then their three parts side by side. */
-  .vflow-parts { display: flex; flex: none; }
-  .vflow-part { flex: auto; flex-direction: column; justify-content: center; gap: 4px; height: 52px; padding: 0 6px; font-size: 12px; }
-  .vflow-results { flex-direction: column; }
-  .vflow-results .vflow-head { justify-content: center; padding: 0 8px; }
-  .vflow-results .vflow-row { height: 32px; }
-  .vflow-results .vflow-row svg { margin-right: 6px; }
-
-  /* Every lane between cards runs down the page. */
-  .vflow-p1 .vflow-lane, .vflow-fan .vflow-lane { top: 0; bottom: 0; right: auto; width: 12px; height: auto; }
-  .vflow-p1 .vflow-fwd, .vflow-fan .vflow-fwd { --vflow-clip0: inset(0 -12px 100% -12px); --vflow-clip1: inset(0 -12px 0 -12px); }
-  .vflow-p1 .vflow-back, .vflow-fan .vflow-back { --vflow-clip0: inset(100% -12px 0 -12px); --vflow-clip1: inset(0 -12px 0 -12px); }
-  .vflow-p1 .vflow-wire, .vflow-p1 .vflow-hot { top: 8px; left: 5px; width: 2px; height: calc(100% - 16px); }
-  .vflow-fan .vflow-wire, .vflow-fan .vflow-hot { top: 0; left: 5px; width: 2px; height: calc(100% - 8px); }
-  .vflow-fan .vflow-back > .vflow-wire, .vflow-fan .vflow-back > .vflow-hot { top: 8px; }
-  .vflow-p1 .vflow-hot, .vflow-fan .vflow-hot { clip-path: inset(0 -12px 0 -12px); }
-  .vflow-p1 .vflow-h, .vflow-fan .vflow-h { display: none; }
-  .vflow-p1 .vflow-v, .vflow-fan .vflow-v { display: inline; }
-  .vflow-p1 .vflow-lane > .vflow-arrow, .vflow-fan .vflow-lane > .vflow-arrow { left: 1px; right: auto; }
-  .vflow-p1 .vflow-fwd > .vflow-arrow, .vflow-fan .vflow-fwd > .vflow-arrow { top: auto; bottom: -1px; transform: rotate(90deg); }
-  .vflow-p1 .vflow-back > .vflow-arrow, .vflow-fan .vflow-back > .vflow-arrow { top: -1px; transform: rotate(-90deg); }
-
-  /* The phone line, down the middle; the ways to connect a line sit on it,
-     under the pill. */
-  .vflow-p1 .vflow-lane { left: calc(50% - 6px); }
-  .vflow-pipe { top: calc(50% - 11px); }
-  .vflow-voice { display: none; }
-  .vflow-opts { z-index: 1; top: calc(50% + 7px); flex-direction: row; padding: 1px 8px; background-color: var(--vflow-canvas); }
-  .vflow-opts span + span::before { content: "·"; margin: 0 5px; }
-
-  /* Under Pearl: Request and Response to Your systems on the left, their chips
-     staggered; Transfer to Your team on the right. */
-  .vflow-fan .vflow-c1 { left: calc(100% - var(--vflow-q) - 6px); }
-  .vflow-fan .vflow-c2 { left: calc(var(--vflow-q) - 26px); }
-  .vflow-fan .vflow-c3 { left: calc(var(--vflow-q) + 14px); }
-  .vflow-chip-req { top: 12px; left: calc(var(--vflow-q) - 20px); }
-  .vflow-chip-res { top: 42px; left: calc(var(--vflow-q) + 20px); }
-  .vflow-chip-tr { top: 50%; left: calc(100% - var(--vflow-q)); transform: translate(-50%, -50%); }
-
-  /* Pearl's link to Results runs down the middle, between the two cards. */
-  .vflow-chip-after { top: auto; bottom: 14px; left: 50%; transform: translateX(-50%); }
-  .vflow-chip-hook { top: 50%; left: 50%; right: auto; transform: translate(-50%, -50%); }
+.vflow-wide .vflow-pill {
+  padding: 3px 10px;
+  font-size: 12px;
 }
 
-@container vflow (max-width: 339px) {
-  .vflow-frame { --vflow-pad-x: 6px; }
-  .vflow-grid { --vflow-gap: 24px; }
-  .vflow-caller { width: 160px; }
-  .vflow-rows { font-size: 11px; }
-  .vflow-row + .vflow-row::before { margin: 0 3px; }
-  .vflow-part { padding: 0 4px; font-size: 11.5px; }
-  .vflow-results .vflow-row { font-size: 11.5px; }
-  .vflow-results .vflow-row svg { display: none; }
-  .vflow-chip { padding: 0 6px; font-size: 10.5px; }
-  .vflow-opts { padding: 1px 4px; font-size: 11px; }
-  .vflow-opts span + span::before { margin: 0 4px; }
+.vflow-pill svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-/* Without container queries: the narrow layout, by viewport. */
-@supports not (container-type: inline-size) {
-  @media (max-width: 640px) {
-    .vflow-frame { --vflow-pad-x: 10px; padding: 22px var(--vflow-pad-x); }
-    .vflow-grid { --vflow-gap: 32px; --vflow-q: calc((100% - var(--vflow-gap)) / 4); grid-template-columns: minmax(0, 1fr) var(--vflow-gap) minmax(0, 1fr); grid-template-rows: auto 92px auto 76px auto 48px auto; max-width: 400px; }
-    .vflow-caller { grid-area: 1 / 1 / 2 / -1; align-self: auto; justify-self: center; width: 176px; }
-    .vflow-p1 { grid-area: 2 / 1 / 3 / -1; align-self: stretch; height: auto; }
-    .vflow-pearl { grid-area: 3 / 1 / 4 / -1; }
-    .vflow-fan { grid-area: 4 / 1 / 5 / -1; }
-    .vflow-sys { grid-area: 5 / 1; }
-    .vflow-team { grid-area: 5 / 3; }
-    .vflow-dr { grid-area: 4 / 2 / 7 / 3; }
-    .vflow-dw { grid-area: 6 / 1; }
-    .vflow-results { grid-area: 7 / 1 / 8 / -1; }
-
-    /* Pearl and Results: the band, then their three parts side by side. */
-    .vflow-parts { display: flex; flex: none; }
-    .vflow-part { flex: auto; flex-direction: column; justify-content: center; gap: 4px; height: 52px; padding: 0 6px; font-size: 12px; }
-    .vflow-results { flex-direction: column; }
-    .vflow-results .vflow-head { justify-content: center; padding: 0 8px; }
-    .vflow-results .vflow-row { height: 32px; }
-    .vflow-results .vflow-row svg { margin-right: 6px; }
-
-    /* Every lane between cards runs down the page. */
-    .vflow-p1 .vflow-lane, .vflow-fan .vflow-lane { top: 0; bottom: 0; right: auto; width: 12px; height: auto; }
-    .vflow-p1 .vflow-fwd, .vflow-fan .vflow-fwd { --vflow-clip0: inset(0 -12px 100% -12px); --vflow-clip1: inset(0 -12px 0 -12px); }
-    .vflow-p1 .vflow-back, .vflow-fan .vflow-back { --vflow-clip0: inset(100% -12px 0 -12px); --vflow-clip1: inset(0 -12px 0 -12px); }
-    .vflow-p1 .vflow-wire, .vflow-p1 .vflow-hot { top: 8px; left: 5px; width: 2px; height: calc(100% - 16px); }
-    .vflow-fan .vflow-wire, .vflow-fan .vflow-hot { top: 0; left: 5px; width: 2px; height: calc(100% - 8px); }
-    .vflow-fan .vflow-back > .vflow-wire, .vflow-fan .vflow-back > .vflow-hot { top: 8px; }
-    .vflow-p1 .vflow-hot, .vflow-fan .vflow-hot { clip-path: inset(0 -12px 0 -12px); }
-    .vflow-p1 .vflow-h, .vflow-fan .vflow-h { display: none; }
-    .vflow-p1 .vflow-v, .vflow-fan .vflow-v { display: inline; }
-    .vflow-p1 .vflow-lane > .vflow-arrow, .vflow-fan .vflow-lane > .vflow-arrow { left: 1px; right: auto; }
-    .vflow-p1 .vflow-fwd > .vflow-arrow, .vflow-fan .vflow-fwd > .vflow-arrow { top: auto; bottom: -1px; transform: rotate(90deg); }
-    .vflow-p1 .vflow-back > .vflow-arrow, .vflow-fan .vflow-back > .vflow-arrow { top: -1px; transform: rotate(-90deg); }
-
-    /* The phone line, down the middle; the ways to connect a line sit on it,
-       under the pill. */
-    .vflow-p1 .vflow-lane { left: calc(50% - 6px); }
-    .vflow-pipe { top: calc(50% - 11px); }
-    .vflow-voice { display: none; }
-    .vflow-opts { z-index: 1; top: calc(50% + 7px); flex-direction: row; padding: 1px 8px; background-color: var(--vflow-canvas); }
-    .vflow-opts span + span::before { content: "·"; margin: 0 5px; }
-
-    /* Under Pearl: Request and Response to Your systems on the left, their chips
-       staggered; Transfer to Your team on the right. */
-    .vflow-fan .vflow-c1 { left: calc(100% - var(--vflow-q) - 6px); }
-    .vflow-fan .vflow-c2 { left: calc(var(--vflow-q) - 26px); }
-    .vflow-fan .vflow-c3 { left: calc(var(--vflow-q) + 14px); }
-    .vflow-chip-req { top: 12px; left: calc(var(--vflow-q) - 20px); }
-    .vflow-chip-res { top: 42px; left: calc(var(--vflow-q) + 20px); }
-    .vflow-chip-tr { top: 50%; left: calc(100% - var(--vflow-q)); transform: translate(-50%, -50%); }
-
-    /* Pearl's link to Results runs down the middle, between the two cards. */
-    .vflow-chip-after { top: auto; bottom: 14px; left: 50%; transform: translateX(-50%); }
-    .vflow-chip-hook { top: 50%; left: 50%; right: auto; transform: translate(-50%, -50%); }
-  }
+/* The shimmer (moved by snippets/voice-flow.jsx): a blurred body of
+   overlapping dashes and a short bright core, in the brand green. */
+.vflow-glow,
+.vflow-core {
+  fill: none;
+  stroke-linecap: round;
 }
 
-/* ── Motion: CSS only, a 10s loop ────────────────────────────────────────
-   At rest nothing moves. The call, one lane at a time (beat start):
-     0.5s Customer -> Pearl, over the phone line
-     1.6s Request (Pearl -> Your systems)
-     2.7s Response (Your systems -> Pearl)
-     3.8s Pearl -> Customer
-     5.2s after the call: Pearl -> Results
-     6.3s Webhooks (Results -> Your systems)
-   In a beat the lane lights up (blue during the call, yellow after it), drawn
-   in its direction; the card it reaches takes a ring; its chip fills. From
-   0.2s to 7.8s the other lanes fade to 0.4; then the picture rests until 10s.
-   Transfer, a branch of the call, stays out of the loop. */
-
-.vflow-b1 { --vflow-t: 0.5s; }
-.vflow-b2 { --vflow-t: 1.6s; }
-.vflow-b3 { --vflow-t: 2.7s; }
-.vflow-b4 { --vflow-t: 3.8s; }
-.vflow-b5 { --vflow-t: 5.2s; }
-.vflow-b6 { --vflow-t: 6.3s; }
-
-.vflow-wire,
-.vflow-arrow:not(.vflow-arrow-hot) {
-  animation: vflow-dim 10s linear infinite;
+.vflow-glow {
+  stroke: var(--vflow-shimmer);
 }
 
-.vflow-hot {
-  animation: vflow-on 10s linear var(--vflow-t) infinite;
+.vflow-core {
+  stroke: var(--vflow-shimmer-core);
 }
 
-.vflow-arrow-hot {
-  animation: vflow-on-tip 10s linear var(--vflow-t) infinite;
-}
-
-.vflow-chip {
-  animation: vflow-chip 10s linear var(--vflow-t) infinite;
-}
-
-.vflow-solo > .vflow-hot,
-.vflow-solo > .vflow-arrow-hot {
-  display: none;
-}
-
-.vflow-node::before,
-.vflow-node::after {
-  animation: vflow-reach 10s linear infinite;
-}
-
-.vflow-pearl::before { animation-delay: 0.5s; }
-.vflow-sys::before { animation-delay: 1.6s; }
-.vflow-pearl::after { animation-delay: 2.7s; }
-.vflow-caller::before { animation-delay: 3.8s; }
-.vflow-results::before { animation-delay: 5.2s; }
-.vflow-sys::after { animation-delay: 6.3s; }
-
-.vflow-caller::after,
-.vflow-results::after,
-.vflow-team::before,
-.vflow-team::after {
-  animation: none;
-}
-
-@keyframes vflow-dim {
-  0%,
-  2% {
-    opacity: 1;
-  }
-  4%,
-  76% {
-    opacity: 0.4;
-  }
-  80%,
-  100% {
-    opacity: 1;
-  }
-}
-
-/* Drawn in from where the lane leaves (clip set per direction), held, faded. */
-@keyframes vflow-on {
-  0% {
-    opacity: 1;
-    clip-path: var(--vflow-clip0);
-  }
-  2.6% {
-    clip-path: var(--vflow-clip1);
-  }
-  8.6% {
-    opacity: 1;
-    clip-path: var(--vflow-clip1);
-  }
-  10.6%,
-  100% {
-    opacity: 0;
-    clip-path: var(--vflow-clip1);
-  }
-}
-
-@keyframes vflow-on-tip {
-  0%,
-  2.2% {
-    opacity: 0;
-  }
-  2.8%,
-  8.6% {
-    opacity: 1;
-  }
-  10.6%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes vflow-reach {
-  0%,
-  2.6% {
-    opacity: 0;
-  }
-  4.2%,
-  8.6% {
-    opacity: 1;
-  }
-  10.8%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes vflow-chip {
-  0% {
-    border-color: var(--vflow-rule);
-    background-color: var(--vflow-canvas);
-  }
-  1.6%,
-  8.6% {
-    border-color: var(--vflow-tone);
-    background-color: color-mix(in srgb, var(--vflow-tone) 22%, var(--vflow-canvas));
-  }
-  10.6%,
-  100% {
-    border-color: var(--vflow-rule);
-    background-color: var(--vflow-canvas);
-  }
-}
-
-/* Reduced motion: everything stops; the static picture is complete. */
 @media (prefers-reduced-motion: reduce) {
-  .vflow *,
-  .vflow *::before,
-  .vflow *::after {
-    animation: none !important;
-  }
-
-  .vflow .vflow-hot,
-  .vflow .vflow-arrow-hot {
+  .vflow-sweep {
     display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .vflow {
+    padding: 20px 8px;
   }
 }
