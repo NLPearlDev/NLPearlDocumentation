@@ -1,7 +1,8 @@
-// Welcome page cover, frameless: the dotted world map of the original cover,
-// redrawn on a transparent canvas, under the wordmark (white in dark mode, dark
-// in light mode) and the "Documentation" badge, which are transparent cut-outs
-// of the original image. Two animations, to compare:
+// Cover of the Welcome page (badge "documentation") and of the API Quick Start
+// (badge "api"): the dotted world map of the original cover, redrawn on a
+// canvas over a panel, under the wordmark (white in dark mode, dark in light
+// mode) and a badge, which are transparent cut-outs of the original covers.
+// Two animations, to compare:
 //  - variant "glints" (default): the platform's halftone glints
 //    (vibe-halftone-background in NLPearlClient) run over the map;
 //  - variant "particles": the platform's particle field (particle-soundwave in
@@ -11,10 +12,23 @@
 // one char per grid cell, '1'-'9' = dot brightness, a lowercase letter = a run
 // of empty cells ('a' = 1 ... 'z' = 26), rows joined by '|'. Coordinates are
 // the original image's pixels (2000 x 1290); VIEW is the part that is shown.
-export const DocsCover = ({ alt = "NLPearl documentation cover", variant = "glints" }) => {
+export const DocsCover = ({ alt = "NLPearl documentation cover", variant = "glints", badge = "documentation" }) => {
   const VIEW = {x:177,y:145,w:1631,h:1011};
-  const WORDMARK = {x:424,y:605,w:449,h:100};
-  const BADGE = {x:927,y:603,w:651,h:106};
+  // The wordmark and the badge beside it, centred on the same point: the
+  // "Documentation" pill, or the "API" pill at the same height and gap.
+  const LAYOUTS = {
+    documentation: {
+      src: "/images/dark_mode/introduction-cover-badge.png",
+      WORDMARK: {x:424,y:605,w:449,h:100},
+      BADGE: {x:927,y:603,w:651,h:106},
+    },
+    api: {
+      src: "/images/dark_mode/api-quickstart-cover-badge.svg",
+      WORDMARK: { x: 665.5, y: 605, w: 449, h: 100 },
+      BADGE: { x: 1168.5, y: 603, w: 168, h: 106 },
+    },
+  };
+  const { src: badgeSrc, WORDMARK, BADGE } = LAYOUTS[badge] || LAYOUTS.documentation;
   const frameRef = useRef(null);
   const canvasRef = useRef(null);
 
@@ -130,8 +144,9 @@ export const DocsCover = ({ alt = "NLPearl documentation cover", variant = "glin
       // (an ellipse on their centre, fading out just past them), 20% elsewhere.
       const logoX = (WORDMARK.x + BADGE.x + BADGE.w) / 2;
       const logoY = (Math.min(WORDMARK.y, BADGE.y) + Math.max(WORDMARK.y + WORDMARK.h, BADGE.y + BADGE.h)) / 2;
+      const reachX = ((BADGE.x + BADGE.w - WORDMARK.x) / 2) * 0.97;
       const glinting = dots.filter((dot) => {
-        const distance = Math.hypot((dot.x - logoX) / 560, (dot.y - logoY) / 110);
+        const distance = Math.hypot((dot.x - logoX) / reachX, (dot.y - logoY) / 110);
         const t = Math.min(1, Math.max(0, (distance - 0.8) / 0.5));
         const nearLogo = 1 - t * t * (3 - 2 * t);
         return hash(dot.x * 0.37 + 11.3, dot.y * 0.53 + 7.9) >= 0.2 + 0.66 * nearLogo;
@@ -512,7 +527,7 @@ export const DocsCover = ({ alt = "NLPearl documentation cover", variant = "glin
         document.removeEventListener("visibilitychange", onVisibility);
       };
     }
-  }, [variant]);
+  }, [variant, badge]);
 
   const layer = {
     position: "absolute",
@@ -584,7 +599,7 @@ export const DocsCover = ({ alt = "NLPearl documentation cover", variant = "glin
       />
       <img src="/images/light_mode/introduction-cover-wordmark.png" alt="" aria-hidden="true" draggable="false" className="block dark:hidden" style={place(shrink(WORDMARK))} />
       <img src="/images/dark_mode/introduction-cover-wordmark.png" alt="" aria-hidden="true" draggable="false" className="hidden dark:block" style={place(shrink(WORDMARK))} />
-      <img src="/images/dark_mode/introduction-cover-badge.png" alt="" aria-hidden="true" draggable="false" style={{ ...place(shrink(BADGE)), display: "block" }} />
+      <img src={badgeSrc} alt="" aria-hidden="true" draggable="false" style={{ ...place(shrink(BADGE)), display: "block" }} />
       </div>
     </div>
   );
