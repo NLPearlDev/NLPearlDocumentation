@@ -1791,6 +1791,52 @@ article.folium [data-component-item="code-block-gutter"] > span {
   line-height: 24px;
 }
 
+/* A card without a title: its content starts at the card's padding, as on
+   the other sides (Noam 21/12: an extra 8px on top, the room Mintlify
+   keeps under a title that isn't there). */
+article.folium [data-component-item="card-content"] > [data-component-item="card-description"]:first-child {
+  padding-top: 0;
+}
+
+/* Tabs, piste A (Noam 21/12): the platform's tabs (ds/tabs). Grey labels,
+   the chosen one in the text colour, all in the same weight, at 16px like
+   the text of the page, the callouts and the tables; a 32px row with a 5%
+   wash on hover; a hairline in the platform's border colour under the row,
+   6px below it (Noam: 12px left too much room), and the chosen tab's line
+   laid on that hairline. The
+   panel follows 16px under it (Mintlify's own pt-4). */
+article.folium [data-component-item="tabs-list"] {
+  --tabs-list-gap: 8px;
+  --tabs-tab-height: 32px;
+  --tabs-tab-padding-x: 4px;
+  --tabs-tab-radius: 8px;
+  --tabs-tab-color: var(--nl-ds-neutral-600);
+  --tabs-tab-hover-bg: color-mix(in srgb, var(--nl-ds-neutral-1000) 5%, transparent);
+  --tabs-indicator-top: 100%;
+  --tabs-indicator-height: 1px;
+  --tabs-indicator-radius: 999px;
+  --tabs-indicator-bg: var(--nl-ds-neutral-1000);
+  --tabs-indicator-shadow: none;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--nl-ds-neutral-400);
+  font-size: 16px;
+}
+
+article.folium [data-component-item="tabs-tab"] {
+  font-size: 16px;
+}
+
+article.folium [data-component-item="tabs-tab"][data-active] {
+  color: var(--nl-ds-neutral-1000);
+}
+
+/* The line as wide as the chosen label, not the tab (Noam 21/12): less
+   the tab's 4px padding and the label's 4px on each side. */
+article.folium [data-component-item="tabs-indicator"] {
+  width: calc(var(--active-tab-width) - 16px);
+  translate: calc(var(--active-tab-left) + 8px) 0;
+}
+
 /* Regular everywhere in the page (Noam 21/12: no bold type, as in the DS),
    but the titles in Familjen, which keep their 500 (the page title, h2 to
    h4). This brings back the weights Mintlify gives its own pieces (step,
