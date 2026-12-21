@@ -6,11 +6,11 @@ icon: "/icons/hugeicons/home-01.svg"
 iconType: "light"
 ---
 
-import { DocsCover } from "/snippets/docs-cover.jsx";
+import { DocsHero } from "/snippets/docs-hero.jsx";
 import { ParticleCard } from "/snippets/particle-card.jsx";
 import { VoiceFlow } from "/snippets/voice-flow.jsx";
 
-<DocsCover />
+<DocsHero />
 
 NLPearl is a platform for building AI agents that hold real conversations with your customers: phone calls, WhatsApp, SMS, Telegram, web chat, or live voice inside your own product.
 
@@ -57,23 +57,16 @@ One platform, a few building blocks. Everything runs on the same Pearls, so you 
   </ParticleCard>
 </Columns>
 
-<div className="key-terms">
-  <div className="key-terms-title">New here? Six terms you will see everywhere</div>
-  <div className="key-terms-list">
-    <div className="key-terms-term">Pearl</div>
-    <div className="key-terms-def">An AI agent, voice or text.</div>
-    <div className="key-terms-term">Flow</div>
-    <div className="key-terms-def">The conversation logic of a Pearl: nodes linked by transitions. You build it in [PearlVibe](/pages/pearl_vibe).</div>
-    <div className="key-terms-term">Node</div>
-    <div className="key-terms-def">One job in the flow: talk, search the knowledge base, call an API, send an SMS or an email, transfer the call, hand off to a human.</div>
-    <div className="key-terms-term">Variable</div>
-    <div className="key-terms-def">A piece of data the Pearl receives, collects or produces, such as a name, an order number or the call summary. See [Variables](/pages/variables).</div>
-    <div className="key-terms-term">Agent</div>
-    <div className="key-terms-def">In Settings, also a unit of capacity. One agent handles one call at a time, so more agents means more simultaneous calls. See [Agents](/pages/agents).</div>
-    <div className="key-terms-term">Draft and Published</div>
-    <div className="key-terms-def">Your edits stay in a draft version. Live conversations always use the published version.</div>
-  </div>
-</div>
+New here? These six terms come up on every page of the docs:
+
+| Term | What it means |
+| --- | --- |
+| Pearl | An AI agent, voice or text. |
+| Flow | The conversation logic of a Pearl: nodes linked by transitions. You build it in [PearlVibe](/pages/pearl_vibe). |
+| Node | One job in the flow: talk, search the knowledge base, call an API, send an SMS or an email, transfer the call, hand off to a human. |
+| Variable | A piece of data the Pearl receives, collects or produces, such as a name, an order number or the call summary. See [Variables](/pages/variables). |
+| Agent | In Settings, also a unit of capacity. One agent handles one call at a time, so more agents means more simultaneous calls. See [Agents](/pages/agents). |
+| Draft and Published | Your edits stay in a draft version. Live conversations always use the published version. |
 
 ## PearlVibe
 
@@ -92,7 +85,7 @@ PearlVibe is the builder behind every Pearl, voice or text. It pairs a chat with
   <Tab title="Create" icon="/icons/hugeicons/add-01.svg">
     Start from a single prompt. PearlVibe generates the personality, the conversation flow, the knowledge base and the connected actions. You can attach documents, images, or a call recording to turn into a flow.
 
-    ```text Example prompt wrap lines
+    ```text Example prompt wrap
     Create an inbound voice agent for a dental clinic. It books, moves and
     cancels appointments, answers questions about opening hours and prices,
     sends an SMS confirmation, and transfers emergencies to the front desk.
@@ -107,7 +100,7 @@ PearlVibe is the builder behind every Pearl, voice or text. It pairs a chat with
     - Attach actions: API calls, SMS, email, call transfer, hand-off to a human.
     - Set the opening sentence, the General Instructions, variables and credentials.
 
-    ```text Example prompts wrap lines
+    ```text Example prompts wrap
     Ask for the order number right after the greeting.
     Branch into three paths depending on the payment status.
     When a booking is confirmed, send an SMS after the call.
@@ -127,7 +120,7 @@ PearlVibe is the builder behind every Pearl, voice or text. It pairs a chat with
   <Tab title="Optimize" icon="/icons/hugeicons/chart-line-data-01.svg">
     PearlVibe reads your real calls and chats, explains what went wrong, compares your draft with the published version and checks the flow for dead ends. **Errors and Tasks** lists what still needs fixing before you publish, with a **Fix With Pearl** shortcut.
 
-    ```text Example prompts wrap lines
+    ```text Example prompts wrap
     Why did the agent miss the booking step on yesterday's calls?
     Show me what differs between my draft and the published version.
     Check the flow for dead ends before I publish.

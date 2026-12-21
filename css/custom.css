@@ -155,66 +155,6 @@ details.accordion p[data-component-part="accordion-title"] {
   border-color: rgb(255 255 255 / 0.1);
 }
 
-/* Welcome page key terms: a definition list framed like the cards. */
-.key-terms {
-  margin: 1.25rem 0;
-  padding: 6px 20px 4px;
-  border: 1px solid rgb(3 7 18 / 0.1);
-  border-radius: 16px;
-}
-
-.key-terms-title {
-  padding: 10px 0;
-  font-size: 14px;
-  opacity: 0.8;
-}
-
-.key-terms-list {
-  display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
-}
-
-.key-terms-term,
-.key-terms-def {
-  padding: 12px 0;
-  border-top: 1px solid rgb(3 7 18 / 0.08);
-  font-size: 15px;
-  line-height: 1.6;
-}
-
-.key-terms-term {
-  font-weight: 600;
-  color: rgb(31 41 55);
-}
-
-:root[class~="dark"] .key-terms {
-  border-color: rgb(255 255 255 / 0.1);
-}
-
-:root[class~="dark"] .key-terms-term,
-:root[class~="dark"] .key-terms-def {
-  border-top-color: rgb(255 255 255 / 0.07);
-}
-
-:root[class~="dark"] .key-terms-term {
-  color: #fff;
-}
-
-@media (max-width: 640px) {
-  .key-terms-list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .key-terms-term {
-    padding-bottom: 2px;
-  }
-
-  .key-terms-def {
-    padding-top: 0;
-    border-top: 0;
-  }
-}
-
 /* Tabs framed like a card. */
 .tabs-frame {
   margin: 1.25rem 0;
@@ -620,10 +560,12 @@ html:root.dark {
      a note and a grey callout, checkmark-circle-02 for a check or a tip,
      alert-02 for a warning, alert-circle for a danger; 16px, centred on the
      first line;
-   - 8px between the icon and the title, and the text under the title
-     starts where the title does (16 + 8 = 24px in), with no gap between
-     them, as in ds/alert's body (Mintlify indented it 4px further and put
-     4px between);
+   - no title: Mintlify writes the callout's kind ("Check", "Note", "Info",
+     "Warning") as its title when the page gives none, and no callout of
+     the docs has one (Noam 21/12: "why does it say Check?"). The word goes
+     and the icon stays, 8px before the first line of the text, as in
+     ds/alert without a title. ⚠️ A callout given a title= would lose it
+     too: write it as the first line of the text instead;
    - the padding looks the same on all four sides: 8px above and below,
      12px on the sides, because a 24px line leaves about 6px of air above
      the capitals and under the baseline (12px all round read as 18px top
@@ -638,15 +580,22 @@ html:root.dark {
 }
 
 [data-component-item="alert"] [data-slot="alert-content"] {
-  gap: 0;
-}
-
-[data-component-item="alert"] [data-slot="alert-title"] {
+  flex-direction: row;
+  align-items: flex-start;
   gap: 8px;
 }
 
+[data-component-item="alert"] [data-slot="alert-title"] {
+  flex: none;
+  gap: 0;
+  font-size: 0;
+  line-height: 0;
+}
+
 [data-component-item="alert"] [data-slot="alert-description"] {
-  padding-left: 24px;
+  flex: 1;
+  min-width: 0;
+  padding-left: 0;
 }
 
 [data-component-item="alert"][data-variant="info"] {
@@ -740,6 +689,54 @@ html:root.dark {
   [data-component-item="card"]:has([data-component-item="card-link"]:hover) {
     background-color: var(--nl-ds-neutral-100);
   }
+}
+
+/* The Welcome page's ecosystem cards (snippets/particle-card.jsx), the same
+   tile (Noam 21/12): they still wore Mintlify v1's classes, a 1px border
+   and Tailwind's blue-grey gray-400 under the title. The dots on top, then
+   the title and its text as in a card, 16px from the edges. No margin of
+   its own: the grid's 10px apart, across and down, as between the other
+   cards (with v1's my-2 they were 26px apart down, Noam 21/12). */
+.nl-particle-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  margin: 0;
+  border-radius: 12px;
+  background-color: var(--nl-card-bg);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+@media (hover: hover) {
+  .nl-particle-card:hover {
+    background-color: var(--nl-ds-neutral-100);
+  }
+}
+
+.nl-particle-card-body {
+  position: relative;
+  padding: 4px 16px 16px;
+}
+
+.nl-particle-card-title {
+  margin: 0;
+  color: var(--nl-ds-neutral-1000);
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+.nl-particle-card-text,
+.nl-particle-card-text p {
+  margin: 4px 0 0;
+  color: var(--nl-text-reading);
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+.nl-particle-card-text p {
+  margin: 0;
 }
 
 [data-component-item="card"] > :not([data-component-item="card-icon"]):has([data-component-item="card-content"]),
@@ -1470,7 +1467,7 @@ article.folium ul:has(> [data-component-item="list-item"]) {
 /* Boxes at the page's size: Mintlify writes 15px on callouts (and on
    cards, accordions and tables outside the article). */
 article.folium :is([data-component-item="card"], [data-component-item*="accordion"], [data-component-item="docs-table"]),
-[data-component-item="alert"] :is([data-slot="alert-title"], [data-slot="alert-description"]) {
+[data-component-item="alert"] [data-slot="alert-description"] {
   font-size: 16px;
   line-height: 1.6;
 }
@@ -1798,6 +1795,41 @@ article.folium [data-component-item="card-content"] > [data-component-item="card
   padding-top: 0;
 }
 
+/* The hand-made card heads of the phone pages (Inbound, Outbound, Phone
+   overview: a logo and a name, in light and dark twins with h-[22px]).
+   Noam 21/12:
+   - no room on top: in dark, the light twin is hidden and the dark one,
+     second, kept the 25.6px between two blocks; the head is now as tall
+     as its logo, and the text follows 12px under it;
+   - the logo's square as our cards' icon square: 32px, the 8% wash
+     (lighter than the card in dark), no border. !important: the pages
+     write its border and dark fill in a style attribute. (Mintlify serves
+     the pages' classes with a mint- prefix: mint-h-[22px].) */
+article.folium [data-component-item="card-description"] > div[class*="h-[22px]"] {
+  height: auto;
+  margin-top: 0;
+  gap: 12px;
+}
+
+article.folium [data-component-item="card-description"] > div[class*="h-[22px]"] + :not(div[class*="h-[22px]"]) {
+  margin-top: 12px;
+}
+
+/* Mintlify wraps the logo in a figure that opens it full screen on a
+   click: a logo has nothing to show bigger. */
+article.folium [data-component-item="card-description"] > div[class*="h-[22px]"] [data-component-item="image-lightbox-trigger"] {
+  pointer-events: none;
+}
+
+article.folium [data-component-item="card-description"] > div[class*="h-[22px]"] img {
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--nl-ds-neutral-1000) 8%, transparent) !important;
+}
+
 /* Tabs, piste A (Noam 21/12): the platform's tabs (ds/tabs). Grey labels,
    the chosen one in the text colour, all in the same weight, at 16px like
    the text of the page, the callouts and the tables; a 32px row with a 5%
@@ -1830,6 +1862,21 @@ article.folium [data-component-item="tabs-tab"][data-active] {
   color: var(--nl-ds-neutral-1000);
 }
 
+/* A tab's icon 8px before its label and centred on it, as in the
+   platform's tabs (ds/tabs: flex, align-items center, gap --s2). Mintlify
+   spaces an inline svg only: our hugeicons come in as an img, which sat
+   against the text, on the top of the line (Noam 21/12). */
+article.folium [data-component-item="tabs-tab-label"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+article.folium [data-component-item="tabs-tab-label"] > [data-component-item="icon"] {
+  flex: none;
+  vertical-align: middle !important;
+}
+
 /* The line as wide as the chosen label, not the tab (Noam 21/12): less
    the tab's 4px padding and the label's 4px on each side. */
 article.folium [data-component-item="tabs-indicator"] {
@@ -1842,10 +1889,12 @@ article.folium [data-component-item="tabs-indicator"] {
    h4). This brings back the weights Mintlify gives its own pieces (step,
    callout, card and code-block titles, pagination, buttons) and those
    written in the pages (font-semibold, fontWeight: 600 in a style). Code
-   blocks keep their highlighting. */
+   blocks keep their highlighting. The Welcome hero's title is a page title
+   too. */
 #mint-skip-target :not(
     pre, pre *,
     [data-layout-item="page-title"], [data-layout-item="page-title"] *,
+    .nl-hero-title, .nl-hero-title *,
     article.folium > :is(h2, h3, h4), article.folium > :is(h2, h3, h4) *
   ) {
   font-weight: 400 !important;
@@ -2090,3 +2139,237 @@ article.folium [data-component-item="steps-title"] {
   }
 }
 
+/* ------------------------------------------------------------------ */
+/*  Welcome hero (snippets/docs-hero.jsx, Noam 21/12)                  */
+/* ------------------------------------------------------------------ */
+
+/* The website's entrance (d_website: index.css, nl-entree): each word rises a
+   little out of a blur. `backwards`, not `both`: the word keeps no filter once
+   in, so it does not stay on a layer of its own. */
+@keyframes nl-entree {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+.nl-hero .nl-mot {
+  display: inline-block;
+  animation: nl-entree 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+/* The hero replaces the page's own title and description, which stay in the
+   page for search engines and the tab. Copy page stays where it is. */
+[data-layout-item="article"]:has(.nl-hero) :is([data-layout-item="page-title"], [data-layout-item="page-description"]) {
+  display: none;
+}
+
+/* The whole width of the content area (Noam 21/12), from the menu to the
+   window's right edge, the title in the middle; the particles fill it and
+   fade out at its edges, so the hero has no frame and opens on the page.
+   The content area is made the hero's container, so 100cqw is its width;
+   the article is centred in it, so the hero goes out by the same amount on
+   each side. */
+[data-layout-item="content"]:has(.nl-hero) {
+  container-type: inline-size;
+}
+
+.nl-hero {
+  position: relative;
+  display: flex;
+  width: 100cqw;
+  max-width: none;
+  min-height: 360px;
+  margin-inline: calc((100% - 100cqw) / 2);
+  margin-bottom: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+/* And from the top of the window (Noam 21/12): on a wide screen the page
+   opens 144px down (the 96px above the titles, then 48px under the header,
+   empty here since the title is hidden). This page drops both, and the hero
+   grows by about as much, so the title stays near where it was. Copy page
+   floats over it, top right. */
+@media (width >= 63.875rem) {
+  article.folium:has(> .nl-hero) {
+    padding-top: 0;
+  }
+
+  article.folium:has(> .nl-hero) > [data-layout-item="page-header"] {
+    margin-bottom: 0;
+  }
+
+  .nl-hero {
+    min-height: 480px;
+    margin-top: 0;
+  }
+}
+
+.nl-hero-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  mask-image:
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(to bottom, #000, #000 72%, transparent);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+
+.nl-hero-field[data-awake] {
+  opacity: 1;
+}
+
+.nl-hero-field canvas {
+  display: block;
+}
+
+/* The website's product title (pearl-text-hero.ds.scss, .pt-hero-title),
+   at its size (Noam 21/12): 6.6% of the hero's width, between 26 and 64px.
+   The site's hero is the whole window, so its vw; here the hero is the
+   content area, its container, so cqw. */
+.nl-hero-title {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--nl-ds-neutral-1000);
+  font-family: "Familjen Grotesk", var(--font-family-headings, sans-serif);
+  font-size: clamp(26px, 6.6cqw, 64px);
+  font-weight: 500 !important;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.nl-hero-line {
+  display: block;
+}
+
+/* The slot (d_website: .pt-fente): a frame, no fill, a blur behind it so the
+   dots soften there instead of being cut. Its width is the word's, set in
+   pixels by the snippet; `content-box` so the frame and its air come on top.
+   The box is faster (0.34s) than the word (0.45s), and the word coming in
+   waits 0.12s, so the text never runs out of its frame.
+   The same air on every side of the capitals, 0.22em (Noam 21/12: less
+   padding, the text sat low). The word stays on the title's baseline, so
+   it is the frame that moves around it: with the site's even padding,
+   Familjen's tall ascent (1.03em, against a 0.65em cap height and a
+   0.22em descent) left 24px over the capitals and 10px under the baseline
+   at 64px. A line box of 0.8em, and paddings worked out from those three
+   metrics, put the frame 0.22em from the cap line and from the baseline.
+   If the title's font changes, measure them again. */
+.nl-hero-slot {
+  position: relative;
+  display: inline-block;
+  box-sizing: content-box;
+  padding: calc(0.064em - 1px) calc(0.22em - 1px) calc(0.226em - 1px);
+  line-height: 0.8em;
+  border: 1px solid var(--nl-ds-neutral-300);
+  border-radius: 0.26em;
+  text-align: left;
+  vertical-align: baseline;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  animation: nl-entree 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transition: width 0.34s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Its height: the words are all absolute. */
+.nl-hero-slot::before {
+  content: "\200b";
+}
+
+.nl-hero-slot-word {
+  position: absolute;
+  top: calc(0.064em - 1px);
+  left: calc(0.22em - 1px);
+  display: flex;
+  width: max-content;
+  align-items: center;
+  white-space: nowrap;
+  opacity: 0;
+  filter: blur(7px);
+  transform: translateY(0.2em);
+  transition:
+    opacity 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.nl-hero-slot-word[data-active] {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+  transition-delay: 0.12s;
+}
+
+/* The mark is 1.11 times the cap height of Familjen (0.65em): 0.72em.
+   Centred on the capitals, not on the line: the line's middle is 0.08em of
+   the title above them (0.113em of the mark's own size). */
+.nl-hero-slot-mark {
+  position: relative;
+  top: 0.113em;
+  display: inline-grid;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.3em;
+  place-items: center;
+  font-size: 0.72em;
+}
+
+.nl-hero-slot-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* A disc gives the DS glyphs the silhouette of the two brand logos. */
+.nl-hero-slot-glyph {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--nl-ds-neutral-400);
+  font-size: 0.62em;
+}
+
+html:not(.dark) .nl-hero-slot-glyph {
+  background: var(--nl-ds-neutral-200);
+}
+
+.nl-hero-slot-glyph > span {
+  width: 1em;
+  height: 1em;
+  background: var(--nl-ds-neutral-1000);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nl-hero :is(.nl-mot, .nl-hero-slot) {
+    animation: none;
+  }
+
+  .nl-hero-field {
+    transition: none;
+  }
+}

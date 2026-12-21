@@ -21,9 +21,14 @@ export const ParticleCard = ({ title, href, scene = "vibe", children }) => {
     const STEPS = 12;
     const FRAME_MS = 1000 / 30;
     const TAU = Math.PI * 2;
+    // The lit dots end on the platform's brand green (client: --color-brand,
+    // #9bc15e, the same in dark and light), not on a paler or darker tint
+    // of it (Noam 21/12: "not our brand green"). The neutral lit dots peak
+    // at neutralPeak opacity, the green ones at full: a fully opaque white
+    // stood out of the grid (piste C, Noam 21/12).
     const PALETTES = {
-      dark: { rest: [255, 255, 255], restAlpha: 0.09, neutral: [236, 236, 236], mid: [155, 193, 94], hot: [220, 236, 194] },
-      light: { rest: [0, 0, 0], restAlpha: 0.09, neutral: [45, 45, 45], mid: [145, 180, 93], hot: [79, 111, 44] },
+      dark: { rest: [255, 255, 255], restAlpha: 0.09, neutral: [236, 236, 236], neutralPeak: 0.55, mid: [155, 193, 94], hot: [155, 193, 94] },
+      light: { rest: [0, 0, 0], restAlpha: 0.09, neutral: [45, 45, 45], neutralPeak: 0.55, mid: [155, 193, 94], hot: [155, 193, 94] },
     };
 
     const clamp = (x, low = 0, high = 1) => Math.min(high, Math.max(low, x));
@@ -455,7 +460,7 @@ export const ParticleCard = ({ title, href, scene = "vibe", children }) => {
     let onScreen = false;
 
     const applyTheme = () => {
-      const { rest, restAlpha, neutral, mid, hot } = PALETTES[isDark() ? "dark" : "light"];
+      const { rest, restAlpha, neutral, neutralPeak, mid, hot } = PALETTES[isDark() ? "dark" : "light"];
       const mix = (a, b, t) => a + (b - a) * t;
       colors = [];
       for (let step = 0; step <= STEPS; step += 1) {
@@ -465,7 +470,8 @@ export const ParticleCard = ({ title, href, scene = "vibe", children }) => {
         for (let shade = 0; shade <= 2; shade += 1) {
           const target = neutral.map((value, k) => mix(value, green[k], shade / 2));
           const [red, gr, blue] = rest.map((value, k) => Math.round(mix(value, target[k], level)));
-          const alpha = mix(restAlpha, 1, Math.min(1, level * 1.6));
+          const peak = mix(neutralPeak, 1, shade / 2);
+          const alpha = mix(restAlpha, peak, Math.min(1, level * 1.6));
           row.push(`rgba(${red}, ${gr}, ${blue}, ${alpha.toFixed(3)})`);
         }
         colors.push(row);
@@ -531,12 +537,13 @@ export const ParticleCard = ({ title, href, scene = "vibe", children }) => {
         const bucket = buckets[index];
         if (!bucket.length) continue;
         const step = Math.floor(index / 3);
-        const radius = REST_RADIUS * (1 + (1.1 * step) / STEPS);
+        // A lit dot keeps the size of the grid's (piste C, Noam 21/12): when
+        // it swelled, the rows and columns lost their line where it moved.
         context.fillStyle = colors[step][index % 3];
         context.beginPath();
         for (const dot of bucket) {
-          context.moveTo(dot.x + radius, dot.y);
-          context.arc(dot.x, dot.y, radius, 0, TAU);
+          context.moveTo(dot.x + REST_RADIUS, dot.y);
+          context.arc(dot.x, dot.y, REST_RADIUS, 0, TAU);
         }
         context.fill();
       }
@@ -604,11 +611,7 @@ export const ParticleCard = ({ title, href, scene = "vibe", children }) => {
     "linear-gradient(to bottom, transparent, #000 8%, #000 88%, transparent)";
 
   return (
-    <a
-      href={href}
-      className="card not-prose block font-normal group relative my-2 ring-2 ring-transparent rounded-2xl bg-background-light dark:bg-background-dark border border-gray-950/10 dark:border-white/10 overflow-hidden w-full cursor-pointer hover:!border-primary dark:hover:!border-primary-light"
-      style={{ textDecoration: "none", color: "inherit" }}
-    >
+    <a href={href} className="nl-particle-card not-prose">
       <canvas
         ref={canvasRef}
         aria-hidden="true"
@@ -623,11 +626,9 @@ export const ParticleCard = ({ title, href, scene = "vibe", children }) => {
           maskComposite: "intersect",
         }}
       />
-      <div style={{ position: "relative", padding: "2px 24px 20px" }}>
-        <h3 className="font-semibold text-base text-gray-800 dark:text-white" style={{ margin: 0 }}>
-          {title}
-        </h3>
-        <div className="mt-1 font-normal text-base leading-6 text-gray-600 dark:text-gray-400">{children}</div>
+      <div className="nl-particle-card-body">
+        <h3 className="nl-particle-card-title">{title}</h3>
+        <div className="nl-particle-card-text">{children}</div>
       </div>
     </a>
   );

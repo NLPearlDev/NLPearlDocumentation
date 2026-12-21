@@ -15,6 +15,11 @@
     widget.setAttribute('theme', docsTheme());
     widget.setAttribute('mode', 'vertical');
     widget.setAttribute('chat-color', '#9BC15E');
+    // The Wave orb behind frosted glass that bends the page (Noam 21/12).
+    widget.setAttribute('orb', 'wave');
+    widget.setAttribute('glass', '');
+    widget.setAttribute('frost', '3');
+    widget.setAttribute('lens', '100');
     document.body.appendChild(widget);
 
     new MutationObserver(function () {
