@@ -1,16 +1,15 @@
 ---
 title: "Welcome to NLPearl"
 sidebarTitle: "Welcome to NLPearl"
-description: "Build AI agents that talk and text with your customers, then run them on phone lines, messaging channels, your website or your own app. Start here."
+description: "Build AI agents that talk and text with your customers, and run them on phone lines, messaging channels or your website. Or build your own apps on our infrastructure, including our text-to-speech and speech-to-speech models. Start here."
 icon: "house"
 iconType: "light"
 ---
 
-<div className="cover-frame">
+import { DocsCover } from "/snippets/docs-cover.jsx";
+import { ParticleCard } from "/snippets/particle-card.jsx";
 
-![NLPearl documentation cover](/images/dark_mode/introduction-cover.webp)
-
-</div>
+<DocsCover />
 
 NLPearl is a platform for building AI agents that hold real conversations with your customers: phone calls, WhatsApp, SMS, Telegram, web chat, or live voice inside your own product.
 
@@ -37,24 +36,24 @@ In NLPearl, an agent is called a **Pearl**. You describe what it should do, conn
 One platform, a few building blocks. Everything runs on the same Pearls, so you can start with one product and add the others later.
 
 <CardGroup cols={2}>
-  <Card title="PearlVibe" icon="diagram-subtask" href="#pearlvibe">
-    The agent builder. Describe your agent in plain language and PearlVibe creates, configures, tests and improves it with you.
-  </Card>
-  <Card title="Voice agents" icon="phone-volume" href="#voice-agents">
-    Pearl Voice. Agents that answer and place phone calls in real time, on your own numbers.
-  </Card>
-  <Card title="Text agents" icon="messages" href="#text-agents">
-    Pearl Text. Agents that chat on WhatsApp, Telegram, SMS, your website or your own messaging system.
-  </Card>
-  <Card title="Realtime Speech-to-Speech API" icon="waveform-lines" href="#realtime-speech-to-speech-api">
-    The same voice engine, streamed into your own product over WebSocket. No phone line involved.
-  </Card>
-  <Card title="Text to Speech" icon="microphone-lines" href="#text-to-speech">
-    Pearl TTS. Turn text into natural speech and clone voices, in Voice Studio or through the API.
-  </Card>
-  <Card title="API" icon="terminal" href="#api-reference">
-    REST endpoints to create Pearls, push leads, read calls and analytics, and generate speech.
-  </Card>
+  <ParticleCard title="PearlVibe" scene="vibe" href="/pages/pearl_vibe">
+    The agent builder. Describe your agent and PearlVibe builds it with you.
+  </ParticleCard>
+  <ParticleCard title="Voice agents" scene="voice" href="/pages/pearl_voice">
+    Pearl Voice. Agents that answer and place phone calls in real time.
+  </ParticleCard>
+  <ParticleCard title="Text agents" scene="text" href="/pages/text/pearl_text">
+    Pearl Text. Agents that chat on WhatsApp, SMS, Telegram or the web.
+  </ParticleCard>
+  <ParticleCard title="Realtime Speech-to-Speech API" scene="realtime" href="/pages/realtime/overview">
+    The same voice engine, live in your own product over WebSocket.
+  </ParticleCard>
+  <ParticleCard title="Text to Speech" scene="tts" href="/pages/voice_studio">
+    Pearl TTS. Natural speech and voice cloning, in Voice Studio or by API.
+  </ParticleCard>
+  <ParticleCard title="API" scene="api" href="/api-reference/api_quickstart">
+    REST endpoints to create Pearls, push leads, read calls and generate speech.
+  </ParticleCard>
 </CardGroup>
 
 <div className="key-terms">
@@ -193,23 +192,111 @@ Depending on its flow and its integrations, a voice agent can do what a human op
 
 ### How a voice agent works
 
-<div className="diagram-frame">
-
-```mermaid actions={false}
-%%{init: {"flowchart": {"rankSpacing": 40, "nodeSpacing": 24, "padding": 10}}}%%
-flowchart LR
-    caller(["Caller"]) <--> line["Phone line<br/>NLPearl, Twilio<br/>or Custom VoIP"]
-    line <--> pearl["Pearl<br/>voice engine + flow"]
-    pearl <--> systems["Your systems<br/>APIs, CRM, calendar"]
-    pearl --> after["After the call<br/>summary, transcript,<br/>webhooks"]
-```
-
+<div className="vflow not-prose" role="img" aria-label="How a voice agent works. Six parts: the customer, on an inbound or an outbound call; the phone line (an NLPearl number, Twilio or Custom VoIP); Pearl, with its voice engine, flow and knowledge base; your systems (APIs, CRM, calendar); your team, where a human agent takes over; and the results (summary, transcript, recording). Voice travels both ways between the customer and the phone line, and both ways between the phone line and Pearl. The phone line can transfer the call to your team. During the call, Pearl sends requests to your systems and your systems send responses back to Pearl. After the call, Pearl sends the results one way only, and webhooks deliver them to your systems.">
+  <div className="vflow-frame">
+    <div className="vflow-grid">
+      <div className="vflow-node vflow-caller">
+        <div className="vflow-head">
+          <span className="vflow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 11.5a3.5 3.5 0 1 0 0-7a3.5 3.5 0 0 0 0 7Z" /><path d="M5 19.5c.8-3.2 3.6-5 7-5s6.2 1.8 7 5" /></svg></span>
+          <span className="vflow-title">Customer</span>
+        </div>
+        <div className="vflow-rows">
+          <span className="vflow-row">Inbound</span>
+          <span className="vflow-row">Outbound</span>
+        </div>
+      </div>
+      <div className="vflow-pair vflow-p1">
+        <span className="vflow-voice">Voice</span>
+        <span className="vflow-lane vflow-fwd vflow-b1"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg></span>
+        <span className="vflow-lane vflow-back vflow-b6"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg></span>
+      </div>
+      <div className="vflow-node vflow-phone">
+        <div className="vflow-head">
+          <span className="vflow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6.5 3.5h2.6l1.6 4.2-2 1.3a10.5 10.5 0 0 0 6.3 6.3l1.3-2 4.2 1.6v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z" /></svg></span>
+          <span className="vflow-title">Phone line</span>
+        </div>
+        <div className="vflow-rows">
+          <span className="vflow-row">NLPearl number</span>
+          <span className="vflow-row">Twilio</span>
+          <span className="vflow-row">Custom VoIP</span>
+        </div>
+      </div>
+      <div className="vflow-pair vflow-p2">
+        <span className="vflow-voice">Voice</span>
+        <span className="vflow-lane vflow-fwd vflow-b2"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg></span>
+        <span className="vflow-lane vflow-back vflow-b5"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg></span>
+      </div>
+      <div className="vflow-node vflow-pearl">
+        <div className="vflow-head">
+          <span className="vflow-icon vflow-is-pearl"><img src="/logo/logo-pearl-mark-black-128.png" className="vflow-logo" alt="" noZoom /></span>
+          <span className="vflow-title">Pearl</span>
+        </div>
+        <div className="vflow-rows">
+          <span className="vflow-row">Voice engine</span>
+          <span className="vflow-row">Flow</span>
+          <span className="vflow-row">Knowledge base</span>
+        </div>
+      </div>
+      <div className="vflow-pair vflow-p3">
+        <span className="vflow-chip vflow-chip-req vflow-b3">Request<svg className="vflow-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 6h8M7 3l3 3-3 3" /></svg></span>
+        <span className="vflow-lane vflow-fwd vflow-b3"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg></span>
+        <span className="vflow-lane vflow-back vflow-b4"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg></span>
+        <span className="vflow-chip vflow-chip-res vflow-b4"><svg className="vflow-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 6H2M5 3L2 6l3 3" /></svg>Response</span>
+      </div>
+      <div className="vflow-node vflow-sys">
+        <span className="vflow-phase vflow-phase-during"><span className="vflow-dot" />During the call</span>
+        <div className="vflow-head">
+          <span className="vflow-icon vflow-is-api"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8.5 8 4.5 12l4 4" /><path d="m15.5 8 4 4-4 4" /><path d="m13.5 5.5-3 13" /></svg></span>
+          <span className="vflow-title">Your systems</span>
+        </div>
+        <div className="vflow-rows">
+          <span className="vflow-row">APIs</span>
+          <span className="vflow-row">CRM</span>
+          <span className="vflow-row">Calendar</span>
+        </div>
+      </div>
+      <div className="vflow-drop vflow-dt">
+        <span className="vflow-voice">Transfer</span>
+        <span className="vflow-lane vflow-down vflow-solo"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg></span>
+      </div>
+      <div className="vflow-drop vflow-dr">
+        <span className="vflow-lane vflow-down vflow-b7"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg></span>
+      </div>
+      <div className="vflow-drop vflow-dw">
+        <span className="vflow-chip vflow-chip-hook vflow-b8"><svg className="vflow-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 10V2M3 5l3-3 3 3" /></svg>Webhooks</span>
+        <span className="vflow-lane vflow-up vflow-b8"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg></span>
+      </div>
+      <div className="vflow-node vflow-team">
+        <div className="vflow-head">
+          <span className="vflow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 11.5a3.2 3.2 0 1 0 0-6.4a3.2 3.2 0 0 0 0 6.4Z" /><path d="M3.5 19.5c.6-2.9 2.8-4.6 5.5-4.6s4.9 1.7 5.5 4.6" /><path d="M15.5 5.3a3.2 3.2 0 0 1 0 6" /><path d="M17.5 15.2c1.5.7 2.6 2.2 3 4.3" /></svg></span>
+          <span className="vflow-title">Your team</span>
+        </div>
+        <div className="vflow-rows">
+          <span className="vflow-row">Human agent</span>
+        </div>
+      </div>
+      <div className="vflow-node vflow-results">
+        <span className="vflow-phase vflow-phase-after"><span className="vflow-dot" />After the call</span>
+        <div className="vflow-head">
+          <span className="vflow-icon vflow-is-post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z" /><path d="M14 3.5V8h4.5" /><path d="M9 12.5h6M9 16h4" /></svg></span>
+          <span className="vflow-title">Results</span>
+        </div>
+        <div className="vflow-rows">
+          <span className="vflow-row">Summary</span>
+          <span className="vflow-row">Transcript</span>
+          <span className="vflow-row">Recording</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
-- **Phone line.** Calls reach the Pearl through an NLPearl number, your Twilio account or your own SIP trunk.
+- **Phone line.** Calls come in and go out through an NLPearl number, your Twilio account or your own SIP trunk.
 - **Voice engine.** Listens and speaks at the same time, in the voice and language you chose.
 - **Flow.** Built in PearlVibe. It defines what to say, what to ask and when to act.
-- **Actions.** During the call, the Pearl queries your systems, sends messages or transfers the caller. After the call, it pushes the results to your tools.
+- **Knowledge base.** The background on your company that the Pearl relies on to answer questions. See [Knowledge Base](/pages/knowledge_base).
+- **Actions.** During the call, the Pearl queries your systems, sends messages or [transfers the call](/pages/transfer_call) to your team.
+- **Results.** After the call, you get a summary, the transcript and, if recording is on, the recording in [Post-Call](/pages/postcall). [Webhooks](/pages/webhooks) send them to your tools.
 
 ### Create and configure a voice agent
 
