@@ -192,12 +192,12 @@ Depending on its flow and its integrations, a voice agent can do what a human op
 
 ### How a voice agent works
 
-<div className="vflow not-prose" role="img" aria-label="How a voice agent works. Six parts: the customer, on an inbound or an outbound call; the phone line (an NLPearl number, Twilio or Custom VoIP); Pearl, with its voice engine, flow and knowledge base; your systems (APIs, CRM, calendar); your team, where a human agent takes over; and the results (summary, transcript, recording). Voice travels both ways between the customer and the phone line, and both ways between the phone line and Pearl. The phone line can transfer the call to your team. During the call, Pearl sends requests to your systems and your systems send responses back to Pearl. After the call, Pearl sends the results one way only, and webhooks deliver them to your systems.">
+<div className="vflow not-prose" role="img" aria-label="How a voice agent works. The customer, on an inbound or an outbound call, and Pearl talk both ways over the phone line: an NLPearl number, Twilio or Custom VoIP. Pearl, your voice agent, is made of a voice engine, a flow and a knowledge base. During the call, Pearl can transfer the call to your team, where a human agent takes over, and it sends requests to your systems (APIs, CRM, calendar), which send responses back. After the call, Pearl produces the results (summary, transcript, recording), and webhooks deliver them to your systems.">
   <div className="vflow-frame">
     <div className="vflow-grid">
       <div className="vflow-node vflow-caller">
         <div className="vflow-head">
-          <span className="vflow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 11.5a3.5 3.5 0 1 0 0-7a3.5 3.5 0 0 0 0 7Z" /><path d="M5 19.5c.8-3.2 3.6-5 7-5s6.2 1.8 7 5" /></svg></span>
+          <span className="vflow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 11.5a3.5 3.5 0 1 0 0-7a3.5 3.5 0 0 0 0 7Z" /><path d="M5 19.5c.8-3.2 3.6-5 7-5s6.2 1.8 7 5" /></svg></span>
           <span className="vflow-title">Customer</span>
         </div>
         <div className="vflow-rows">
@@ -205,48 +205,44 @@ Depending on its flow and its integrations, a voice agent can do what a human op
           <span className="vflow-row">Outbound</span>
         </div>
       </div>
-      <div className="vflow-pair vflow-p1">
+      <div className="vflow-link vflow-p1">
+        <span className="vflow-lane vflow-fwd vflow-b1"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 2L9 6L1 10Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 2L9 6L1 10Z" /></svg></span>
+        <span className="vflow-lane vflow-back vflow-b4"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 2L9 6L1 10Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 2L9 6L1 10Z" /></svg></span>
         <span className="vflow-voice">Voice</span>
-        <span className="vflow-lane vflow-fwd vflow-b1"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg></span>
-        <span className="vflow-lane vflow-back vflow-b6"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg></span>
-      </div>
-      <div className="vflow-node vflow-phone">
-        <div className="vflow-head">
-          <span className="vflow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6.5 3.5h2.6l1.6 4.2-2 1.3a10.5 10.5 0 0 0 6.3 6.3l1.3-2 4.2 1.6v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z" /></svg></span>
-          <span className="vflow-title">Phone line</span>
-        </div>
-        <div className="vflow-rows">
-          <span className="vflow-row">NLPearl number</span>
-          <span className="vflow-row">Twilio</span>
-          <span className="vflow-row">Custom VoIP</span>
-        </div>
-      </div>
-      <div className="vflow-pair vflow-p2">
-        <span className="vflow-voice">Voice</span>
-        <span className="vflow-lane vflow-fwd vflow-b2"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg></span>
-        <span className="vflow-lane vflow-back vflow-b5"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg></span>
+        <span className="vflow-pipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6.5 3.5h2.6l1.6 4.2-2 1.3a10.5 10.5 0 0 0 6.3 6.3l1.3-2 4.2 1.6v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z" /></svg>Phone line</span>
+        <span className="vflow-opts"><span>NLPearl number</span><span>Twilio</span><span>Custom VoIP</span></span>
       </div>
       <div className="vflow-node vflow-pearl">
         <div className="vflow-head">
           <span className="vflow-icon vflow-is-pearl"><img src="/logo/logo-pearl-mark-black-128.png" className="vflow-logo" alt="" noZoom /></span>
-          <span className="vflow-title">Pearl</span>
+          <span className="vflow-titles"><span className="vflow-title">Pearl</span><span className="vflow-sub">Your voice agent</span></span>
+        </div>
+        <div className="vflow-parts">
+          <span className="vflow-part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4" /></svg>Voice engine</span>
+          <span className="vflow-part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 4v16" /><path d="M6 10c0 3 2 5 5 5h7" /><path d="m15.5 12 3 3-3 3" /></svg>Flow</span>
+          <span className="vflow-part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0-2 2z" /><path d="M5 19a2 2 0 0 0 2 2h12" /></svg>Knowledge base</span>
+        </div>
+      </div>
+      <div className="vflow-link vflow-fan">
+        <span className="vflow-lane vflow-fwd vflow-c1 vflow-solo"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 2L9 6L1 10Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 2L9 6L1 10Z" /></svg></span>
+        <span className="vflow-lane vflow-fwd vflow-c2 vflow-b2"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 2L9 6L1 10Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 2L9 6L1 10Z" /></svg></span>
+        <span className="vflow-lane vflow-back vflow-c3 vflow-b3"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 2L9 6L1 10Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 2L9 6L1 10Z" /></svg></span>
+        <span className="vflow-chip vflow-chip-tr">Transfer</span>
+        <span className="vflow-chip vflow-chip-req vflow-b2">Request</span>
+        <span className="vflow-chip vflow-chip-res vflow-b3">Response</span>
+      </div>
+      <div className="vflow-node vflow-team">
+        <div className="vflow-head">
+          <span className="vflow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 11.5a3.2 3.2 0 1 0 0-6.4a3.2 3.2 0 0 0 0 6.4Z" /><path d="M3.5 19.5c.6-2.9 2.8-4.6 5.5-4.6s4.9 1.7 5.5 4.6" /><path d="M15.5 5.3a3.2 3.2 0 0 1 0 6" /><path d="M17.5 15.2c1.5.7 2.6 2.2 3 4.3" /></svg></span>
+          <span className="vflow-title">Your team</span>
         </div>
         <div className="vflow-rows">
-          <span className="vflow-row">Voice engine</span>
-          <span className="vflow-row">Flow</span>
-          <span className="vflow-row">Knowledge base</span>
+          <span className="vflow-row">Human agent</span>
         </div>
       </div>
-      <div className="vflow-pair vflow-p3">
-        <span className="vflow-chip vflow-chip-req vflow-b3">Request<svg className="vflow-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 6h8M7 3l3 3-3 3" /></svg></span>
-        <span className="vflow-lane vflow-fwd vflow-b3"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg></span>
-        <span className="vflow-lane vflow-back vflow-b4"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg></span>
-        <span className="vflow-chip vflow-chip-res vflow-b4"><svg className="vflow-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 6H2M5 3L2 6l3 3" /></svg>Response</span>
-      </div>
       <div className="vflow-node vflow-sys">
-        <span className="vflow-phase vflow-phase-during"><span className="vflow-dot" />During the call</span>
         <div className="vflow-head">
-          <span className="vflow-icon vflow-is-api"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8.5 8 4.5 12l4 4" /><path d="m15.5 8 4 4-4 4" /><path d="m13.5 5.5-3 13" /></svg></span>
+          <span className="vflow-icon vflow-is-api"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8.5 8 4.5 12l4 4" /><path d="m15.5 8 4 4-4 4" /><path d="m13.5 5.5-3 13" /></svg></span>
           <span className="vflow-title">Your systems</span>
         </div>
         <div className="vflow-rows">
@@ -255,36 +251,23 @@ Depending on its flow and its integrations, a voice agent can do what a human op
           <span className="vflow-row">Calendar</span>
         </div>
       </div>
-      <div className="vflow-drop vflow-dt">
-        <span className="vflow-voice">Transfer</span>
-        <span className="vflow-lane vflow-down vflow-solo"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg></span>
+      <div className="vflow-link vflow-dr">
+        <span className="vflow-lane vflow-down vflow-after vflow-b5"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 2L9 6L1 10Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 2L9 6L1 10Z" /></svg></span>
+        <span className="vflow-chip vflow-chip-after vflow-b5">After the call</span>
       </div>
-      <div className="vflow-drop vflow-dr">
-        <span className="vflow-lane vflow-down vflow-b7"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg></span>
-      </div>
-      <div className="vflow-drop vflow-dw">
-        <span className="vflow-chip vflow-chip-hook vflow-b8"><svg className="vflow-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 10V2M3 5l3-3 3 3" /></svg>Webhooks</span>
-        <span className="vflow-lane vflow-up vflow-b8"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" /></svg></span>
-      </div>
-      <div className="vflow-node vflow-team">
-        <div className="vflow-head">
-          <span className="vflow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 11.5a3.2 3.2 0 1 0 0-6.4a3.2 3.2 0 0 0 0 6.4Z" /><path d="M3.5 19.5c.6-2.9 2.8-4.6 5.5-4.6s4.9 1.7 5.5 4.6" /><path d="M15.5 5.3a3.2 3.2 0 0 1 0 6" /><path d="M17.5 15.2c1.5.7 2.6 2.2 3 4.3" /></svg></span>
-          <span className="vflow-title">Your team</span>
-        </div>
-        <div className="vflow-rows">
-          <span className="vflow-row">Human agent</span>
-        </div>
+      <div className="vflow-link vflow-dw">
+        <span className="vflow-lane vflow-up vflow-after vflow-b6"><svg className="vflow-wire" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-hot" aria-hidden="true"><path className="vflow-h" d="M0 1H2400" /><path className="vflow-v" d="M1 0V2400" /></svg><svg className="vflow-arrow" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 2L9 6L1 10Z" /></svg><svg className="vflow-arrow vflow-arrow-hot" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 2L9 6L1 10Z" /></svg></span>
+        <span className="vflow-chip vflow-chip-hook vflow-b6">Webhooks</span>
       </div>
       <div className="vflow-node vflow-results">
-        <span className="vflow-phase vflow-phase-after"><span className="vflow-dot" />After the call</span>
         <div className="vflow-head">
-          <span className="vflow-icon vflow-is-post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z" /><path d="M14 3.5V8h4.5" /><path d="M9 12.5h6M9 16h4" /></svg></span>
+          <span className="vflow-icon vflow-is-post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z" /><path d="M14 3.5V8h4.5" /><path d="M9 12.5h6M9 16h4" /></svg></span>
           <span className="vflow-title">Results</span>
         </div>
         <div className="vflow-rows">
-          <span className="vflow-row">Summary</span>
-          <span className="vflow-row">Transcript</span>
-          <span className="vflow-row">Recording</span>
+          <span className="vflow-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" /></svg>Summary</span>
+          <span className="vflow-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-7l-4 3.5v-3.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z" /></svg>Transcript</span>
+          <span className="vflow-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3.5a2.5 2.5 0 0 0-2.5 2.5v5.5a2.5 2.5 0 0 0 5 0V6A2.5 2.5 0 0 0 12 3.5z" /><path d="M6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v3.5" /></svg>Recording</span>
         </div>
       </div>
     </div>
@@ -294,7 +277,7 @@ Depending on its flow and its integrations, a voice agent can do what a human op
 - **Phone line.** Calls come in and go out through an NLPearl number, your Twilio account or your own SIP trunk.
 - **Voice engine.** Listens and speaks at the same time, in the voice and language you chose.
 - **Flow.** Built in PearlVibe. It defines what to say, what to ask and when to act.
-- **Knowledge base.** The background on your company that the Pearl relies on to answer questions. See [Knowledge Base](/pages/knowledge_base).
+- **[Knowledge base](/pages/knowledge_base).** The background on your company that the Pearl relies on to answer questions.
 - **Actions.** During the call, the Pearl queries your systems, sends messages or [transfers the call](/pages/transfer_call) to your team.
 - **Results.** After the call, you get a summary, the transcript and, if recording is on, the recording in [Post-Call](/pages/postcall). [Webhooks](/pages/webhooks) send them to your tools.
 
