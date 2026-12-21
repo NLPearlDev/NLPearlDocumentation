@@ -1,11 +1,11 @@
 ---
 title: "Transfer Call Node"
 description: "Hand the live call off to another phone number, so your Pearl can bring a human or another line into the conversation. Available on voice Pearls only."
-icon: "phone-volume"
+icon: "/icons/hugeicons/call-internal.svg"
 iconType: "light"
 ---
 
-<Callout icon="phone" color="#2563EB" iconType="regular">Available on **voice Pearls** only. Text Pearls use the [**Hand-Off**](/pages/text/handoff_action) node to route conversations to a human.</Callout>
+<Callout icon="/icons/hugeicons/call-02.svg" color="#2563EB" iconType="regular">Available on **voice Pearls** only. Text Pearls use the [**Hand-Off**](/pages/text/handoff_action) node to route conversations to a human.</Callout>
 
 <div className="block dark:hidden">
   <Frame>
@@ -134,7 +134,7 @@ If a variable of the intro has no value yet, Pearl first tries to fill it from t
 Transfer Call is **terminal**: the call leaves Pearl, so the node has no **Transitions** tab. Validation flags *"Missing Phone Number"*, and *"Missing Trigger Description"* when the node is floating.
 </Note>
 
-<Card icon="circle-info" iconType="light">
+<Card icon="/icons/hugeicons/information-circle.svg" iconType="light">
 ### Important Considerations
 
 **Country restriction on NLPearl numbers**: when the call runs on a phone number purchased from NLPearl, the transfer destination must be a number from the same country. A transfer to another country is refused during the call: the caller stays with your Pearl, and the failed transfer appears in the call's Event Log. Numbers connected through [Twilio](/pages/twilio_integration) or [Custom VoIP](/pages/custom_voip) have no such restriction.

@@ -1,7 +1,7 @@
 ---
 title: "Groups"
 description: "Organize related Pearls into Groups so they can share the same contacts and interaction history, and optionally a common memory for each contact they talk to."
-icon: "layer-group"
+icon: "/icons/hugeicons/layers-01.svg"
 iconType: "light"
 ---
 
@@ -53,10 +53,10 @@ A Pearl can belong to **one Group at a time**. Moving it into another Group remo
 Two related settings control how a contact is remembered.
 
 <Columns cols={2}>
-  <Card title="Individual Memory" icon="brain" iconType="light">
+  <Card title="Individual Memory" icon="/icons/hugeicons/ai-brain-01.svg" iconType="light">
     A per-Pearl setting: **Memory**, set to **On** or **Off** in the **Knowledge Base** tab of the Pearl editor. When on, that Pearl remembers a contact from one conversation to the next - **within that single Pearl only**.
   </Card>
-  <Card title="Shared Memory" icon="users" iconType="light">
+  <Card title="Shared Memory" icon="/icons/hugeicons/user-group.svg" iconType="light">
     A **Group-level** setting. When enabled, every Pearl in the Group accesses and updates the **same memory** for a contact, so context carries over between Pearls.
   </Card>
 </Columns>
@@ -218,19 +218,19 @@ An opened contact shows its **Contact ID** at the top (copy it with one click) a
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/groups-contact-details.png" alt="Opened contact with Contact Information, Collected Info, and Interactions" className="rounded-[14px]" /></Frame></div>
 
 <AccordionGroup>
-<Accordion title="Contact Information" icon="address-card">
+<Accordion title="Contact Information" icon="/icons/hugeicons/contact-01.svg">
 The contact's core details: phone number, first and last name, email, reference ID, timezone, language (when known), and last contact date.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/groups-contact-information.png" alt="Contact Information area of an opened contact" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/groups-contact-information.png" alt="Contact Information area of an opened contact" className="rounded-[14px]" /></Frame></div>
 </Accordion>
-<Accordion title="Collected Info" icon="brackets-curly">
+<Accordion title="Collected Info" icon="/icons/hugeicons/2nd-bracket.svg">
 The values gathered by the Group's Pearls through **variables** (stored when **Additional Details** is enabled). It's shown only when it holds values.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/groups-contact-collected-info.png" alt="Collected Info area showing variables gathered by Pearls" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/groups-contact-collected-info.png" alt="Collected Info area showing variables gathered by Pearls" className="rounded-[14px]" /></Frame></div>
 </Accordion>
-<Accordion title="Interactions" icon="clock-rotate-left">
+<Accordion title="Interactions" icon="/icons/hugeicons/time-quarter-pass.svg">
 Every call and chat the contact had with Pearls in the Group, most recent first: each entry shows the Pearl name and type, the date, and a status such as **Completed** or **No Answer**. Click an entry to open the call or chat.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/groups-contact-interactions.png" alt="Interactions of the contact with Pearls in the Group" className="rounded-[14px]" /></Frame></div>
@@ -259,16 +259,16 @@ A **Group Contacts** tab also appears on an individual Pearl's page when that Pe
 ## Related Documentation
 
 <Columns cols={2}>
-  <Card title="Pearl Voice" icon="phone-volume" iconType="light" href="/pages/pearl_voice">
+  <Card title="Pearl Voice" icon="/icons/hugeicons/call-internal.svg" iconType="light" href="/pages/pearl_voice">
     AI voice agents that handle real phone conversations - inbound and outbound.
   </Card>
-  <Card title="Pearl Text" icon="messages" iconType="light" href="/pages/text/pearl_text">
+  <Card title="Pearl Text" icon="/icons/hugeicons/message-multiple-01.svg" iconType="light" href="/pages/text/pearl_text">
     AI text agents that message your customers across SMS, WhatsApp, email, and chat.
   </Card>
-  <Card title="Variables" icon="brackets-curly" iconType="light" href="/pages/variables">
+  <Card title="Variables" icon="/icons/hugeicons/2nd-bracket.svg" iconType="light" href="/pages/variables">
     Collect, store, and reuse data during conversations.
   </Card>
-  <Card title="Pearl Settings" icon="user-gear" iconType="light" href="/pages/agent_customization">
+  <Card title="Pearl Settings" icon="/icons/hugeicons/user-settings-01.svg" iconType="light" href="/pages/agent_customization">
     Configure a Pearl's name, language, voice, personality, and time zone.
   </Card>
 </Columns>

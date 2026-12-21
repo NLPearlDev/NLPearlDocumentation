@@ -614,6 +614,167 @@ html:root.dark {
   color: var(--nl-neutral-fg);
 }
 
+/* The rest of the platform's alert (client: ds/alert), adapted to the
+   docs' 15px text:
+   - its icons (hugeicons, as app-icon draws them): information-circle for
+     a note and a grey callout, checkmark-circle-02 for a check or a tip,
+     alert-02 for a warning, alert-circle for a danger; 16px, centred on the
+     first line;
+   - 8px between the icon and the title, and the text under the title
+     starts where the title does (16 + 8 = 24px in), with no gap between
+     them, as in ds/alert's body (Mintlify indented it 4px further and put
+     4px between);
+   - the padding looks the same on all four sides: 8px above and below,
+     12px on the sides, because a 24px line leaves about 6px of air above
+     the capitals and under the baseline (12px all round read as 18px top
+     and bottom against 13px on the sides);
+   - the title in the tone, the text under it in the tone a step softer
+     (80%), bold in the full tone. */
+[data-component-item="alert"] {
+  --nl-alert-fg: var(--nl-neutral-fg);
+  --nl-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4m.125-3.75H12m.25 0a.25.25 0 1 0-.5 0a.25.25 0 0 0 .5 0'/%3E%3C/svg%3E");
+
+  padding: 8px 12px;
+}
+
+[data-component-item="alert"] [data-slot="alert-content"] {
+  gap: 0;
+}
+
+[data-component-item="alert"] [data-slot="alert-title"] {
+  gap: 8px;
+}
+
+[data-component-item="alert"] [data-slot="alert-description"] {
+  padding-left: 24px;
+}
+
+[data-component-item="alert"][data-variant="info"] {
+  --nl-alert-fg: var(--nl-info-fg);
+}
+
+[data-component-item="alert"][data-variant="success"] {
+  --nl-alert-fg: var(--nl-success-fg);
+  --nl-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12s4.477 10 10 10s10-4.477 10-10Z'/%3E%3Cpath d='m8 12.5l2.5 2.5L16 9'/%3E%3C/svg%3E");
+}
+
+[data-component-item="alert"][data-variant="warning"] {
+  --nl-alert-fg: var(--nl-warning-fg);
+  --nl-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.925 21h-3.85c-4.63 0-6.945 0-7.799-1.506c-.853-1.506.331-3.503 2.7-7.495L6.9 8.753C9.176 4.918 10.313 3 12 3s2.824 1.918 5.1 5.753L19.023 12c2.369 3.992 3.553 5.989 2.7 7.495C20.87 21 18.555 21 13.924 21M12 9v4'/%3E%3Cpath d='M12.125 16.75H12m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0'/%3E%3C/svg%3E");
+}
+
+[data-component-item="alert"]:is([data-variant="destructive"], [data-variant="danger"]) {
+  --nl-alert-fg: var(--nl-danger-fg);
+  --nl-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4m.125 3.75H12m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0'/%3E%3C/svg%3E");
+}
+
+[data-component-item="alert"] [data-slot="alert-icon"] {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 24px;
+  margin: 0;
+  color: var(--nl-alert-fg);
+}
+
+[data-component-item="alert"] [data-slot="alert-icon"] > * {
+  display: none;
+}
+
+[data-component-item="alert"] [data-slot="alert-icon"]::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  -webkit-mask: var(--nl-alert-icon) center / contain no-repeat;
+  mask: var(--nl-alert-icon) center / contain no-repeat;
+}
+
+[data-component-item="alert"] [data-slot="alert-title"] {
+  color: var(--nl-alert-fg);
+}
+
+[data-component-item="alert"] [data-slot="alert-description"],
+[data-component-item="alert"] [data-slot="alert-description"] :is(p, li) {
+  color: color-mix(in srgb, var(--nl-alert-fg) 80%, transparent);
+}
+
+/* The grey callout's text reads like the page's: neutral-fg at 80% (rgb
+   129 on the dark background) was too dim for a paragraph, Noam 21/12. Its
+   title and icon stay grey. */
+[data-component-item="alert"][data-variant="default"] [data-slot="alert-description"],
+[data-component-item="alert"][data-variant="default"] [data-slot="alert-description"] :is(p, li) {
+  color: var(--nl-text-reading);
+}
+
+/* Cards as the platform's tiles (client: ds/styles/_ds-tile.scss), on the
+   docs' 15px:
+   - no border, and a fill a step closer to the page than the frames'
+     neutral-100: halfway between neutral-0 and neutral-100 (rgb 37 on the
+     dark page's 33), neutral-100 on hover; the tile's 12px radius;
+   - the icon in the tile's square: 32px, 8px radius, the text colour at
+     8%, the icon 16px in the text colour;
+   - the same 16px padding on every side, 12px from the square to the
+     title, the title in the text colour (500), the text under it in the
+     reading colour. */
+:root {
+  --nl-card-bg: color-mix(in srgb, var(--nl-ds-neutral-0, #f5f3f0) 50%, var(--nl-ds-neutral-100));
+}
+
+:root[class~="dark"] {
+  --nl-card-bg: color-mix(in srgb, #212120 50%, var(--nl-ds-neutral-100));
+}
+
+[data-component-item="card"] {
+  border-radius: 12px;
+  background-color: var(--nl-card-bg);
+  box-shadow: none;
+}
+
+[data-component-item="card"]::after {
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  [data-component-item="card"]:has([data-component-item="card-link"]:hover) {
+    background-color: var(--nl-ds-neutral-100);
+  }
+}
+
+[data-component-item="card"] > :not([data-component-item="card-icon"]):has([data-component-item="card-content"]),
+[data-component-item="card"]:has(> [data-component-item="card-content"]) {
+  padding: 16px;
+}
+
+[data-component-item="card-icon"] {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: -4px;
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--nl-ds-neutral-1000) 8%, transparent);
+  color: var(--nl-ds-neutral-1000);
+}
+
+/* !important: Mintlify writes a file icon's 20px in its style attribute. */
+[data-component-item="card-icon"] :is(svg, img) {
+  width: 16px !important;
+  height: 16px !important;
+  color: inherit;
+}
+
+[data-component-item="card-title"],
+[data-component-item="card-title"] [data-component-item="card-link"] {
+  color: var(--nl-ds-neutral-1000);
+  font-weight: 500;
+}
+
+[data-component-item="alert"] [data-slot="alert-description"] :is(strong, b) {
+  color: var(--nl-alert-fg);
+}
+
 /* Text drawn as on the platform (client: styles/_reset.scss). Without it,
    macOS draws regular text thicker than the platform does. */
 body {
@@ -1108,9 +1269,9 @@ article.folium :is([data-component-item="card"], [data-component-item*="accordio
    (d_website, --texte-lecture): 45% of the text colour into the secondary
    one, rgb 219 on the dark background, rgb 75 on the light one. Mintlify
    spread three: 192 for paragraphs and lists, 141 for steps, tables and
-   card text, white for quotes, and the callout's colour inside callouts.
-   Titles, links, bold, code, badges and the callouts' own title and icon
-   keep theirs. */
+   card text, white for quotes. Titles, links, bold, code and badges keep
+   theirs, and callouts stay in their tone, as the platform's alerts (see
+   the callouts above): hence the :not() on what sits inside one. */
 :root {
   --nl-text-reading: color-mix(in srgb, var(--nl-ds-neutral-1000) 45%, #666057);
 }
@@ -1130,7 +1291,6 @@ article.folium :is(
   [data-component-item="docs-table-header-cell"],
   [data-component-item="tabs-panel"],
   [data-component-item="quote-text"],
-  [data-component-item="alert-description"],
   [data-component-item="accordion-panel-box"],
   [data-component-item="field-body"],
   [data-component-item="api-fields"]
@@ -1140,13 +1300,12 @@ article.folium :is(
   [data-component-item="steps-content"],
   [data-component-item="tabs-panel"],
   [data-component-item="quote-text"],
-  [data-component-item="alert-description"],
   [data-component-item="accordion-panel-box"],
   [data-component-item="field-body"],
   [data-component-item="api-fields"]
-) :is(p, li),
+) :is(p, li):not([data-component-item="alert"] *),
 article.folium > :is(p, ul, ol),
-article.folium [data-component-item="list-item"] {
+article.folium [data-component-item="list-item"]:not([data-component-item="alert"] *) {
   color: var(--nl-text-reading);
 }
 
@@ -1301,6 +1460,18 @@ article.folium > div:has(img[src*="-cover."]) + hr {
 
 article.folium > div:has(img[src*="-cover."]) {
   margin-bottom: 80px;
+}
+
+/* An image inside a step: Mintlify's steps stack their content 4px apart,
+   so a screenshot sat right under the text. 16px between text and image,
+   above and below, only where text is there: a step that opens on an image
+   doesn't move. Each light/dark twin carries it, only one shows. */
+[data-component-item="steps-content"] > :is(p, ul, ol) ~ :is(div:has(> [data-component-item="frame"]), [data-component-item="frame"]) {
+  margin-top: 12px;
+}
+
+[data-component-item="steps-content"] > :is(div:has(> [data-component-item="frame"]), [data-component-item="frame"]):has(~ :is(p, ul, ol)) {
+  margin-bottom: 12px;
 }
 
 /* ==========================================================================

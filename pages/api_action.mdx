@@ -1,7 +1,7 @@
 ---
 title: "API Node"
 description: "Send an HTTP request to your own system or to a third-party service, to pull live data into the conversation or push what Pearl collected out, like a booking."
-icon: "code"
+icon: "/icons/hugeicons/source-code.svg"
 iconType: "light"
 ---
 
@@ -252,7 +252,7 @@ A slice or a recursive `..` search can match several values at once. Assign one 
   These are not the same as the paths in the **Key** column of the request body. There, `order.items[0].productId` **builds** a nested payload. Here, the same shape **reads** a value out of the response.
 </Note>
 
-<Card icon="circle-info" iconType="light">
+<Card icon="/icons/hugeicons/information-circle.svg" iconType="light">
   ### Using a variable inside a path
 
   A path can carry a `{variableId}` placeholder — the same syntax used everywhere else (see [Flow Variables](/api-reference/flow_variables)) — for a variable the request itself sends, in the URL or the body. It is replaced with the value sent in this request before the response is read, so the path can depend on what the conversation has collected:
@@ -277,7 +277,7 @@ A slice or a recursive `..` search can match several values at once. Assign one 
   - Ensures only the necessary fields are carried into the next steps of the conversation
 </Check>
 
-<Card icon="circle-info" iconType="light">
+<Card icon="/icons/hugeicons/information-circle.svg" iconType="light">
   ### Assigning to a variable
 
   Key things to know:
@@ -402,7 +402,7 @@ Use the **Test the API** block at the bottom of the form. Testing sends a real r
 ---
 
 <Columns cols={1}>
-  <Card title="Variables" icon="square-root-variable" iconType="light" href="/pages/variables">
+  <Card title="Variables" icon="/icons/hugeicons/2nd-bracket.svg" iconType="light" href="/pages/variables">
     Learn how to create and use variables inside API nodes.
   </Card>
 </Columns>
