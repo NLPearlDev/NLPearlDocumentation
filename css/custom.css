@@ -2598,6 +2598,102 @@ article.folium > div:has(> [data-component-item="api-examples"]) {
   }
 }
 
+/* ==========================================================================
+   The previous and next pages (piste C, Noam 22/12).
+   Mintlify writes two grey links under the page, the second one starting
+   with "Next". Here: one bar cut in two, with the line, the radius, the text
+   size and the hover of our tables. The arrows say which is which: "Next"
+   stays for screen readers, as "Previous" already does.
+   ========================================================================== */
+
+[data-layout-item="pagination"] {
+  --nl-pagination-line: color-mix(in srgb, var(--nl-ds-neutral-1000) 6%, transparent);
+  gap: 0;
+  overflow: clip;
+  border: 1px solid var(--nl-pagination-line);
+  border-radius: 8px;
+}
+
+/* The first page has an empty box where the previous one would be: its next
+   page takes the whole bar. */
+[data-layout-item="pagination"] > span:empty {
+  display: none;
+}
+
+[data-layout-item="pagination"] > a {
+  height: auto;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 0;
+  color: var(--nl-ds-neutral-1000);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  transition: background-color 0.15s ease;
+}
+
+[data-layout-item="pagination"] > a + a {
+  border-inline-start: 1px solid var(--nl-pagination-line);
+}
+
+[data-layout-item="pagination"] > a:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--nl-ds-neutral-1000) 45%, transparent);
+  outline-offset: -2px;
+  border-radius: 7px;
+  box-shadow: none;
+}
+
+[data-layout-item="pagination"] > a > svg {
+  color: var(--nl-ds-neutral-600);
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+[data-layout-item="pagination-next"] [data-layout-item="pagination-label"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  [data-layout-item="pagination"] > a:hover {
+    background: color-mix(in srgb, var(--nl-ds-neutral-1000) 3%, transparent);
+    color: var(--nl-ds-neutral-1000);
+  }
+
+  [data-layout-item="pagination"] > a:hover > svg {
+    color: var(--nl-ds-neutral-1000);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-layout-item="pagination-previous"]:hover > svg {
+    transform: translateX(-3px);
+  }
+
+  [data-layout-item="pagination-next"]:hover > svg {
+    transform: translateX(3px);
+  }
+}
+
+/* On a phone half a bar cuts most names: one above the other. */
+@media (width < 40rem) {
+  [data-layout-item="pagination"] {
+    flex-direction: column;
+  }
+
+  [data-layout-item="pagination"] > a {
+    flex: none;
+  }
+
+  [data-layout-item="pagination"] > a + a {
+    border-inline-start: 0;
+    border-top: 1px solid var(--nl-pagination-line);
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /*  Welcome hero (snippets/docs-hero.jsx, Noam 21/12)                  */
 /* ------------------------------------------------------------------ */
