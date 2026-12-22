@@ -69,6 +69,7 @@ This section summarizes the essential metadata captured during the call, such as
 | **Duration** | The length of the call, in mm:ss. |
 | **Transfer Duration** | Time spent with a human agent after a transfer. |
 | **Queue Duration** | Time the caller spent waiting in the holding line before being answered. |
+| **Ring Duration** | How long the phone rang: before the pickup on an outbound call, or in total when nobody answered. |
 | **Credits Used** | The number of credits consumed by the call. |
 | **SMS Credits Used** | The number of credits consumed by SMS messages sent during the call. |
 | **Status** | The technical call status (e.g. Completed, Busy, No Answer). |
@@ -77,7 +78,7 @@ This section summarizes the essential metadata captured during the call, such as
 | **Events** | A shortcut to the actions triggered during the call — click **View** to jump to the Event Log. |
 
 <Note>
-Some fields only appear when they apply: **Callback** when a callback was booked, **Lead Name** when the name is known, **Transfer Duration** when the call was transferred, **Queue Duration** when the caller was queued, **SMS Credits Used** when at least one SMS was sent, and **Hangup** when the call was ended manually.
+Some fields only appear when they apply: **Callback** when a callback was booked, **Lead Name** when the name is known, **Transfer Duration** when the call was transferred, **Queue Duration** when the caller was queued, **Ring Duration** when the ringing could be measured (an inbound call your Pearl answered has none), **SMS Credits Used** when at least one SMS was sent, and **Hangup** when the call was ended manually.
 </Note>
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/post-call-details.png" alt="The Call Details section" className="rounded-[14px]" /></Frame></div>

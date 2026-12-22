@@ -73,6 +73,7 @@ Some variables are **built in**: they're listed first with a lock, set by the pl
 | Group | Built-in variables |
 | --- | --- |
 | **Pre-call** | Agent Name, Agent Phone Number, Call ID, Email Address, First Name, Last Name, Local Phone Number, Phone Number |
+| **In-call** | Files, on text Pearls only (see [File variables](#file-variables)) |
 | **Post-call** | Call Time, Summary, Recording, Duration, Transcript, Indicator Tags, Sentiment Analysis |
 
 <Warning>
@@ -131,6 +132,9 @@ In the **Variables** section, click **Add variable**, then pick its group at the
 | **Date** | a birth date |
 | **Time** | an appointment time |
 | **Date & Time** | a meeting slot |
+| **File** _(text Pearls only)_ | a photo, an ID scan, a signed PDF |
+
+A **File** variable is always an in-call variable, with no **Allowed values** and no **Reset every interaction**. See [File variables](#file-variables).
 </Step>
 
 <Step title="Set the options (optional)">
@@ -206,6 +210,29 @@ In an SMS node's **SMS Content**: `Hi {firstName}, your appointment on {preferre
 <Card title="Example in a Post-Call Email">
 In a post-call email, combine call results with collected data: `Summary of your call with {firstName}: {post_call_summary}`.
 </Card>
+
+### File variables
+
+On a text Pearl, the images and documents a customer sends can be used in your actions: attached to an email, sent to your API, or linked in a message. There are two ways to point to them:
+
+- **Files** (`files`), a built-in variable: every file the customer sent in the conversation. You can use it, not edit it.
+- **Your own File variable**: one precise file, such as an ID card or a photo of the damage. Its **Description** tells Pearl which file it is. Turn on **Allow multiple entries** to hold several files.
+
+Pearl picks the file when it runs an action that uses the variable, among the files the customer sent. What the action gets depends on where you use it:
+
+| Where | What is sent |
+| --- | --- |
+| **Attachments** of an [Email node](/pages/email_action) | The file itself. |
+| Body of an [API node](/pages/api_action) | A download link, or a list of links for several files. |
+| Text of an email, an SMS, or a Slack message | A link to the file on the platform. Your teammate signs in to open it. |
+
+Good to know before you use one:
+
+- **The channel must take files**: turn on **Files** in the channel's [media settings](/pages/text/pearl_text#media-settings).
+- **Voice notes are not files**: they aren't in **Files**, and a File variable can't hold one.
+- **After the conversation**, a File variable left empty is filled from the files the customer really sent, before your post-call actions run. To send everything, use **Files**.
+- **In actions only**: a File variable can't receive an API response, be sent before the conversation, or be written in a script.
+- **Files live as long as their conversation**: deleting the conversation deletes its files, and their links stop working.
 
 ## Implementing Conditional Logic with Variables
 

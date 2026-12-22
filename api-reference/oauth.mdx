@@ -238,6 +238,7 @@ Scope changes apply to **newly issued tokens**. A token issued before the change
 | `400`  | `invalid_scope`          | A requested `scope` is not a known scope string, or is one the app was not granted.     |
 | `401`  | `invalid_client`         | Unknown `client_id`, wrong `client_secret`, or the app was deleted.                     |
 | `405`  | -                        | The endpoint only accepts `POST`.                                                       |
+| `429`  | `too_many_requests`      | Too many failed attempts from your IP address. Try again a minute later.                |
 
 Every error comes back as JSON:
 
@@ -254,6 +255,7 @@ Every error comes back as JSON:
 | ------ | ------------------------------------------------------------------ |
 | `401`  | The token is missing, malformed, or expired. Request a new token.  |
 | `403`  | The token is valid but **lacks the scope** this endpoint requires. |
+| `429`  | Your account is over its [rate limit](/api-reference/api_quickstart#rate-limits). |
 
 A `403` carries a challenge header and a machine-readable body:
 

@@ -55,7 +55,32 @@ To authenticate your API requests, include your credentials in the header of eac
     Request an access token and scope what an integration can reach.
   </Card>
 </Columns>
+
+## Rate limits
+
+Your account can send **200 requests per minute** to the API. The limit is shared by all its API keys and OAuth 2.0 apps. Contact us if you need a higher one.
+
+| Requests | Limit |
+| --- | --- |
+| With valid credentials | 200 per minute for the whole account |
+| Without credentials, including the OAuth token endpoint | 200 per minute per IP address |
+| With wrong credentials | 20 per minute per IP address |
+| [Text to Speech](/api-reference/text_to_speech#concurrency) and voice cloning | No limit per minute: the number of requests in flight at once is limited instead |
+
+Over the limit, the API answers `429 Too Many Requests` with these headers:
+
+| Header | Description |
+| --- | --- |
+| `Retry-After` | How many seconds to wait before sending again. |
+| `X-RateLimit-Limit` | How many requests you can send per minute. |
+| `X-RateLimit-Remaining` | How many are left in the current minute. |
+| `X-RateLimit-Reset` | When the next minute starts, as a Unix timestamp. |
+
+Wait for the time given in `Retry-After`, then send the request again. To read many calls at once, use [Get Calls Bulk](/api-reference/v2/pearl/get-calls-bulk) rather than one [Get Call](/api-reference/v2/call/get-call) per call.
+
+After 20 requests with wrong credentials, the answer is a `429` whose body has the error `too_many_requests`. Check your credentials, then try again a minute later.
+
 ## Conclusion
 Starting with the NLPearl API is easy and straightforward. By following these steps, you can quickly set up your account and begin integrating powerful AI capabilities into your applications.
 
-To run a Pearl inside your own app, website or phone system, see [Stream Calls](/pages/stream/overview).
+To run a Pearl inside your own app, website or phone system, see [Realtime API](/pages/realtime/overview).

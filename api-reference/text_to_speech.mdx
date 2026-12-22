@@ -114,7 +114,7 @@ A request over the limit is refused at once with `429 concurrency_limit_exceeded
 | `Retry-After` | Seconds to wait before retrying. |
 
 <Check>
-A `429` always means **your own account** is at its limit. When the speech service itself is at capacity, you get `503 system_busy` instead. Contact us if you need a higher limit.
+A `429 concurrency_limit_exceeded` always means **your own account** is at its limit. When the speech service itself is at capacity, you get `503 system_busy` instead. Contact us if you need a higher limit.
 </Check>
 
 ---

@@ -141,6 +141,7 @@ To configure the node by hand, click it on the canvas and open it with the penci
     When using a variable in the body, be aware that:
 
     - Each variable keeps its **configured data type** (e.g. a Whole Number is sent as a number, a Text as a string). During the conversation, a value that doesn't match the type stops the request.
+    - On a text Pearl, a [File variable](/pages/variables#file-variables) is sent as a **download link**, and a list of files as a list of links. Your server downloads the file with an API key of your account: see [Get Conversation File](/api-reference/v2/call/get-conversation-file). To test the request, type a link as the variable's value.
     - You can mix static values and variables in the same body.
     - For nested JSON, use **dot notation** in the Key (`customer.address.street`) and **square brackets** for array indices (`order.items[0].productId`). See [Using Nested Objects](#using-nested-objects) below.
 

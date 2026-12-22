@@ -1,0 +1,42 @@
+---
+title: "Get Conversation File"
+api: "GET https://api.nlpearl.ai/v2/File/{pearlId}/{callId}/{fileId}"
+description: "Downloads one image or document a customer sent in a text conversation. The link comes ready to use in Get Call, your webhooks, and your API actions."
+authMethod: "bearer"
+playground: "simple"
+---
+
+<RequestExample>
+```bash cURL
+curl --request GET \
+  --url https://api.nlpearl.ai/v2/File/{pearlId}/{callId}/{fileId} \
+  --header 'Authorization: Bearer <token>' \
+  --output file.pdf
+```
+</RequestExample>
+
+## Good to know
+
+- **Where the link comes from**: the `url` of each entry of `files`, in [Get Call](/api-reference/v2/call/get-call) and in the [Call Webhook](/pages/webhooks#files), or a [File variable](/pages/variables#file-variables) in the body of an API action. You don't build it yourself.
+- **Access**: send an API key of the account the conversation belongs to, or an OAuth 2.0 token with the `pearls:calls` scope. The link alone opens nothing. See the [Authorization Guide](/api-reference/authorization).
+- **How long it works**: as long as the conversation exists. Once the conversation is deleted, the endpoint answers `404`.
+- **Voice notes** aren't served here: only images and documents are.
+
+## Path Parameters
+
+All three are required.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `pearlId` | `string` | The ID of the Pearl that had the conversation. |
+| `callId` | `string` | The ID of the conversation, the same as in Get Call. |
+| `fileId` | `string` | The `id` of the file, with its extension. |
+
+## Response
+
+| Status | Description |
+| --- | --- |
+| `200` | The file, as a download, with its media type in `Content-Type` (for example `application/pdf`). |
+| `401` | The credentials are missing or wrong. |
+| `403` | The OAuth 2.0 token lacks the `pearls:calls` scope. |
+| `404` | No such file in this account, or its conversation was deleted. |

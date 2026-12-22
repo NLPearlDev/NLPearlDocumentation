@@ -238,9 +238,9 @@ In **Datacenter (network edge)**, select the network edge closest to your VoIP i
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/custom-voip-outbound-datacenter.png" alt="The Datacenter (network edge) list" className="rounded-[14px]" /></Frame></div>
 </Step>
 
-<Step title="Authentication Methods (optional based on your VoIP)">
+<Step title="Outbound Authentication Methods">
 
-If your provider requires authentication, choose **one** method under **Authentication**: **Credential-based authentication** or **Headers-based authentication**. The two cannot be combined.
+Under **Authentication**, choose the **one** method your provider uses to accept our calls: **Credential-based authentication**, **Headers-based authentication**, or **IP addresses, to allow on your trunk**. They cannot be combined.
 
 **Credential-based authentication:**
 
@@ -248,6 +248,8 @@ Use this method if your VoIP provider requires username/password credentials to 
 
 - **Username**: the identifier associated with your SIP account (up to 32 characters).
 - **Password**: the password of that SIP user, as your provider defines it.
+
+**Username** and **Password** take letters and digits only, no special characters.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/custom-voip-outbound-credential-auth.png" alt="Outbound credential-based authentication" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/custom-voip-outbound-credential-auth.png" alt="Outbound credential-based authentication" className="rounded-[14px]" /></Frame></div>
@@ -271,15 +273,19 @@ You can add up to **15** key-value pairs if needed, for example, to meet multi-t
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/custom-voip-outbound-header-auth.png" alt="Headers-based authentication with two headers" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/custom-voip-outbound-header-auth.png" alt="Headers-based authentication with two headers" className="rounded-[14px]" /></Frame></div>
 
-</Step>
+**IP addresses, to allow on your trunk:**
 
-<Step title="Allow Our IP Addresses">
-If your trunk only accepts calls from known addresses, allow ours. At the bottom of the **Outbound configuration**, **Our IP addresses, to allow on your trunk → View list** opens the list ([Twilio's SIP Trunking IP Addresses](https://www.twilio.com/docs/sip-trunking/ip-addresses)).
+Use this method if your trunk recognizes calls by the address they come from, with no credentials or headers to send. Click **View list** to open the addresses ([Twilio's SIP Trunking IP Addresses](https://www.twilio.com/docs/sip-trunking/ip-addresses)), then allow them on your trunk.
 
-Then click **Save**.
+<div className="block dark:hidden"><Frame><img src="/images/light_mode/custom-voip-outbound-ip-list.png" alt="IP addresses, to allow on your trunk, selected as the outbound authentication method, with View list" className="rounded-[14px]" /></Frame></div>
+<div className="hidden dark:block"><Frame><img src="/images/dark_mode/custom-voip-outbound-ip-list.png" alt="IP addresses, to allow on your trunk, selected as the outbound authentication method, with View list" className="rounded-[14px]" /></Frame></div>
 
-<div className="block dark:hidden"><Frame><img src="/images/light_mode/custom-voip-outbound-ip-list.png" alt="Our IP addresses, to allow on your trunk, with View list" className="rounded-[14px]" /></Frame></div>
-<div className="hidden dark:block"><Frame><img src="/images/dark_mode/custom-voip-outbound-ip-list.png" alt="Our IP addresses, to allow on your trunk, with View list" className="rounded-[14px]" /></Frame></div>
+<Info>
+If your trunk filters addresses on top of credentials or headers, allow the same list there too.
+</Info>
+
+Once your method is set, click **Save**.
+
 </Step>
 </Steps>
 </Card>

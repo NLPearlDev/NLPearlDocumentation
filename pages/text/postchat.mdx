@@ -190,7 +190,7 @@ A toggle at the top of the right-hand column switches between the **Transcript**
 
 - **Delivery status**: each message shows its delivery state — **Pending**, **Sent**, or **Failed** — with a matching icon.
 - **Attachments**: messages can include attachments (images, files) shared during the conversation. An attachment Pearl didn't get shows as a line that says why, such as *Voice note not received: voice notes are off on this channel*, or *Picture not received: it is too large* (see [Media settings](/pages/text/pearl_text#media-settings)). A reply Pearl sent as a voice note shows its audio under the text.
-- **Voice calls**: on a [Web](/pages/text/channels/web) chat with [Voice Calls](/pages/text/agent_customization#voice-calls), each call shows in its place in the transcript: *Voice call started* with the time, the lines said on the call, then *Voice call ended* with its length, followed by the call's recording. Click the time of a line to play the call from there. A call still running shows *Voice call in progress*, and the view updates once it ends.
+- **Voice calls**: on a [Web](/pages/text/channels/web) or [WhatsApp](/pages/text/channels/whatsapp#voice-calls) chat with [Voice Calls](/pages/text/agent_customization#voice-calls), each call shows in its place in the transcript: *Voice call started* with the time, the lines said on the call, then *Voice call ended* with its length, followed by the call's recording. Click the time of a line to play the call from there. A call still running shows *Voice call in progress*, and the view updates once it ends.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/post-chat-transcript.png" alt="The Transcript of a conversation" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/post-chat-transcript.png" alt="The Transcript of a conversation" className="rounded-[14px]" /></Frame></div>
@@ -208,6 +208,8 @@ Examples:
 - Selected options (e.g. “Dessert: Cheesecake”)
 - Customer preferences
 
+A [File variable](/pages/variables#file-variables) shows the file it holds.
+
 When [Mask Sensitive Info](/pages/text/inbound#mask-sensitive-info) is on, masked values show as `****`.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/post-chat-variables.png" alt="The Variables of a conversation" className="rounded-[14px]" /></Frame></div>
@@ -216,6 +218,12 @@ When [Mask Sensitive Info](/pages/text/inbound#mask-sensitive-info) is on, maske
 <Info>
 You can learn more about creating variables in the Pearl [here](/pages/variables).
 </Info>
+
+### Files
+
+When the customer sent images or documents, the **Files** section lists them, numbered in the order they were sent. Click a file to jump to its place in the transcript, or download it with the button on its line. Voice notes stay in the transcript.
+
+Files are kept as long as their conversation: deleting the conversation deletes them too.
 
 ### Human Takeover
 

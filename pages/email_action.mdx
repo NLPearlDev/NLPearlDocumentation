@@ -97,6 +97,23 @@ The **Email** node sends an email from your Pearl: a confirmation, a quote, a re
       </Frame>
     </div>
   </Step>
+  <Step title="Attach the customer's files (text Pearls only)">
+    In **Attachments**, pick the files to send with the email: **Files** for everything the customer sent, or one of your own [File variables](/pages/variables#file-variables) for a precise file.
+
+    <div className="block dark:hidden">
+      <Frame>
+        <img src="/images/light_mode/email-attachments.png" alt="Attachments list of an Email node, with Files and a File variable" className="rounded-[14px]" />
+      </Frame>
+    </div>
+    <div className="hidden dark:block">
+      <Frame>
+        <img src="/images/dark_mode/email-attachments.png" alt="Attachments list of an Email node, with Files and a File variable" className="rounded-[14px]" />
+      </Frame>
+    </div>
+
+    - An email carries up to **10 MB** and **20 files**. The files that don't fit are added at the end of the email as links, which your teammate opens by signing in to NLPearl.
+    - If the customer sent no file, the email goes out without attachments.
+  </Step>
   <Step title="Set the transitions (in-call only)">
     In the **Transitions** tab, choose where the conversation goes once the email is sent. A new node starts with a single **Continue** transition. Use **New Transition** to add your own: each has a condition (**Transition**) and a **Node Chosen**. A post-call email has no transitions, since the conversation is over.
 

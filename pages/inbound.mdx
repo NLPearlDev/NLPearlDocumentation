@@ -41,7 +41,7 @@ Inbound calls let your Pearl handle incoming calls, engaging with callers immedi
 
 ## Attach a Phone Number
 
-To receive calls, your Pearl needs a phone number. Numbers are purchased and connected from **Settings → Phone Numbers** (or with **Buy or connect a number** in your Pearl's settings, see below).
+To receive phone calls, your Pearl needs a phone number. If people only talk to it inside your own app, through the [Realtime API](/pages/realtime/overview), you can go live without one: see [Go live without a phone number](#go-live-without-a-phone-number). Numbers are purchased and connected from **Settings → Phone Numbers** (or with **Buy or connect a number** in your Pearl's settings, see below).
 
 Click your **profile** at the bottom-left corner of the sidebar, then click **Settings**.
 
@@ -153,6 +153,14 @@ Once you have a number, attach it to your Pearl: on the Pearl's page, click **Se
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/choose-campaign-phone.png" alt="Choosing the phone number in the Pearl's Settings" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/choose-campaign-phone.png" alt="Choosing the phone number in the Pearl's Settings" className="rounded-[14px]" /></Frame></div>
+
+### Go live without a phone number
+
+In the same menu, the last section, **API**, holds one entry: **Stream**. Pick it to put your Pearl live for [Realtime API](/pages/realtime/overview) calls only, started from your own app. Nobody can reach it by phone.
+
+- Several Pearls can be on **Stream** at the same time, unlike a phone number.
+- A Pearl with a phone number takes Realtime API calls too: you don't need **Stream** for that.
+- You can move from **Stream** to a phone number, and back, at any time from the same menu.
 
 ## Inbound Settings
 

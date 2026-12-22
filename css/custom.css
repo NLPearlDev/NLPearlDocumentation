@@ -2268,6 +2268,12 @@ article.folium > div:has(> [data-component-item="api-examples"]) {
   display: flex;
 }
 
+/* An example written by hand (<RequestExample>) also stays where it stands in
+   the page: the copy above is enough. */
+article.folium > div:has(> [data-component-item="api-examples"]) + section[data-layout-item="request-example"] {
+  display: none;
+}
+
 [data-component-item="api-examples"] {
   gap: 16px;
 }

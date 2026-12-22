@@ -87,17 +87,19 @@ There are two ways to reach a Hand-Off node:
     <div className="hidden dark:block"><Frame><img src="/images/dark_mode/handoff-trigger.png" alt="When to trigger field of a floating Hand-Off node" className="rounded-[14px]" /></Frame></div>
   </Step>
   <Step title="Notify your team">
-    In **Notify when triggered**, alert your team so someone picks the conversation up quickly. **At least one channel is required.** Pick **SMS**, **Email**, or **API**, then add up to **3 notifications of each**, and mix them freely: **New SMS Notification** (and its email and API equivalents) adds another one.
+    In **Notify when triggered**, alert your team so someone picks the conversation up quickly. **At least one notification is required.** Click **Add notification** and choose **SMS**, **Email**, or **API**. Your notifications stay in one list, in the order you added them, and you can mix the three channels freely, up to **3 of each**.
 
-    <div className="block dark:hidden"><Frame><img src="/images/light_mode/handoff-notify.png" alt="Notify when triggered section with the SMS, Email and API channels and one SMS notification" className="rounded-[14px]" /></Frame></div>
-    <div className="hidden dark:block"><Frame><img src="/images/dark_mode/handoff-notify.png" alt="Notify when triggered section with the SMS, Email and API channels and one SMS notification" className="rounded-[14px]" /></Frame></div>
+    Each line shows the channel and who it notifies. Click a line to open its settings, or hover it and click the bin to delete it.
+
+    <div className="block dark:hidden"><Frame><img src="/images/light_mode/handoff-notify.png" alt="Notify when triggered section with a list of notifications and Add notification" className="rounded-[14px]" /></Frame></div>
+    <div className="hidden dark:block"><Frame><img src="/images/dark_mode/handoff-notify.png" alt="Notify when triggered section with a list of notifications and Add notification" className="rounded-[14px]" /></Frame></div>
 
     <Card title="Notification channels">
       <Tabs>
         <Tab title="SMS">
           | Field | Description |
           | --- | --- |
-          | **To** | One or more phone numbers to text, in international format (`+` followed by the digits). |
+          | **To** | Up to 3 phone numbers to text, in international format (`+` followed by the digits). |
           | **Content** | The message to send. Up to 1,000 characters; supports variables. |
         </Tab>
         <Tab title="Email">
@@ -124,7 +126,7 @@ There are two ways to reach a Hand-Off node:
     </Card>
 
     <Note>
-      Up to **3 notifications per channel**, so up to 3 SMS, 3 emails, and 3 API calls. Validation flags *"Select at least one notification channel"* when none is set.
+      Up to **3 notifications per channel**, so up to 3 SMS, 3 emails, and 3 API calls. A channel that already has its 3 is greyed out in the **Add notification** menu. Without any notification, the section shows *"At least one notification is required"*.
     </Note>
   </Step>
 </Steps>
