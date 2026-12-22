@@ -521,6 +521,24 @@ html:root.dark {
   --nl-neutral-fg: #a1a1a1;
 }
 
+/* The HTTP methods as the platform's pills (client: ds/pill): the tone at
+   15% under its text colour. Green GET, blue POST, yellow PUT, red DEL, as in
+   the docs so far (Noam 22/12; the platform's API Action swaps POST and PUT).
+   Mintlify v2 draws them teal, sky, plum and crimson; only the method badges
+   use these four tones. */
+html:root,
+html:root.dark {
+  --text-special-teal: var(--nl-success-fg); /* GET */
+  --text-special-sky: var(--nl-info-fg); /* POST */
+  --text-special-plum: var(--nl-warning-fg); /* PUT */
+  --text-special-crimson: var(--nl-danger-fg); /* DEL */
+
+  --surface-special-teal: color-mix(in srgb, var(--nl-success) 15%, transparent);
+  --surface-special-sky: color-mix(in srgb, var(--nl-info) 15%, transparent);
+  --surface-special-plum: color-mix(in srgb, var(--nl-warning) 15%, transparent);
+  --surface-special-crimson: color-mix(in srgb, var(--nl-danger) 15%, transparent);
+}
+
 /* Callouts as the platform's alerts: the tone at 12%, no rule, the icon and
    the text in the tone's text colour. */
 html:root,
@@ -1130,6 +1148,31 @@ body {
   )
   > span {
   color: inherit;
+}
+
+/* The HTTP method badges, in the menu and at the top of the endpoint pages:
+   11px in a 16px pill, 4px on the sides (Noam 22/12). Mintlify draws them at
+   13px in 22px, 6px on the sides. Known by their tone: nothing else has it. */
+[data-component-item="badge"]:is(
+    [class*="special-teal"],
+    [class*="special-sky"],
+    [class*="special-plum"],
+    [class*="special-crimson"]
+  ) {
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+[data-component-item="badge"]:is(
+    [class*="special-teal"],
+    [class*="special-sky"],
+    [class*="special-plum"],
+    [class*="special-crimson"]
+  )
+  > [data-component-item="badge-label"] {
+  padding: 0;
 }
 
 /* Folder chevrons at the platform's 12px */
@@ -1756,9 +1799,9 @@ article.folium [data-component-item="code-block-title"]:empty {
   display: none;
 }
 
-/* No title: the header holds only the copy, drawn out of the flow; the
-   gap under it goes too. */
-article.folium [data-component-item="code-block-header"]:not(:has([data-component-item="code-block-title"]:not(:empty))) {
+/* No title and no tabs: the header holds only the copy, drawn out of the
+   flow; the gap under it goes too. */
+article.folium [data-component-item="code-block-header"]:not(:has([data-component-item="code-block-title"]:not(:empty), [data-component-item="code-block-tabs"])) {
   margin-bottom: -6px;
 }
 
@@ -1923,7 +1966,8 @@ article.folium [data-component-item="tabs-indicator"] {
     pre, pre *,
     [data-layout-item="page-title"], [data-layout-item="page-title"] *,
     .nl-hero-title, .nl-hero-title *,
-    article.folium > :is(h2, h3, h4), article.folium > :is(h2, h3, h4) *
+    article.folium > :is(h2, h3, h4), article.folium > :is(h2, h3, h4) *,
+    [data-component-item="api-fields"] > section > div > h4
   ) {
   font-weight: 400 !important;
 }
@@ -1967,7 +2011,6 @@ article.folium [data-component-item="steps-title"] {
 [data-layout-item="layout"] {
   --rail-width: 0px;
 }
-
 
 [data-layout-item="right-rail"] {
   position: fixed;
@@ -2164,6 +2207,300 @@ article.folium [data-component-item="steps-title"] {
   [data-layout-item="table-of-contents-item"]:hover {
     background: var(--nl-nav-row-hover);
     color: var(--nl-nav-text);
+  }
+}
+
+/* ==========================================================================
+   Endpoint pages: the request and response examples (Noam 22/12).
+   Mintlify writes them twice: in the page, under the endpoint's path, and
+   in a right column that takes over from 82.75rem. Here they stay in the
+   page at every width (Noam 22/12: better than two columns), as our code
+   blocks, plus what only these have: a language menu, and tabs for the
+   response codes.
+   ========================================================================== */
+
+[data-layout-item="right-rail"][data-rail="examples"] {
+  display: none;
+}
+
+article.folium > div:has(> [data-component-item="api-examples"]) {
+  display: flex;
+}
+
+[data-component-item="api-examples"] {
+  gap: 16px;
+}
+
+/* The language menu, a square of the copy button's height and wash, just
+   before it: 28px of button, 6px of gap, less the 8px the button already
+   takes from the block's 16px padding. */
+[data-component-item="api-examples"] [data-component-item="code-block-header"]:has([data-component-item="code-block-language-select"]) {
+  padding-inline-end: 26px;
+}
+
+[data-component-item="api-examples"] [data-component-item="code-block-language-select"] {
+  height: 28px;
+  margin-block: -4px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--nl-ds-neutral-1000) 6%, transparent);
+}
+
+[data-component-item="api-examples"] [data-component-item="code-block-language-select"]::after {
+  display: none;
+}
+
+@media (hover: hover) {
+  [data-component-item="api-examples"] [data-component-item="code-block-language-select"]:hover {
+    background-color: color-mix(in srgb, var(--nl-ds-neutral-1000) 10%, transparent);
+  }
+}
+
+/* The response codes as our tabs (piste A), at the code title's 13px: grey,
+   the chosen one in the text colour, its line on a hairline 6px under the
+   row. The first code starts flush with the code. */
+[data-component-item="api-examples"] [data-component-item="code-block-header"]:has([data-component-item="code-block-tabs"]) {
+  --tabs-list-gap: 4px;
+  --tabs-tab-height: 28px;
+  --tabs-tab-padding-x: 4px;
+  --tabs-tab-color: var(--nl-ds-neutral-600);
+  --tabs-indicator-bg: var(--nl-ds-neutral-1000);
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--nl-ds-neutral-400);
+}
+
+[data-component-item="api-examples"] [data-component-item="tabs-scroll-area"] {
+  margin: -4px 0 -1px -8px;
+  padding: 0;
+}
+
+[data-component-item="api-examples"] [data-component-item="code-block-tabs"] {
+  padding-bottom: 6px;
+}
+
+[data-component-item="api-examples"] [data-component-item="code-block-tab"] {
+  height: 28px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+/* ==========================================================================
+   Endpoint pages: the fields, as a table (piste A, Noam 22/12).
+   Mintlify stacks a field's name, type and description, 24px above and
+   below each. Here each field is a row of the docs' tables (see "Tables,
+   gridded"): name, type, description, with the same lines, radius, header
+   and 6/8 padding. An object's own fields open in a table inside its row,
+   down to 7 levels on Create Voice Pearl. The markup is Mintlify's: a list
+   (div) of api-field, each a field-header, a field-body, field-children.
+   ========================================================================== */
+
+[data-component-item="api-fields"] {
+  --nl-field-name: 192px;
+  --nl-field-type: 192px; /* "integer<int32> | null" on one line */
+  --nl-field-line: color-mix(in srgb, var(--nl-ds-neutral-1000) 6%, transparent);
+  gap: 48px;
+}
+
+/* A table inside a row starts 9px further in (8px and its line): its first
+   column gives them back, so the lines fall in line with the ones above.
+   Past three levels the names need the room more. */
+[data-component-item="api-fields"] [data-component-item="field-children"] {
+  --nl-field-name: 183px;
+}
+
+[data-component-item="api-fields"] [data-component-item="field-children"] [data-component-item="field-children"] {
+  --nl-field-name: 174px;
+}
+
+[data-component-item="api-fields"] [data-component-item="field-children"] [data-component-item="field-children"] [data-component-item="field-children"] {
+  --nl-field-name: 165px;
+}
+
+/* The sections' titles (Authorizations, Body, Response) are the page's h2. */
+[data-component-item="api-fields"] > section > div > h4 {
+  font-family: "Familjen Grotesk", var(--font-family-headings, sans-serif);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+/* Mintlify writes 14px on what follows a title: the page's size, as the
+   docs' tables. */
+[data-component-item="api-fields"] div[class*="text-14-regular"] {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+[data-component-item="api-fields"] div[class*="text-14-regular"]:has(> div > [data-component-item="api-field"]) {
+  gap: 12px;
+}
+
+[data-component-item="api-fields"] div:has(> [data-component-item="api-field"]) {
+  overflow: clip;
+  border: 1px solid var(--nl-field-line);
+  border-radius: 8px;
+}
+
+/* The header row, one piece of text: its three names are set apart by
+   tabs, whose 24px stops fall on the columns (192 is the 8th, 384 the
+   16th). Not on the tables inside a row. */
+[data-component-item="api-fields"] div:has(> [data-component-item="api-field"]):not([data-component-item="field-children"] *)::before {
+  content: "Field\9\9\9\9\9\9\9Type\9\9\9\9\9\9\9 Description";
+  padding: 6px 8px;
+  background:
+    linear-gradient(var(--nl-field-line), var(--nl-field-line)) var(--nl-field-name) 0 / 1px 100% no-repeat,
+    linear-gradient(var(--nl-field-line), var(--nl-field-line)) calc(var(--nl-field-name) + var(--nl-field-type)) 0 / 1px 100% no-repeat,
+    color-mix(in srgb, var(--nl-ds-neutral-1000) 2%, transparent);
+  color: var(--nl-ds-neutral-600);
+  white-space: pre;
+  tab-size: 24px;
+}
+
+[data-component-item="api-fields"] [data-component-item="api-field"] {
+  display: grid;
+  grid-template-columns: calc(var(--nl-field-name) + var(--nl-field-type)) minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  border-top: 1px solid var(--nl-field-line);
+}
+
+[data-component-item="field-children"] [data-component-item="api-field"]:first-child {
+  border-top: 0;
+}
+
+/* Name and type, with the two lines between the columns. */
+[data-component-item="api-fields"] [data-component-item="field-header"] {
+  display: grid;
+  grid-template-columns: var(--nl-field-name) minmax(0, 1fr);
+  align-content: start;
+  gap: 0;
+  border-inline-end: 1px solid var(--nl-field-line);
+  background: linear-gradient(var(--nl-field-line), var(--nl-field-line)) var(--nl-field-name) 0 / 1px 100% no-repeat;
+  line-height: 25.6px;
+}
+
+[data-component-item="api-fields"] [data-component-item="field-name"] {
+  grid-area: 1 / 1;
+  padding: 6px 8px;
+  line-height: inherit;
+}
+
+/* "pearl.agentPersonality": the table is inside pearl's row already. */
+[data-component-item="api-fields"] [data-component-item="field-name"] button > span {
+  display: none;
+}
+
+/* The type, in the platform's pill (ds-pill: 13px, 20px tall, 5px at the
+   sides, radius 6, the tone at 15%): grey, and red for "required" (Noam).
+   8.8px above and below centers it on the name's line (6 + 25.6 + 6). */
+[data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="badge"] {
+  grid-column: 2;
+  justify-self: start;
+  max-width: calc(100% - 12px);
+  margin: 8.8px 4px 8.8px 8px;
+  padding: 0 5px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  white-space: normal;
+}
+
+[data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="field-name"] + [data-component-item="badge"] {
+  grid-row: 1;
+}
+
+[data-component-item="api-fields"] [data-component-item="field-header"] [data-component-item="badge-label"] {
+  max-width: none;
+  padding: 0;
+  overflow: visible;
+  white-space: normal;
+}
+
+/* What else a field says, on a second line: "required" under the name,
+   where the token goes ("header") or a default under the type. */
+[data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="badge"] ~ [data-component-item="badge"] {
+  grid-row: 2;
+  margin-top: -4.8px;
+}
+
+[data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="badge"][class*="destructive"] {
+  grid-area: 2 / 1;
+  background-color: color-mix(in srgb, var(--nl-danger) 15%, transparent);
+  color: var(--nl-danger-fg);
+}
+
+[data-component-item="api-fields"] [data-component-item="field-body"] {
+  padding: 6px 8px;
+}
+
+/* A list of values ("1 - Trident"), each written as its own paragraph. */
+[data-component-item="api-fields"] [data-component-item="field-body"] p:has(> code:only-child) + p:has(> code:only-child) {
+  margin-top: 4px;
+}
+
+/* An object's fields: a line across the row that opens the table inside. */
+[data-component-item="api-fields"] [data-component-item="field-children"] {
+  grid-column: 1 / -1;
+  border: 0;
+  border-top: 1px solid var(--nl-field-line);
+  border-radius: 0;
+}
+
+[data-component-item="api-fields"] [data-component-item="field-children-trigger"] {
+  padding: 6px 8px;
+  color: var(--nl-ds-neutral-600);
+}
+
+[data-component-item="api-fields"] [data-component-item="field-children-panel"] > div {
+  padding: 2px 8px 8px;
+}
+
+[data-component-item="api-fields"] [data-component-item="field-children-panel"] div:has(> [data-component-item="api-field"]) {
+  border-radius: 6px;
+}
+
+/* On a phone three columns don't fit: the name and its pills on a line,
+   the description under them, no header row. */
+@media (width < 40rem) {
+  [data-component-item="api-fields"] div:has(> [data-component-item="api-field"]):not([data-component-item="field-children"] *)::before {
+    display: none;
+  }
+
+  [data-component-item="api-fields"] div:has(> [data-component-item="api-field"]) > [data-component-item="api-field"]:first-child {
+    border-top: 0;
+  }
+
+  [data-component-item="api-fields"] [data-component-item="api-field"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-component-item="api-fields"] [data-component-item="field-header"] {
+    display: flex;
+    gap: 2px 6px;
+    padding: 8px 8px 0;
+    border-inline-end: 0;
+    background: none;
+  }
+
+  [data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="field-name"] {
+    padding: 0;
+  }
+
+  [data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="badge"],
+  [data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="badge"] ~ [data-component-item="badge"] {
+    max-width: 100%;
+    margin: 0;
+  }
+
+  [data-component-item="api-fields"] [data-component-item="field-body"] {
+    padding-top: 2px;
+  }
+
+  [data-component-item="api-fields"] [data-component-item="field-header"]:last-child {
+    padding-bottom: 8px;
   }
 }
 
