@@ -1,3 +1,12 @@
 ---
 openapi: get /v2/Recording/{clientId}/{pearlId}/{callId}
+description: "Retrieves the audio recording of a call, as MP3 or Ogg Opus, in mono or with the caller and Pearl on separate channels."
 ---
+
+## Good to know
+
+- **Access**: if the client has public recordings enabled, the endpoint can be accessed anonymously. Otherwise, a valid `Authorization` header matching the client is required.
+- **Format**: `codec=mp3` (`audio/mpeg`) is the default, because Safari and every iOS browser do not reliably play Ogg Opus. Pass `codec=ogg` for Ogg Opus (`audio/ogg`).
+- **Channels**: two-channel recordings are folded to mono by default, which roughly halves the file size. Pass `dualChannel=true` to keep the caller/Pearl split.
+- **Recordings hosted on Twilio**: they are returned as a permanent redirect.
+- **Recordings stored internally**: they are transcoded from WAV and streamed back inline, with range processing enabled for browser seeking.

@@ -1,4 +1,13 @@
 ---
 openapi: put /v2/Pearl/Voice/{pearlId}
+description: "Updates a voice Pearl. Only the parts you provide are updated, the others are kept unchanged."
 ---
 
+## Good to know
+
+- **The `pearl` part**: it replaces the whole conversation flow, so send the complete node graph.
+- **The `inbound` and `outbound` parts**: they partially update the channel settings. Only the fields present in the JSON are applied.
+- **Type**: the Pearl must be a voice Pearl (its `agentType` is Voice).
+- **Published version**: if several versions of the Pearl exist on the platform, only the currently published one is modified.
+
+For more details, see [Building a Pearl Flow](/api-reference/building_a_flow).

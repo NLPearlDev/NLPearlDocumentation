@@ -1,3 +1,25 @@
 ---
 openapi: put /v2/Pearl/Text/{pearlId}
+description: "Updates a text Pearl. Only the parts you provide are updated, the others are kept unchanged."
 ---
+
+## Good to know
+
+- **The `pearl` part**: it replaces the whole conversation flow, so send the complete node graph.
+- **The `inbound` and `outbound` parts**: they partially update the channel settings. Only the fields present in the JSON are applied: when `textChannelId` is omitted, the current channel is kept.
+- **Type**: the Pearl must be a text Pearl (its `agentType` is Text).
+- **Published version**: if several versions of the Pearl exist on the platform, only the currently published one is modified.
+
+For more details, see [Building a Pearl Flow](/api-reference/building_a_flow).
+
+## WhatsApp templates
+
+The opening sentences are checked when the three conditions are met:
+
+- The Pearl is an outbound Pearl that is not paused.
+- The update replaces the flow or sets the outbound `textChannelId`.
+- The channel the Pearl will send on is WhatsApp.
+
+Every opening sentence must then match an approved WhatsApp template. Case, spacing and punctuation are ignored. Otherwise nothing is updated, and the `400` names each opening sentence that has no template.
+
+A paused Pearl is checked when it is run.

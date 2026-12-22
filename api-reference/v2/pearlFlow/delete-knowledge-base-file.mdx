@@ -1,3 +1,8 @@
 ---
 openapi: delete /v2/Pearl/{pearlId}/KnowledgeBase/{fileId}
+description: "Removes a file from the knowledge base of the published version of the Pearl. The other files are kept."
 ---
+
+<Warning>
+If a new version of the Pearl was already being edited on the platform before this call, that version still has the old file list, and publishing it brings the deleted file back. To avoid this, delete files before you start editing the Pearl on the platform, or delete them again once the new version is published.
+</Warning>

@@ -1,3 +1,11 @@
 ---
 openapi: put /v2/PhoneNumber/CustomVoip/{phoneNumberId}
+description: "Updates a custom VoIP phone number: only the fields present in the body change, the others are left untouched."
 ---
+
+## Good to know
+
+- **SIP configuration**: an inbound (`sipConfig`) or outbound (`sipTrunkConfig`) configuration you provide replaces the current one as a whole.
+- **Removing a configuration**: set it to `null`. The direction of the number is then recomputed.
+- **Number in use**: removing the inbound configuration while a live inbound Pearl uses the number, or the outbound configuration while any live Pearl uses it, is rejected with a `400` and nothing is changed.
+- **Finding the `phoneNumberId`**: it is the `id` returned by [Get Phone Numbers](/api-reference/v2/pearlSettings/get-phones).

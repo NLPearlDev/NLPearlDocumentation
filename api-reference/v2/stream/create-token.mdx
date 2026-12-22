@@ -1,3 +1,38 @@
 ---
 openapi: post /v2/Pearl/{pearlId}/Stream/Token
+description: "The first step of a stream call: creates the call and returns the WebSocket address, a single-use token and the audio format."
 ---
+
+## Next step
+
+The response gives the WebSocket `url`, a single-use `token` valid 60 seconds, and the audio format. The endpoint requires the `pearls:stream` scope.
+
+Then open `url?token=<token>` within 60 seconds: [Stream WebSocket](/api-reference/v2/stream/websocket) describes the connection, the audio and the events.
+
+## Errors
+
+A `400` lists its messages in `errors.validation`. Several `callData` problems are reported together.
+
+| Message in `errors.validation` | Cause |
+| --- | --- |
+| `Pearl not found` | `pearlId` is not a valid id, none of your Pearls has it, or the Pearl was deleted. |
+| `Stream calls are available for voice Pearls only.` | Your Pearl is a text Pearl. |
+| `The Pearl is not active.` | Your Pearl is paused. Activate it with [Set Activity State](/api-reference/v2/pearl/set-activity-state). |
+| `endUserId must not exceed 200 characters.` | `endUserId` is longer than 200 characters. |
+| `audioFormat 'X' is not supported. Valid: ulaw_8000, pcm_24000, opus_8000, opus_24000.` | `audioFormat` is not one of the four formats. |
+| `callData key cannot be null or whitespace.`<br/>`callData key 'K' must not exceed 40 characters.`<br/>`callData key 'K' contains invalid characters. Only letters, digits, underscores (_) and hyphens (-) are allowed.`<br/>`callData value for key 'K' must not exceed 200 characters.` | A `callData` entry is invalid. |
+| `Missing pre-call variables: firstName, orderId.` | Required `callData` entries are absent or blank. |
+| `Call cannot be completed: The client has no remaining credits. Please recharge to continue.` | The account has no credits left. |
+| `Call cannot be completed: Account Suspended! Please contact support.` | The account is suspended. |
+| `The Pearl has no flow yet.`<br/>`Invalid Conversation Flow` | Your Pearl has no usable flow. |
+| `The Pearl has no inbound settings.`<br/>`The Pearl has no outbound settings.` | Your Pearl's direction settings are missing. |
+| `No agent is available for this Pearl right now, try again later.` | All your Pearl's [agents](/pages/agents) are busy, phone calls and stream calls together, or it has none. Retry later. |
+| `Could not start the call.` | An internal failure. The agent it reserved stays taken for about 90 seconds, so a retry may get `No agent is available…` until then. |
+
+Malformed JSON or a field of the wrong type (a number as `audioFormat`, for example) get the standard `400`, with the error under the field name.
+
+## Agents and cancelling
+
+A successful create reserves one of your Pearl's [agents](/pages/agents) until the call ends. To cancel the call, before or during it, use [Hang Up Call](/api-reference/v2/call/hangup-call): a token that was never used is then refused, and its agent is freed. A token that is never used and never cancelled keeps the agent for about 90 seconds, and costs nothing.
+
+A create refused with `No agent is available…` or `Could not start the call.` still appears in the call history, as a call that never started.

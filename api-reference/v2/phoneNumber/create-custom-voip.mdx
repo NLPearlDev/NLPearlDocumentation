@@ -1,3 +1,11 @@
 ---
 openapi: post /v2/PhoneNumber/CustomVoip
+description: "Creates a custom VoIP phone number and, in the same call, optionally configures its inbound side, its outbound side or both."
 ---
+
+## Good to know
+
+- **SIP configuration**: `sipConfig` sets the inbound side, `sipTrunkConfig` the outbound side. Both are optional.
+- **SIP domain**: when you provide an inbound configuration, the generated domain is returned in `sipConfig.domain`.
+- **Existing number**: a number that already exists as a custom VoIP number of the account is rejected with a `400` that gives its id.
+- **Failed configuration**: nothing is created, and the call can be retried.

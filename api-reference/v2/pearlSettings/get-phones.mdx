@@ -1,3 +1,9 @@
 ---
 openapi: get /v2/Account/PhoneNumbers
+description: "Retrieves all active phone numbers of the account, with their type and, for a custom VoIP number, its SIP configuration."
 ---
+
+## Good to know
+
+- **Custom VoIP number**: it also carries its inbound (`sipConfig`) and outbound (`sipTrunkConfig`) SIP configuration, passwords excluded.
+- **Using the `id`**: pass it as the `phoneNumberId` of [Update Custom VoIP Number](/api-reference/v2/phoneNumber/update-custom-voip) and [Delete Phone Number](/api-reference/v2/phoneNumber/delete-phone-number).

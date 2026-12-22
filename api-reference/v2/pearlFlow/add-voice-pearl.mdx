@@ -1,4 +1,13 @@
 ---
 openapi: post /v2/Pearl/Voice
+description: "Creates a new voice Pearl, whose conversation is driven by a graph of nodes connected by transitions, and publishes it right away."
 ---
 
+## Good to know
+
+- **Nodes**: the graph must contain one `OpeningSentence` node (or a `PreCallAPI` leading to one or two `OpeningSentence` nodes) and one `EndCall` node. Every node must be reachable.
+- **Channel**: provide exactly one, inbound settings or outbound settings.
+- **Voice**: at least one agent voice is required. [Get Voices](/api-reference/v2/pearlSettings/get-voices) lists the available ones.
+- **Published version**: the Pearl is created already published. The configuration you send becomes its live version.
+
+For more details, see [Building a Pearl Flow](/api-reference/building_a_flow).

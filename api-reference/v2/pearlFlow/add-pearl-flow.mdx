@@ -1,3 +1,10 @@
 ---
 openapi: post /v2/Pearl
+description: "Creates a new Simple Pearl, driven by an opening sentence and a flow script, and publishes it right away."
 ---
+
+## Good to know
+
+- **Channel**: provide exactly one, inbound settings or outbound settings.
+- **Published version**: the Pearl is created already published. The configuration you send becomes its live version.
+- **Node graph**: to create a Pearl driven by a node graph, use [Create Voice Pearl](/api-reference/v2/pearlFlow/add-voice-pearl) or [Create Text Pearl](/api-reference/v2/pearlFlow/add-text-pearl) instead.

@@ -1,3 +1,11 @@
 ---
 openapi: post /v2/PhoneNumber/Twilio/Import
+description: "Imports a phone number of your own Twilio account, with the same credentials as for listing its numbers."
 ---
+
+## Good to know
+
+- **Number**: send it in E.164 format, for example `+14155550123`.
+- **Credentials**: they are the same as for [List Twilio Phone Numbers](/api-reference/v2/phoneNumber/list-twilio-phone-numbers). They are checked again, then kept on the imported number, which uses them for its own calls.
+- **Verified caller ID**: it is imported for outbound calls only.
+- **Number already imported**: it is rejected with a `400` that gives its id.
