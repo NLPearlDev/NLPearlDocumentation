@@ -1104,9 +1104,50 @@ body {
   section[data-layout-item="sidebar-group"]
   > h2
   > [data-layout-item="sidebar-group-trigger"]:is(:hover, :focus-visible)
-  > * {
+  > :is([data-layout-item="sidebar-label"], span:last-child) {
   color: var(--nl-nav-text);
   opacity: 1;
+}
+
+/* The tag of a section ("latest", "legacy" in docs.json): the platform's
+   neutral pill (client: ds/pill, status-neutral at 15% under its text
+   colour), at the size of the method pills of the rows and on their right
+   edge (Noam 22/12). The hidden chevron held 24px to its right: it now
+   shows before the pill. */
+[data-layout-item="sidebar"]
+  section[data-layout-item="sidebar-group"]
+  > h2
+  > [data-layout-item="sidebar-group-trigger"]
+  > [data-component-item="badge"] {
+  order: 1;
+  height: 16px;
+  margin: 1px -1px 0 0;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, #737373 15%, transparent);
+  color: #525252;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 14px;
+}
+
+:root[class~="dark"]
+  [data-layout-item="sidebar"]
+  section[data-layout-item="sidebar-group"]
+  > h2
+  > [data-layout-item="sidebar-group-trigger"]
+  > [data-component-item="badge"] {
+  color: #a1a1a1;
+}
+
+[data-layout-item="sidebar"]
+  section[data-layout-item="sidebar-group"]
+  > h2
+  > [data-layout-item="sidebar-group-trigger"]
+  > [data-component-item="badge"]
+  > [data-component-item="badge-label"] {
+  margin: 0;
+  padding: 0;
 }
 
 /* Rows: pages, and the folders that open (Flow Editor, Phone Numbers…). */
@@ -2381,8 +2422,10 @@ article.folium > div:has(> [data-component-item="api-examples"]) {
 }
 
 /* The type, in the platform's pill (ds-pill: 13px, 20px tall, 5px at the
-   sides, radius 6, the tone at 15%): grey, and red for "required" (Noam). */
-[data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="badge"] {
+   sides, radius 6, the tone at 15%): grey, and red for "required" (Noam).
+   The default too, which Mintlify writes after the description, in a box of
+   its own without a name: the only such child of a field. */
+[data-component-item="api-fields"] [data-component-item="api-field"] > :is([data-component-item="field-header"], div:not([data-component-item])) > [data-component-item="badge"] {
   max-width: 100%;
   padding: 0 5px;
   border-radius: 6px;
@@ -2392,7 +2435,7 @@ article.folium > div:has(> [data-component-item="api-examples"]) {
   white-space: normal;
 }
 
-[data-component-item="api-fields"] [data-component-item="field-header"] [data-component-item="badge-label"] {
+[data-component-item="api-fields"] [data-component-item="api-field"] > :is([data-component-item="field-header"], div:not([data-component-item])) > [data-component-item="badge"] > [data-component-item="badge-label"] {
   max-width: none;
   padding: 0;
   overflow: visible;
@@ -2406,6 +2449,14 @@ article.folium > div:has(> [data-component-item="api-examples"]) {
 
 [data-component-item="api-fields"] [data-component-item="field-body"] {
   padding-top: 2px;
+}
+
+[data-component-item="api-fields"] [data-component-item="api-field"] > div:not([data-component-item]) {
+  padding-top: 16px;
+}
+
+[data-component-item="api-fields"] [data-component-item="api-field"] > [data-component-item="field-header"] + div:not([data-component-item]) {
+  padding-top: 4px;
 }
 
 /* A list of values ("1 - Trident"), each written as its own paragraph. */
@@ -2580,6 +2631,23 @@ article.folium > div:has(> [data-component-item="api-examples"]) {
 
   [data-component-item="api-fields"] [data-component-item="field-body"]:not([data-component-item="field-children"] *) {
     padding: 6px 8px;
+  }
+
+  /* The default, under the description and in its column (Noam 22/12: it sat
+     below the row, across the columns). The name and type run down to it, so
+     the lines between the columns do too. */
+  [data-component-item="api-fields"] [data-component-item="api-field"]:has(> div:not([data-component-item])):not([data-component-item="field-children"] *) > [data-component-item="field-header"] {
+    grid-row: 1 / span 2;
+  }
+
+  [data-component-item="api-fields"] [data-component-item="api-field"]:not([data-component-item="field-children"] *) > div:not([data-component-item]) {
+    grid-column: 2;
+    align-self: start;
+    padding: 10px 8px 8.8px; /* 16px under the text, as between its paragraphs */
+  }
+
+  [data-component-item="api-fields"] [data-component-item="api-field"]:not([data-component-item="field-children"] *) > [data-component-item="field-header"] + div:not([data-component-item]) {
+    padding-top: 8.8px;
   }
 
   /* A row that opens lights up under the pointer. */
