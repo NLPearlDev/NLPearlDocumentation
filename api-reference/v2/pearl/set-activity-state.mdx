@@ -1,11 +1,3 @@
 ---
 openapi: put /v2/Pearl/{pearlId}/Active
-description: "Runs or pauses a specific Pearl. An outbound text Pearl on WhatsApp needs approved templates before it can run."
 ---
-
-## Good to know
-
-- **WhatsApp templates**: to run an outbound text Pearl on a WhatsApp channel, every opening sentence of its flow must match an approved WhatsApp template. Case, spacing and punctuation are ignored.
-- **Missing template**: the Pearl is not started, and the `400` names each opening sentence that has no template.
-- **Managing templates**: it is done from the platform, in **Settings > Text Channels > WhatsApp**.
-- **Pausing**: it is never blocked by this check.

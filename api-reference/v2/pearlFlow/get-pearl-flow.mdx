@@ -1,10 +1,3 @@
 ---
 openapi: get /v2/Pearl/{pearlId}/Settings
-description: "Retrieves the settings of a Pearl. The shape of the response depends on the Pearl: Simple or node graph, voice or text."
 ---
-
-## Good to know
-
-- **The `pearl` section**: a Simple Pearl configuration (opening sentence and flow script) or a Pearl configuration (node graph).
-- **The `inbound` or `outbound` section**: the voice or the text settings, according to `agentType` (`1` for voice, `2` for text).
-- **Updating the Pearl**: `agentType` also tells you which endpoint to use: [Update Pearl](/api-reference/v2/pearlFlow/update-pearl-flow) for a Simple Pearl, [Update Voice Pearl](/api-reference/v2/pearlFlow/update-voice-pearl) or [Update Text Pearl](/api-reference/v2/pearlFlow/update-text-pearl).

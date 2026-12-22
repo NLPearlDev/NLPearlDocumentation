@@ -1,15 +1,3 @@
 ---
 openapi: post /v2/Pearl/{pearlId}/KnowledgeBase
-description: "Adds one file to the knowledge base of the Pearl, next to the files it already has: .pdf, .docx or .txt."
 ---
-
-## Good to know
-
-- **Request**: send the file as `multipart/form-data`, in a field named `file`.
-- **Limits**: the knowledge base of a Pearl holds up to 50 files and 25 MB in total, and up to 1,000,000 characters of text for a voice Pearl or 2,000,000 for a text Pearl.
-- **Published version**: the Pearl must have one. The file is added to that version only.
-- **Indexing**: it runs in the background. The file appears in `knowledgeBaseFiles` of [Get Pearl Settings](/api-reference/v2/pearlFlow/get-pearl-flow) once the Pearl can use it, usually within a minute.
-
-<Warning>
-If a new version of the Pearl was already being edited on the platform before this call, that version still has the old file list, and publishing it replaces the published list: the file disappears. To avoid this, add files before you start editing the Pearl on the platform, or add them again once the new version is published.
-</Warning>

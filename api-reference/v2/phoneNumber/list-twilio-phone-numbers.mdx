@@ -1,10 +1,3 @@
 ---
 openapi: post /v2/PhoneNumber/Twilio/List
-description: "Lists the phone numbers of your own Twilio account that can be imported: its active numbers and its verified caller IDs."
 ---
-
-## Good to know
-
-- **Credentials**: send those of that Twilio account in the body, either `accountSid` and `authToken`, or `accountSid`, `apiKeySid` and the API Key Secret in `authToken`.
-- **Access**: the credentials must have full access (Auth Token or Standard API Key, not a Restricted one). They are not stored.
-- **Number already imported**: it carries its `phoneNumberId`.

@@ -1,13 +1,3 @@
 ---
 openapi: post /v2/Call/{callId}/Hangup
-description: "Ends a call that is in progress or waiting in the inbound queue, as the Hangup button of the platform does."
 ---
-
-## Good to know
-
-- **Scope**: the endpoint requires `pearls:moderate`.
-- **Phone call**: it is hung up.
-- **Stream call nobody has connected to yet**: it is cancelled, and its agent is freed. Connecting with its token is then refused with `410`.
-- **Connected stream call**: its WebSocket receives `ended` with the reason `operator_hangup`, then closes.
-- **Status**: the call then gets its final status, like any other call.
-- **Refused calls**: a call that has already ended, or a text conversation, is refused with a `400` that says why.

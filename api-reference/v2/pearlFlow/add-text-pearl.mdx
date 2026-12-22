@@ -1,12 +1,3 @@
 ---
 openapi: post /v2/Pearl/Text
-description: "Creates a new text Pearl, driven by a graph of nodes, that exchanges messages over a text channel, and publishes it right away."
 ---
-
-## Good to know
-
-- **Nodes**: the conversation is driven by a graph of nodes connected by transitions.
-- **Channel**: provide exactly one, inbound settings or outbound settings, with the `textChannelId` of the text channel to use. [Get Text Channels](/api-reference/v2/pearlSettings/get-text-channels) lists the available ones.
-- **Published version**: the Pearl is created already published. The configuration you send becomes its live version.
-
-For more details, see [Building a Pearl Flow](/api-reference/building_a_flow).

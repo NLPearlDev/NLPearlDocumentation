@@ -1,12 +1,3 @@
 ---
 openapi: get /v2/Call/{callId}
 ---
-
-## Good to know
-
-The response also has two fields that the list below doesn't show yet:
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `ringDuration` | `integer` | How long the phone rang, in seconds: before the pickup on an outbound call, or in total when nobody answered. `null` for an inbound call Pearl answered, or when the ringing couldn't be measured. |
-| `files` | `object[]` | The images and documents the customer sent in a text conversation: `id`, `url`, `type`, and `sentAt`, as in the [Call Webhook](/pages/webhooks#files). An empty list when they sent none, `null` for a voice call. Download them with [Get Conversation File](/api-reference/v2/call/get-conversation-file). |

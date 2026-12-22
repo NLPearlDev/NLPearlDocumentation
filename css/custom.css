@@ -1490,6 +1490,77 @@ body:has([data-layout-item="page-title"] .nl-only-pill) article .nl-only {
   font-style: italic;
 }
 
+/* An endpoint's description comes from the OpenAPI file and can be long: a
+   few paragraphs, or a whole guide (Stream WebSocket). Its first paragraph
+   is the lead, above; what follows reads as the page does, with the text,
+   headings and gaps of the article (.folium), which Mintlify doesn't apply
+   to the description. */
+[data-layout-item="page-description"] > :not(p:first-child, h2, h3),
+[data-layout-item="page-description"] > :not(p:first-child, h2, h3) p {
+  font-family: Roboto, -apple-system, system-ui, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  line-height: 1.65;
+  letter-spacing: normal;
+}
+
+[data-layout-item="page-description"] > * + * {
+  margin-top: 17px;
+}
+
+[data-layout-item="page-description"] > div,
+[data-layout-item="page-description"] > div + * {
+  margin-top: 26px;
+}
+
+[data-layout-item="page-description"] > :is(h2, h3) {
+  color: var(--text-main-strong);
+  font-family: "Familjen Grotesk", var(--font-family-headings, sans-serif);
+  font-style: normal;
+  font-weight: 500;
+}
+
+[data-layout-item="page-description"] > h2 {
+  margin-top: 51px;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+[data-layout-item="page-description"] > h3 {
+  margin-top: 34px;
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+[data-layout-item="page-description"] > h2 + * {
+  margin-top: 13px;
+}
+
+[data-layout-item="page-description"] > h3 + * {
+  margin-top: 9px;
+}
+
+[data-layout-item="page-description"] :is(strong, b) {
+  color: var(--text-main-strong);
+}
+
+/* Inline code as in the page, upright in the lead too. */
+[data-layout-item="page-description"] code:not(pre *) {
+  padding: 0.1154em 0.3077em;
+  border: 1px solid var(--stroke-main-weak);
+  border-radius: var(--corner-kbd);
+  background: var(--surface-main-surface-2);
+  color: var(--text-main-strong);
+  font-size: 0.8667em;
+  font-style: normal;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 /* Air above the title on a wide screen: Mintlify leaves 32px, less than the
    48px under the description, and the title shared the top band with Copy
    page. 96px, twice the space below the header. */
@@ -2008,6 +2079,7 @@ article.folium [data-component-item="tabs-indicator"] {
     [data-layout-item="page-title"], [data-layout-item="page-title"] *,
     .nl-hero-title, .nl-hero-title *,
     article.folium > :is(h2, h3, h4), article.folium > :is(h2, h3, h4) *,
+    [data-layout-item="page-description"] > :is(h2, h3),
     [data-component-item="api-fields"] > section > div > h4
   ) {
   font-weight: 400 !important;

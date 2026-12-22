@@ -1,10 +1,3 @@
 ---
 openapi: post /v2/Account/AuditLog
-description: "Retrieves the audit log of the account over a date range, as a flat list or as a paginated result."
 ---
-
-## Good to know
-
-- **Date range**: it cannot exceed 90 days.
-- **Entries**: a call returns at most 100 of them.
-- **Pagination**: the result is a flat list by default. Set `isPaginate` to `true` to receive a paginated result with the total count.

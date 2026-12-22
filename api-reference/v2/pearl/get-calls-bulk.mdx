@@ -1,9 +1,3 @@
 ---
 openapi: post /v2/Pearl/{pearlId}/Calls/Bulk
-description: "Retrieves calls within a date range, like Get Calls, with the additional fields you choose for each call."
 ---
-
-## Good to know
-
-- **Choosing the fields**: list them in `fields`: transcript, collected info, summary, recording, sentiment, credits and more. Only the requested fields are returned.
-- **Ring duration**: add `ringDuration` to `fields` to get how long the phone rang, in seconds. It works like the `ringDuration` of [Get Call](/api-reference/v2/call/get-call), even if the lists below don't show it yet.
