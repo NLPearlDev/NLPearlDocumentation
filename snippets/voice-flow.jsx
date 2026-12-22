@@ -127,10 +127,10 @@ export const VoiceFlow = () => {
         { at: [320, 235], icon: "file" },
       ],
       links: [
-        { d: "M92 125H288", at: 0, backAt: 0.9 },
-        { d: "M350 115C420 115 430 50 488 50", at: 1.9 },
-        { d: "M350 135C420 135 430 175 488 175", at: 1.9, backAt: 2.8 },
-        { d: "M320 157V213", at: 3.8 },
+        { d: "M92 125H293", at: 0, backAt: 0.9 },
+        { d: "M345 115C420 115 430 50 488 50", at: 1.9 },
+        { d: "M345 135C420 135 430 175 488 175", at: 1.9, backAt: 2.8 },
+        { d: "M320 152V213", at: 3.8 },
         { d: "M342 235H495Q510 235 510 220V197", at: 4.4 },
       ],
       pills: [
@@ -142,7 +142,7 @@ export const VoiceFlow = () => {
       ],
       names: [
         { at: [70, 160], text: "Customer" },
-        { at: [320, 80], text: "Pearl" },
+        { at: [320, 85], text: "Pearl" },
         { at: [538, 50], text: "Your team", left: true },
         { at: [538, 175], text: "Your systems", left: true },
         { at: [320, 268], text: "Results" },
@@ -161,10 +161,10 @@ export const VoiceFlow = () => {
         { at: [160, 420], icon: "file" },
       ],
       links: [
-        { d: "M160 58V138", at: 0, backAt: 0.9 },
-        { d: "M142 194C112 232 75 242 75 278", at: 1.9 },
-        { d: "M178 194C208 232 245 242 245 278", at: 1.9, backAt: 2.8 },
-        { d: "M160 202V398", at: 3.8 },
+        { d: "M160 58V143", at: 0, backAt: 0.9 },
+        { d: "M145 190C112 232 75 242 75 278", at: 1.9 },
+        { d: "M175 190C208 232 245 242 245 278", at: 1.9, backAt: 2.8 },
+        { d: "M160 197V398", at: 3.8 },
         { d: "M182 420H283Q298 420 298 405V315Q298 300 283 300H267", at: 4.9 },
       ],
       pills: [
@@ -176,7 +176,7 @@ export const VoiceFlow = () => {
       ],
       names: [
         { at: [188, 36], text: "Customer", left: true },
-        { at: [200, 170], text: "Pearl", left: true },
+        { at: [195, 170], text: "Pearl", left: true },
         { at: [75, 334], text: "Your team" },
         { at: [245, 334], text: "Your systems" },
         { at: [160, 454], text: "Results" },
@@ -254,8 +254,8 @@ export const VoiceFlow = () => {
                 </svg>
               </g>
             ))}
-            <circle className="vflow-pearl" cx={pearl[0]} cy={pearl[1]} r="30" />
-            <image className="vflow-mark" href="/logo/logo-pearl-mark-black-128.png" x={pearl[0] - 13} y={pearl[1] - 13} width="26" height="26" />
+            <circle className="vflow-pearl" cx={pearl[0]} cy={pearl[1]} r="25" />
+            <image className="vflow-mark" href="/logo/logo-pearl-mark-black-128.png" x={pearl[0] - 11} y={pearl[1] - 11} width="22" height="22" />
           </svg>
           {layout.names.map((name) => (
             <span key={name.text} className={`vflow-name${name.left ? " vflow-name-left" : ""}`} style={place(name.at)}>

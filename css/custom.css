@@ -2290,31 +2290,18 @@ article.folium > div:has(> [data-component-item="api-examples"]) {
    Mintlify stacks a field's name, type and description, 24px above and
    below each. Here each field is a row of the docs' tables (see "Tables,
    gridded"): name, type, description, with the same lines, radius, header
-   and 6/8 padding. An object's own fields open in a table inside its row,
-   down to 7 levels on Create Voice Pearl. The markup is Mintlify's: a list
-   (div) of api-field, each a field-header, a field-body, field-children.
+   and 6/8 padding. An object's own fields open under its row in a rounded
+   block, as a list, from a chevron before its name (piste C3), down to 7
+   levels on Create Voice Pearl. The markup is Mintlify's: a list (div) of
+   api-field, each a field-header, a field-body, field-children.
    ========================================================================== */
 
 [data-component-item="api-fields"] {
   --nl-field-name: 192px;
+  --nl-field-stop: "";
   --nl-field-type: 192px; /* "integer<int32> | null" on one line */
   --nl-field-line: color-mix(in srgb, var(--nl-ds-neutral-1000) 6%, transparent);
   gap: 48px;
-}
-
-/* A table inside a row starts 9px further in (8px and its line): its first
-   column gives them back, so the lines fall in line with the ones above.
-   Past three levels the names need the room more. */
-[data-component-item="api-fields"] [data-component-item="field-children"] {
-  --nl-field-name: 183px;
-}
-
-[data-component-item="api-fields"] [data-component-item="field-children"] [data-component-item="field-children"] {
-  --nl-field-name: 174px;
-}
-
-[data-component-item="api-fields"] [data-component-item="field-children"] [data-component-item="field-children"] [data-component-item="field-children"] {
-  --nl-field-name: 165px;
 }
 
 /* The sections' titles (Authorizations, Body, Response) are the page's h2. */
@@ -2343,73 +2330,66 @@ article.folium > div:has(> [data-component-item="api-examples"]) {
   border-radius: 8px;
 }
 
-/* The header row, one piece of text: its three names are set apart by
-   tabs, whose 24px stops fall on the columns (192 is the 8th, 384 the
-   16th). Not on the tables inside a row. */
-[data-component-item="api-fields"] div:has(> [data-component-item="api-field"]):not([data-component-item="field-children"] *)::before {
-  content: "Field\9\9\9\9\9\9\9Type\9\9\9\9\9\9\9 Description";
-  padding: 6px 8px;
-  background:
-    linear-gradient(var(--nl-field-line), var(--nl-field-line)) var(--nl-field-name) 0 / 1px 100% no-repeat,
-    linear-gradient(var(--nl-field-line), var(--nl-field-line)) calc(var(--nl-field-name) + var(--nl-field-type)) 0 / 1px 100% no-repeat,
-    color-mix(in srgb, var(--nl-ds-neutral-1000) 2%, transparent);
-  color: var(--nl-ds-neutral-600);
-  white-space: pre;
-  tab-size: 24px;
+/* On a page where a field opens, the first column grows by a tab stop, to
+   give the names back the room the chevron takes: in all the page's tables,
+   so their columns line up. */
+[data-component-item="api-fields"]:has([data-component-item="field-children"]) {
+  --nl-field-name: 216px;
+  --nl-field-stop: "\9";
 }
 
+/* A field, on its own: the name and its pills on a line, the description
+   under them. This is an object's field, and any field on a phone. */
 [data-component-item="api-fields"] [data-component-item="api-field"] {
-  display: grid;
-  grid-template-columns: calc(var(--nl-field-name) + var(--nl-field-type)) minmax(0, 1fr);
-  gap: 0;
-  padding: 0;
+  --nl-field-gutter: 0px;
+  --nl-field-top: 8px;
+  --nl-field-side: 8px;
+  position: relative;
+  display: block;
+  padding: var(--nl-field-top) var(--nl-field-side);
   border-top: 1px solid var(--nl-field-line);
 }
 
-[data-component-item="field-children"] [data-component-item="api-field"]:first-child {
+[data-component-item="field-children"] [data-component-item="api-field"] {
+  --nl-field-top: 10px;
+  --nl-field-side: 0px;
+}
+
+/* Only the name of a field that opens leaves room for the chevron, 20px and
+   6px after it: the others start at the edge (Noam). */
+[data-component-item="api-fields"] [data-component-item="api-field"]:has(> [data-component-item="field-children"]) {
+  --nl-field-gutter: 26px;
+}
+
+[data-component-item="api-fields"] [data-component-item="api-field"]:first-child {
   border-top: 0;
 }
 
-/* Name and type, with the two lines between the columns. */
 [data-component-item="api-fields"] [data-component-item="field-header"] {
-  display: grid;
-  grid-template-columns: var(--nl-field-name) minmax(0, 1fr);
-  align-content: start;
-  gap: 0;
-  border-inline-end: 1px solid var(--nl-field-line);
-  background: linear-gradient(var(--nl-field-line), var(--nl-field-line)) var(--nl-field-name) 0 / 1px 100% no-repeat;
+  gap: 2px 8px;
+  padding-inline-start: var(--nl-field-gutter);
   line-height: 25.6px;
 }
 
 [data-component-item="api-fields"] [data-component-item="field-name"] {
-  grid-area: 1 / 1;
-  padding: 6px 8px;
   line-height: inherit;
 }
 
-/* "pearl.agentPersonality": the table is inside pearl's row already. */
+/* "pearl.agentPersonality": the block is inside pearl's row already. */
 [data-component-item="api-fields"] [data-component-item="field-name"] button > span {
   display: none;
 }
 
 /* The type, in the platform's pill (ds-pill: 13px, 20px tall, 5px at the
-   sides, radius 6, the tone at 15%): grey, and red for "required" (Noam).
-   8.8px above and below centers it on the name's line (6 + 25.6 + 6). */
+   sides, radius 6, the tone at 15%): grey, and red for "required" (Noam). */
 [data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="badge"] {
-  grid-column: 2;
-  justify-self: start;
-  max-width: calc(100% - 12px);
-  margin: 8.8px 4px 8.8px 8px;
+  max-width: 100%;
   padding: 0 5px;
   border-radius: 6px;
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 20px;
   white-space: normal;
-}
-
-[data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="field-name"] + [data-component-item="badge"] {
-  grid-row: 1;
 }
 
 [data-component-item="api-fields"] [data-component-item="field-header"] [data-component-item="badge-label"] {
@@ -2419,21 +2399,13 @@ article.folium > div:has(> [data-component-item="api-examples"]) {
   white-space: normal;
 }
 
-/* What else a field says, on a second line: "required" under the name,
-   where the token goes ("header") or a default under the type. */
-[data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="badge"] ~ [data-component-item="badge"] {
-  grid-row: 2;
-  margin-top: -4.8px;
-}
-
 [data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="badge"][class*="destructive"] {
-  grid-area: 2 / 1;
   background-color: color-mix(in srgb, var(--nl-danger) 15%, transparent);
   color: var(--nl-danger-fg);
 }
 
 [data-component-item="api-fields"] [data-component-item="field-body"] {
-  padding: 6px 8px;
+  padding-top: 2px;
 }
 
 /* A list of values ("1 - Trident"), each written as its own paragraph. */
@@ -2441,66 +2413,188 @@ article.folium > div:has(> [data-component-item="api-examples"]) {
   margin-top: 4px;
 }
 
-/* An object's fields: a line across the row that opens the table inside. */
+/* What opens an object's fields. Mintlify writes a line under the field,
+   "Show 4 children": only its chevron shows, before the name, and the words
+   stay for screen readers. It is placed on the field itself, so the box
+   around it, empty until it opens, must not hold it. The chevron sits in a
+   square the size of the type's pill (20px, radius 6), centered on the
+   name's 25.6px line. */
 [data-component-item="api-fields"] [data-component-item="field-children"] {
-  grid-column: 1 / -1;
+  position: static;
+  overflow: visible;
   border: 0;
-  border-top: 1px solid var(--nl-field-line);
   border-radius: 0;
+  box-shadow: none;
+  cursor: auto;
 }
 
 [data-component-item="api-fields"] [data-component-item="field-children-trigger"] {
-  padding: 6px 8px;
-  color: var(--nl-ds-neutral-600);
+  position: absolute;
+  top: calc(var(--nl-field-top) + 2.8px);
+  inset-inline-start: var(--nl-field-side);
+  width: 20px;
+  height: 20px;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--nl-ds-neutral-1000) 9%, transparent);
+  color: var(--nl-ds-neutral-900);
+  font-size: 0;
 }
 
+/* The whole row opens (js/field-row-toggle.js): the square answers wherever
+   the pointer is on it. Not on the block below, which has its own rows. */
+[data-component-item="api-fields"] [data-component-item="api-field"]:has(> [data-component-item="field-children"]) {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  [data-component-item="api-fields"] [data-component-item="api-field"]:has(> :is([data-component-item="field-header"], [data-component-item="field-body"]):hover) > [data-component-item="field-children"] > [data-component-item="field-children-trigger"],
+  [data-component-item="api-fields"] [data-component-item="field-children-trigger"]:hover {
+    background: color-mix(in srgb, var(--nl-ds-neutral-1000) 18%, transparent);
+    color: var(--nl-ds-neutral-1000);
+  }
+}
+
+[data-component-item="api-fields"] [data-component-item="field-children-trigger"]:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--nl-ds-neutral-1000) 45%, transparent);
+  outline-offset: -2px;
+}
+
+[data-component-item="api-fields"] [data-component-item="field-children-trigger"] [data-component-item="collapsible-icon"] {
+  color: inherit;
+}
+
+/* The block: no frame, a shade off what it sits on. Two shades take turns,
+   so each level stands out from the one around it and the fifth is no
+   lighter than the first. */
 [data-component-item="api-fields"] [data-component-item="field-children-panel"] > div {
-  padding: 2px 8px 8px;
+  padding: 8px 0 0;
 }
 
 [data-component-item="api-fields"] [data-component-item="field-children-panel"] div:has(> [data-component-item="api-field"]) {
-  border-radius: 6px;
+  padding: 0 14px;
+  border: 0;
+  background: var(--nl-field-block);
 }
 
-/* On a phone three columns don't fit: the name and its pills on a line,
-   the description under them, no header row. */
-@media (width < 40rem) {
+[data-component-item="field-children"] {
+  --nl-field-shade-1: var(--nl-ds-neutral-100);
+  --nl-field-shade-2: color-mix(in srgb, var(--nl-ds-neutral-1000) 4%, var(--nl-ds-neutral-100));
+  --nl-field-block: var(--nl-field-shade-1);
+
+  & & {
+    --nl-field-block: var(--nl-field-shade-2);
+  }
+
+  & & & {
+    --nl-field-block: var(--nl-field-shade-1);
+  }
+
+  & & & & {
+    --nl-field-block: var(--nl-field-shade-2);
+  }
+
+  & & & & & {
+    --nl-field-block: var(--nl-field-shade-1);
+  }
+
+  & & & & & & {
+    --nl-field-block: var(--nl-field-shade-2);
+  }
+}
+
+/* Inline code has the page's shade of grey: here it follows the block's. */
+[data-component-item="api-fields"] [data-component-item="field-children"] [data-component-item="field-body"] code {
+  background: color-mix(in srgb, var(--nl-ds-neutral-1000) 7%, transparent);
+}
+
+/* The table: from 40rem three columns fit, for the fields that are not
+   inside an object. */
+@media (width >= 40rem) {
+  /* The header row, one piece of text: its three names are set apart by
+     tabs, whose 24px stops fall on the columns (192 is the 8th, 384 the
+     16th). A first column of 216px takes one tab more, --nl-field-stop. */
   [data-component-item="api-fields"] div:has(> [data-component-item="api-field"]):not([data-component-item="field-children"] *)::before {
-    display: none;
+    content: "Field" var(--nl-field-stop) "\9\9\9\9\9\9\9Type\9\9\9\9\9\9\9 Description";
+    padding: 6px 8px;
+    background:
+      linear-gradient(var(--nl-field-line), var(--nl-field-line)) var(--nl-field-name) 0 / 1px 100% no-repeat,
+      linear-gradient(var(--nl-field-line), var(--nl-field-line)) calc(var(--nl-field-name) + var(--nl-field-type) - 1px) 0 / 1px 100% no-repeat,
+      color-mix(in srgb, var(--nl-ds-neutral-1000) 2%, transparent);
+    color: var(--nl-ds-neutral-600);
+    white-space: pre;
+    tab-size: 24px;
   }
 
-  [data-component-item="api-fields"] div:has(> [data-component-item="api-field"]) > [data-component-item="api-field"]:first-child {
-    border-top: 0;
-  }
-
-  [data-component-item="api-fields"] [data-component-item="api-field"] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  [data-component-item="api-fields"] [data-component-item="field-header"] {
-    display: flex;
-    gap: 2px 6px;
-    padding: 8px 8px 0;
-    border-inline-end: 0;
-    background: none;
-  }
-
-  [data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="field-name"] {
+  [data-component-item="api-fields"] [data-component-item="api-field"]:not([data-component-item="field-children"] *) {
+    --nl-field-top: 6px;
+    display: grid;
+    grid-template-columns: calc(var(--nl-field-name) + var(--nl-field-type)) minmax(0, 1fr);
+    gap: 0;
     padding: 0;
+    border-top: 1px solid var(--nl-field-line);
   }
 
-  [data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="badge"],
-  [data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="badge"] ~ [data-component-item="badge"] {
-    max-width: 100%;
-    margin: 0;
+  /* Name and type, with the two lines between the columns. */
+  [data-component-item="api-fields"] [data-component-item="field-header"]:not([data-component-item="field-children"] *) {
+    display: grid;
+    grid-template-columns: var(--nl-field-name) minmax(0, 1fr);
+    align-content: start;
+    gap: 0;
+    padding: 0;
+    border-inline-end: 1px solid var(--nl-field-line);
+    background: linear-gradient(var(--nl-field-line), var(--nl-field-line)) var(--nl-field-name) 0 / 1px 100% no-repeat;
   }
 
-  [data-component-item="api-fields"] [data-component-item="field-body"] {
-    padding-top: 2px;
+  [data-component-item="api-fields"] [data-component-item="field-name"]:not([data-component-item="field-children"] *) {
+    grid-area: 1 / 1;
+    padding: 6px 8px;
+    padding-inline-start: calc(8px + var(--nl-field-gutter));
   }
 
-  [data-component-item="api-fields"] [data-component-item="field-header"]:last-child {
-    padding-bottom: 8px;
+  /* 8.8px above and below centers a pill on the name's line (6 + 25.6 + 6). */
+  [data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="badge"]:not([data-component-item="field-children"] *) {
+    grid-column: 2;
+    justify-self: start;
+    max-width: calc(100% - 12px);
+    margin: 8.8px 4px 8.8px 8px;
+  }
+
+  [data-component-item="api-fields"] [data-component-item="field-name"] + [data-component-item="badge"]:not([data-component-item="field-children"] *) {
+    grid-row: 1;
+  }
+
+  /* What else a field says, on a second line: "required" under the name,
+     where the token goes ("header") or a default under the type. */
+  [data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="badge"] ~ [data-component-item="badge"]:not([data-component-item="field-children"] *) {
+    grid-row: 2;
+    margin-top: -4.8px;
+  }
+
+  [data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="badge"][class*="destructive"]:not([data-component-item="field-children"] *) {
+    grid-area: 2 / 1;
+    margin-inline-start: calc(8px + var(--nl-field-gutter));
+  }
+
+  [data-component-item="api-fields"] [data-component-item="field-body"]:not([data-component-item="field-children"] *) {
+    padding: 6px 8px;
+  }
+
+  /* A row that opens lights up under the pointer. */
+  @media (hover: hover) {
+    [data-component-item="api-fields"] [data-component-item="api-field"]:has(> [data-component-item="field-children"]):has(> :is([data-component-item="field-header"], [data-component-item="field-body"]):hover):not([data-component-item="field-children"] *) > :is([data-component-item="field-header"], [data-component-item="field-body"]) {
+      background-color: color-mix(in srgb, var(--nl-ds-neutral-1000) 3%, transparent);
+    }
+  }
+
+  [data-component-item="api-fields"] [data-component-item="field-children"]:not([data-component-item="field-children"] *) {
+    grid-column: 1 / -1;
+  }
+
+  [data-component-item="api-fields"] [data-component-item="field-children"]:not([data-component-item="field-children"] *) > [data-component-item="field-children-panel"] > div {
+    padding: 8px;
   }
 }
 
