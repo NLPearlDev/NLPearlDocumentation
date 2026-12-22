@@ -95,7 +95,12 @@ To configure the node by hand, click it on the canvas and open it with the penci
     </Info>
 
     <Note>
-      A request times out after **10 seconds**, and only a **2xx** status counts as a success. If your API is behind a firewall, allow the NLPearl IP addresses listed in [IP Whitelisting](/pages/ip_whitelist). This applies to Pre-Call, In-Call, and Post-Call requests alike.
+      How long NLPearl waits for your API before the request times out:
+
+      - **10 seconds** for a Pre-Call request on an inbound call.
+      - **30 seconds** for every other request: Pre-Call on an outbound call, In-Call, and Post-Call.
+
+      In all cases, only a **2xx** status counts as a success. If your API is behind a firewall, allow the NLPearl IP addresses listed in [IP Whitelisting](/pages/ip_whitelist).
     </Note>
   </Step>
   <Step title="Headers">
