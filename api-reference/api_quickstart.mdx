@@ -58,12 +58,12 @@ To authenticate your API requests, include your credentials in the header of eac
 
 ## Rate limits
 
-Your account can send **200 requests per minute** to the API. The limit is shared by all its API keys and OAuth 2.0 apps. Contact us if you need a higher one.
+Your account can send **100 requests per minute** to the API. The limit is shared by all its API keys and OAuth 2.0 apps. Contact us if you need a higher one.
 
 | Requests | Limit |
 | --- | --- |
-| With valid credentials | 200 per minute for the whole account |
-| Without credentials, including the OAuth token endpoint | 200 per minute per IP address |
+| With valid credentials | 100 per minute for the whole account |
+| Without credentials, including the OAuth token endpoint | 100 per minute per IP address |
 | With wrong credentials | 20 per minute per IP address |
 | [Text to Speech](/api-reference/text_to_speech#concurrency) and voice cloning | No limit per minute: the number of requests in flight at once is limited instead |
 
