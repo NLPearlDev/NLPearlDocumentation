@@ -2891,7 +2891,7 @@ article.folium > div:has(> [data-component-item="api-examples"]) + section[data-
   margin-bottom: 48px;
   align-items: center;
   justify-content: center;
-  padding: 48px 24px;
+  padding: 48px 16px;
   text-align: center;
 }
 
@@ -2939,9 +2939,13 @@ article.folium > div:has(> [data-component-item="api-examples"]) + section[data-
 }
 
 /* The website's product title (pearl-text-hero.ds.scss, .pt-hero-title),
-   at its size (Noam 21/12): 6.6% of the hero's width, between 26 and 64px.
+   at its size (Noam 21/12): 6.6% of the hero's width, 64px at most.
    The site's hero is the whole window, so its vw; here the hero is the
-   content area, its container, so cqw. */
+   content area, its container, so cqw.
+   Always two lines (Noam 23/12: on a phone the slot dropped to a third one
+   with the longest channels). The longest second line, with "your website",
+   is 13.71em: the size never goes over what fits it between the hero's 16px
+   sides. Measure it again if the title or a channel changes. */
 .nl-hero-title {
   position: relative;
   z-index: 1;
@@ -2950,7 +2954,7 @@ article.folium > div:has(> [data-component-item="api-examples"]) + section[data-
   margin: 0;
   color: var(--nl-ds-neutral-1000);
   font-family: "Familjen Grotesk", var(--font-family-headings, sans-serif);
-  font-size: clamp(26px, 6.6cqw, 64px);
+  font-size: min(6.6cqw, (100cqw - 32px) / 13.8, 64px);
   font-weight: 500 !important;
   line-height: 1.08;
   letter-spacing: -0.02em;
@@ -2958,6 +2962,7 @@ article.folium > div:has(> [data-component-item="api-examples"]) + section[data-
 
 .nl-hero-line {
   display: block;
+  white-space: nowrap;
 }
 
 /* The slot (d_website: .pt-fente): a frame, no fill, a blur behind it so the
