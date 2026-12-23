@@ -1,3 +1,8 @@
+/* Familjen Grotesk, the platform's page-title font (client: index.html),
+   with its italic for the description trial. An @import has to come first
+   in the file. */
+@import url("https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap");
+
 /* Target the Platform anchor by its URL */
 a[href="https://platform.nlpearl.ai/"] {
   transition: color 0.3s ease, fill 0.3s ease;
@@ -8,7 +13,7 @@ a[href="https://platform.nlpearl.ai/"]:hover {
   color: #006FFE;  /* Your desired hover color */
 }
 
-/* 
+/*
    For inline SVG icons, force the fill to change on hover.
    This targets both the <svg> element and its <path> children.
 */
@@ -17,7 +22,7 @@ a[href="https://platform.nlpearl.ai/"]:hover svg path {
   fill: #1620aa !important;
 }
 
-/* 
+/*
    If the icon is rendered via an icon font and uses a pseudo-element,
    this rule may help. Uncomment it if needed.
 */
@@ -150,72 +155,19 @@ details.accordion p[data-component-part="accordion-title"] {
   border-color: rgb(255 255 255 / 0.1);
 }
 
-/* Welcome page key terms: a definition list framed like the cards. */
-.key-terms {
-  margin: 1.25rem 0;
-  padding: 6px 20px 4px;
-  border: 1px solid rgb(3 7 18 / 0.1);
-  border-radius: 16px;
-}
-
-.key-terms-title {
-  padding: 10px 0;
-  font-size: 14px;
-  opacity: 0.8;
-}
-
-.key-terms-list {
-  display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
-}
-
-.key-terms-term,
-.key-terms-def {
-  padding: 12px 0;
-  border-top: 1px solid rgb(3 7 18 / 0.08);
-  font-size: 15px;
-  line-height: 1.6;
-}
-
-.key-terms-term {
-  font-weight: 600;
-  color: rgb(31 41 55);
-}
-
-:root[class~="dark"] .key-terms {
-  border-color: rgb(255 255 255 / 0.1);
-}
-
-:root[class~="dark"] .key-terms-term,
-:root[class~="dark"] .key-terms-def {
-  border-top-color: rgb(255 255 255 / 0.07);
-}
-
-:root[class~="dark"] .key-terms-term {
-  color: #fff;
-}
-
-@media (max-width: 640px) {
-  .key-terms-list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .key-terms-term {
-    padding-bottom: 2px;
-  }
-
-  .key-terms-def {
-    padding-top: 0;
-    border-top: 0;
-  }
-}
-
-/* Tabs framed like a card. */
+/* Tabs framed like a card. As much room under the panel as on its sides
+   (Noam 21/12: a code block ended 7px from the bottom, a text 11px, for
+   21px on the sides). A closing paragraph gives back the 4px of its line
+   under the letters, so a text ends 21px from the edge too. */
 .tabs-frame {
   margin: 1.25rem 0;
-  padding: 4px 20px 6px;
+  padding: 4px 20px 20px;
   border: 1px solid rgb(3 7 18 / 0.1);
   border-radius: 16px;
+}
+
+.tabs-frame [role="tabpanel"] > p:last-child {
+  margin-bottom: -4px;
 }
 
 :root[class~="dark"] .tabs-frame {
@@ -280,3 +232,2845 @@ details.accordion p[data-component-part="accordion-title"] {
   stroke: #8f8f8f !important;
 }
 
+/* Voice agent diagram (Welcome page, "How a voice agent works"), drawn by
+   snippets/voice-flow.jsx. Round nodes with a line icon, Pearl as the dark
+   (light, on the dark theme) centre, thin links with their label in a pill.
+   A link fades out under its pill and carries a green shimmer during the
+   animation. Two drawings of the same picture: .vflow-wide (730 px, with
+   14 and 12 px text) and .vflow-tall (320 px, 13 and 11 px); the container
+   query shows the one that fits. */
+/* Warm neutral greys, as in the docs' covers: no blue cast in either theme.
+   The frame takes the background of Mintlify's <Frame> (the screenshots'
+   frame: gray-50/50, gray-800/25 on the dark theme). */
+.vflow {
+  --vflow-frame: oklab(0.964 0 0 / 0.5);
+  --vflow-dot: rgb(0 0 0 / 0.05);
+  --vflow-node: #ffffff;
+  --vflow-edge: rgb(0 0 0 / 0.13);
+  --vflow-line: rgb(0 0 0 / 0.18);
+  --vflow-ink: #32312f;
+  --vflow-muted: #6f6c68;
+  --vflow-pearl: #111111;
+  --vflow-shimmer: rgb(98 150 48);
+  --vflow-shimmer-core: rgb(86 138 38);
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  margin: 1.25rem 0;
+  padding: 24px 16px;
+  background: var(--vflow-frame);
+  border: 1px solid rgb(3 7 18 / 0.1);
+  border-radius: 16px;
+}
+
+:root[class~="dark"] .vflow {
+  --vflow-frame: oklab(0.2645 0 0 / 0.25);
+  --vflow-dot: rgb(255 255 255 / 0.05);
+  --vflow-node: #232322;
+  --vflow-edge: rgb(255 255 255 / 0.13);
+  --vflow-line: rgb(255 255 255 / 0.18);
+  --vflow-ink: #fbf9f6;
+  --vflow-muted: #aaa7a3;
+  --vflow-pearl: #fbf9f6;
+  --vflow-shimmer: rgb(155 193 94);
+  --vflow-shimmer-core: rgb(228 243 204);
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+/* A dot grid like the particle cards' (same dot, twice their 7 px pitch),
+   lighter, faded out at the edges, behind the drawing. */
+.vflow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: radial-gradient(circle, var(--vflow-dot) 0.95px, transparent 1.3px);
+  background-size: 14px 14px;
+  background-position: center;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+.vflow-stage {
+  position: relative;
+  margin: 0 auto;
+}
+
+.vflow-tall {
+  display: none;
+}
+
+@container (max-width: 729.98px) {
+  .vflow-wide {
+    display: none;
+  }
+
+  .vflow-tall {
+    display: block;
+  }
+}
+
+.vflow-stage > svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.vflow-line {
+  fill: none;
+  stroke: var(--vflow-line);
+  stroke-width: 1.5;
+}
+
+.vflow-node {
+  fill: var(--vflow-node);
+  stroke: var(--vflow-edge);
+  stroke-width: 1;
+}
+
+.vflow-icon {
+  fill: none;
+  stroke: var(--vflow-ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vflow-pearl {
+  fill: var(--vflow-pearl);
+}
+
+/* The Pearl mark is black: white on the dark round of the light theme. */
+.vflow-mark {
+  filter: invert(1);
+}
+
+:root[class~="dark"] .vflow-mark {
+  filter: none;
+}
+
+.vflow-name,
+.vflow-pill {
+  position: absolute;
+  white-space: nowrap;
+  line-height: 1.3;
+  transform: translate(-50%, -50%);
+}
+
+.vflow-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vflow-ink);
+}
+
+.vflow-name-left {
+  transform: translateY(-50%);
+}
+
+.vflow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  font-size: 11px;
+  color: var(--vflow-muted);
+  background: var(--vflow-node);
+  border: 1px solid var(--vflow-edge);
+  border-radius: 999px;
+}
+
+.vflow-wide .vflow-name {
+  font-size: 14px;
+}
+
+.vflow-wide .vflow-pill {
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+.vflow-pill svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The shimmer (moved by snippets/voice-flow.jsx): a blurred body of
+   overlapping dashes and a short bright core, in the brand green. */
+.vflow-glow,
+.vflow-core {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.vflow-glow {
+  stroke: var(--vflow-shimmer);
+}
+
+.vflow-core {
+  stroke: var(--vflow-shimmer-core);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vflow-sweep {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .vflow {
+    padding: 20px 8px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Palette: the platform's (theme v2)
+
+   Mintlify v2 paints everything from a 12-step gray scale (--gray-1 to
+   --gray-12) and a few tokens it writes as fixed colours (text, icons,
+   alerts). Both are set here to the platform's values (client:
+   styles/_themes.scss for the neutrals, styles/_ds-status-tokens.scss and
+   ds/alert for the alerts), so pages, cards, borders, text and callouts take
+   the platform's colours. The page ground and the ink are in docs.json
+   (background.color, colors).
+
+   Steps: 1-2 page, 3 panels, 4-5 borders, 6-7 strong borders, 8-10 muted
+   text and icons, 11 body text, 12 headings. `html:root` outweighs
+   Mintlify's `:root` and `:root.dark`.
+   --------------------------------------------------------------------------- */
+
+html:root {
+  --gray-1: #f5f3f0; /* neutral-0 */
+  --gray-2: #f5f3f0; /* neutral-0: the page */
+  --gray-3: #eeebe7; /* neutral-100 */
+  --gray-4: #d5d0c8; /* neutral-400: the border */
+  --gray-5: #d5d0c8;
+  --gray-6: #c2bdb4; /* neutral-500 */
+  --gray-7: #a9a39a; /* neutral-600 */
+  --gray-8: #878078; /* neutral-700 */
+  --gray-9: #625d56; /* neutral-800 */
+  --gray-10: #625d56;
+  --gray-11: #45413b; /* neutral-900: text-tint */
+  --gray-12: #2b2925; /* neutral-1000: the text */
+
+  --text-main-strong: #2b2925;
+  --text-main-base: #45413b;
+  --text-main-weak: #625d56;
+  --text-special-gray: #45413b;
+  --text-brand-base: #2b2925;
+  --icon-main-base: #45413b;
+  --icon-main-weak: #625d56;
+  --icon-main-weaker: #a9a39a;
+  --surface-selection: #e2ddd6; /* neutral-300 */
+
+  /* The platform's status colours: the tone, and its text. */
+  --nl-info: #2563eb;
+  --nl-info-fg: #1d4ed8;
+  --nl-success: #16a34a;
+  --nl-success-fg: #15803d;
+  --nl-warning: #d97706;
+  --nl-warning-fg: #b45309;
+  --nl-danger: #dc2626;
+  --nl-danger-fg: #b91c1c;
+  --nl-neutral: #737373;
+  --nl-neutral-fg: #525252;
+}
+
+html:root.dark {
+  --gray-1: #212120; /* neutral-0 */
+  --gray-2: #212120; /* neutral-0: the page */
+  --gray-3: #2a2a29; /* neutral-100 */
+  --gray-4: #2f2f2e; /* neutral-200 */
+  --gray-5: #3e3e3d; /* neutral-400: the border */
+  --gray-6: #555554; /* neutral-500 */
+  --gray-7: #555554;
+  --gray-8: #8d8d8c; /* neutral-800 */
+  --gray-9: #979796; /* neutral-600 */
+  --gray-10: #9f9f9e; /* neutral-700 */
+  --gray-11: #c0c0bf; /* neutral-900: text-tint */
+  --gray-12: #fdfdfc; /* neutral-1000: the text */
+
+  --text-main-strong: #fdfdfc;
+  --text-main-base: #c0c0bf;
+  --text-main-weak: #8d8d8c;
+  --text-special-gray: #c0c0bf;
+  --text-brand-base: #fdfdfc;
+  --icon-main-base: #c0c0bf;
+  --icon-main-weak: #8d8d8c;
+  --icon-main-weaker: #555554;
+  --surface-selection: #393938; /* neutral-300 */
+
+  --nl-info: #3b82f6;
+  --nl-info-fg: #60a5fa;
+  --nl-success: #22c55e;
+  --nl-success-fg: #4ade80;
+  --nl-warning: #f59e0b;
+  --nl-warning-fg: #fbbf24;
+  --nl-danger: #ef4444;
+  --nl-danger-fg: #f87171;
+  --nl-neutral: #737373;
+  --nl-neutral-fg: #a1a1a1;
+}
+
+/* The HTTP methods as the platform's pills (client: ds/pill): the tone at
+   15% under its text colour. Green GET, blue POST, yellow PUT, red DEL, as in
+   the docs so far (Noam 22/12; the platform's API Action swaps POST and PUT).
+   Mintlify v2 draws them teal, sky, plum and crimson; only the method badges
+   use these four tones. */
+html:root,
+html:root.dark {
+  --text-special-teal: var(--nl-success-fg); /* GET */
+  --text-special-sky: var(--nl-info-fg); /* POST */
+  --text-special-plum: var(--nl-warning-fg); /* PUT */
+  --text-special-crimson: var(--nl-danger-fg); /* DEL */
+
+  --surface-special-teal: color-mix(in srgb, var(--nl-success) 15%, transparent);
+  --surface-special-sky: color-mix(in srgb, var(--nl-info) 15%, transparent);
+  --surface-special-plum: color-mix(in srgb, var(--nl-warning) 15%, transparent);
+  --surface-special-crimson: color-mix(in srgb, var(--nl-danger) 15%, transparent);
+}
+
+/* Callouts as the platform's alerts: the tone at 12%, no rule, the icon and
+   the text in the tone's text colour. */
+html:root,
+html:root.dark {
+  --surface-alert-info: color-mix(in srgb, var(--nl-info) 12%, transparent);
+  --surface-alert-success: color-mix(in srgb, var(--nl-success) 12%, transparent);
+  --surface-alert-warning: color-mix(in srgb, var(--nl-warning) 12%, transparent);
+  --surface-alert-destructive: color-mix(in srgb, var(--nl-danger) 12%, transparent);
+
+  --text-alert-info: var(--nl-info-fg);
+  --text-alert-success: var(--nl-success-fg);
+  --text-alert-warning: var(--nl-warning-fg);
+  --text-alert-destructive: var(--nl-danger-fg);
+
+  --icon-alert-info: var(--nl-info-fg);
+  --icon-alert-success: var(--nl-success-fg);
+  --icon-alert-warning: var(--nl-warning-fg);
+  --icon-alert-destructive: var(--nl-danger-fg);
+
+  --stroke-alert-info: transparent;
+  --stroke-alert-success: transparent;
+  --stroke-alert-warning: transparent;
+  --stroke-alert-destructive: transparent;
+
+  /* Links inside a callout: underlined in the tone. */
+  --stroke-alert-info-strong: color-mix(in srgb, var(--nl-info) 40%, transparent);
+  --stroke-alert-success-strong: color-mix(in srgb, var(--nl-success) 40%, transparent);
+  --stroke-alert-warning-strong: color-mix(in srgb, var(--nl-warning) 40%, transparent);
+  --stroke-alert-destructive-strong: color-mix(in srgb, var(--nl-danger) 40%, transparent);
+}
+
+/* <Info> is Mintlify's grey callout: the platform's neutral alert. */
+[data-component-item="alert"][data-variant="default"] {
+  --alert-ink: var(--nl-neutral-fg);
+  --alert-icon: var(--nl-neutral-fg);
+  --alert-stroke: transparent;
+  background-color: color-mix(in srgb, var(--nl-neutral) 12%, transparent);
+  color: var(--nl-neutral-fg);
+}
+
+/* The rest of the platform's alert (client: ds/alert), adapted to the
+   docs' 15px text:
+   - its icons (hugeicons, as app-icon draws them): information-circle for
+     a note and a grey callout, checkmark-circle-02 for a check or a tip,
+     alert-02 for a warning, alert-circle for a danger; 16px, centred on the
+     first line;
+   - no title: Mintlify writes the callout's kind ("Check", "Note", "Info",
+     "Warning") as its title when the page gives none, and no callout of
+     the docs has one (Noam 21/12: "why does it say Check?"). The word goes
+     and the icon stays, 8px before the first line of the text, as in
+     ds/alert without a title. ⚠️ A callout given a title= would lose it
+     too: write it as the first line of the text instead;
+   - the padding looks the same on all four sides: 8px above and below,
+     12px on the sides, because a 24px line leaves about 6px of air above
+     the capitals and under the baseline (12px all round read as 18px top
+     and bottom against 13px on the sides);
+   - the title in the tone, the text under it in the tone a step softer
+     (80%), bold in the full tone. */
+[data-component-item="alert"] {
+  --nl-alert-fg: var(--nl-neutral-fg);
+  --nl-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4m.125-3.75H12m.25 0a.25.25 0 1 0-.5 0a.25.25 0 0 0 .5 0'/%3E%3C/svg%3E");
+
+  padding: 8px 12px;
+}
+
+[data-component-item="alert"] [data-slot="alert-content"] {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+[data-component-item="alert"] [data-slot="alert-title"] {
+  flex: none;
+  gap: 0;
+  font-size: 0;
+  line-height: 0;
+}
+
+[data-component-item="alert"] [data-slot="alert-description"] {
+  flex: 1;
+  min-width: 0;
+  padding-left: 0;
+}
+
+[data-component-item="alert"][data-variant="info"] {
+  --nl-alert-fg: var(--nl-info-fg);
+}
+
+[data-component-item="alert"][data-variant="success"] {
+  --nl-alert-fg: var(--nl-success-fg);
+  --nl-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12s4.477 10 10 10s10-4.477 10-10Z'/%3E%3Cpath d='m8 12.5l2.5 2.5L16 9'/%3E%3C/svg%3E");
+}
+
+[data-component-item="alert"][data-variant="warning"] {
+  --nl-alert-fg: var(--nl-warning-fg);
+  --nl-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.925 21h-3.85c-4.63 0-6.945 0-7.799-1.506c-.853-1.506.331-3.503 2.7-7.495L6.9 8.753C9.176 4.918 10.313 3 12 3s2.824 1.918 5.1 5.753L19.023 12c2.369 3.992 3.553 5.989 2.7 7.495C20.87 21 18.555 21 13.924 21M12 9v4'/%3E%3Cpath d='M12.125 16.75H12m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0'/%3E%3C/svg%3E");
+}
+
+[data-component-item="alert"]:is([data-variant="destructive"], [data-variant="danger"]) {
+  --nl-alert-fg: var(--nl-danger-fg);
+  --nl-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4m.125 3.75H12m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0'/%3E%3C/svg%3E");
+}
+
+[data-component-item="alert"] [data-slot="alert-icon"] {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 24px;
+  margin: 0;
+  color: var(--nl-alert-fg);
+}
+
+[data-component-item="alert"] [data-slot="alert-icon"] > * {
+  display: none;
+}
+
+[data-component-item="alert"] [data-slot="alert-icon"]::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  -webkit-mask: var(--nl-alert-icon) center / contain no-repeat;
+  mask: var(--nl-alert-icon) center / contain no-repeat;
+}
+
+[data-component-item="alert"] [data-slot="alert-title"] {
+  color: var(--nl-alert-fg);
+}
+
+[data-component-item="alert"] [data-slot="alert-description"],
+[data-component-item="alert"] [data-slot="alert-description"] :is(p, li) {
+  color: color-mix(in srgb, var(--nl-alert-fg) 80%, transparent);
+}
+
+/* The grey callout's text reads like the page's: neutral-fg at 80% (rgb
+   129 on the dark background) was too dim for a paragraph, Noam 21/12. Its
+   title and icon stay grey. */
+[data-component-item="alert"][data-variant="default"] [data-slot="alert-description"],
+[data-component-item="alert"][data-variant="default"] [data-slot="alert-description"] :is(p, li) {
+  color: var(--nl-text-reading);
+}
+
+/* Cards as the platform's tiles (client: ds/styles/_ds-tile.scss), on the
+   docs' 15px:
+   - no border, and a fill a step closer to the page than the frames'
+     neutral-100: halfway between neutral-0 and neutral-100 (rgb 37 on the
+     dark page's 33), neutral-100 on hover; the tile's 12px radius;
+   - the icon in the tile's square: 32px, 8px radius, the text colour at
+     8%, the icon 16px in the text colour;
+   - the same 16px padding on every side, 12px from the square to the
+     title, the title in the text colour (500), the text under it in the
+     reading colour. */
+:root {
+  --nl-card-bg: color-mix(in srgb, var(--nl-ds-neutral-0, #f5f3f0) 50%, var(--nl-ds-neutral-100));
+}
+
+:root[class~="dark"] {
+  --nl-card-bg: color-mix(in srgb, #212120 50%, var(--nl-ds-neutral-100));
+}
+
+[data-component-item="card"] {
+  border-radius: 12px;
+  background-color: var(--nl-card-bg);
+  box-shadow: none;
+}
+
+[data-component-item="card"]::after {
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  [data-component-item="card"]:has([data-component-item="card-link"]:hover) {
+    background-color: var(--nl-ds-neutral-100);
+  }
+}
+
+/* The Welcome page's ecosystem cards (snippets/particle-card.jsx), the same
+   tile (Noam 21/12): they still wore Mintlify v1's classes, a 1px border
+   and Tailwind's blue-grey gray-400 under the title. The dots on top, then
+   the title and its text as in a card, 16px from the edges. No margin of
+   its own: the grid's 10px apart, across and down, as between the other
+   cards (with v1's my-2 they were 26px apart down, Noam 21/12). */
+.nl-particle-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  margin: 0;
+  border-radius: 12px;
+  background-color: var(--nl-card-bg);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+@media (hover: hover) {
+  .nl-particle-card:hover {
+    background-color: var(--nl-ds-neutral-100);
+  }
+}
+
+.nl-particle-card-body {
+  position: relative;
+  padding: 4px 16px 16px;
+}
+
+.nl-particle-card-title {
+  margin: 0;
+  color: var(--nl-ds-neutral-1000);
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+.nl-particle-card-text,
+.nl-particle-card-text p {
+  margin: 4px 0 0;
+  color: var(--nl-text-reading);
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+.nl-particle-card-text p {
+  margin: 0;
+}
+
+[data-component-item="card"] > :not([data-component-item="card-icon"]):has([data-component-item="card-content"]),
+[data-component-item="card"]:has(> [data-component-item="card-content"]) {
+  padding: 16px;
+}
+
+[data-component-item="card-icon"] {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: -4px;
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--nl-ds-neutral-1000) 8%, transparent);
+  color: var(--nl-ds-neutral-1000);
+}
+
+/* !important: Mintlify writes a file icon's 20px in its style attribute. */
+[data-component-item="card-icon"] :is(svg, img) {
+  width: 16px !important;
+  height: 16px !important;
+  color: inherit;
+}
+
+[data-component-item="card-title"],
+[data-component-item="card-title"] [data-component-item="card-link"] {
+  color: var(--nl-ds-neutral-1000);
+  font-weight: 400;
+}
+
+/* Tables, gridded (Noam's reference, 21/12): a 1px frame at the DS radius,
+   a line between the columns and under each row, the header in grey on
+   a faint band, 6/8 padding (the reference's 7/10, tightened). Lines and header are
+   washes of the text colour, so they stay a step lighter (darker in light
+   mode) than whatever they sit on, page, callout or accordion (Noam): 6%
+   and 2% give neutral-200 and the cards' fill on the page. Mintlify
+   sets every column to the same 7.5rem in a fixed layout: an auto layout
+   gives the short ones (a field name, a type) their content's width and
+   the rest to the long one. */
+[data-component-item="docs-table"] {
+  --docs-table-line: color-mix(in srgb, var(--nl-ds-neutral-1000) 6%, transparent);
+  --docs-table-frame: 1px;
+  --docs-table-radius: 8px;
+  --docs-table-room: 0px;
+  --docs-table-edge: 8px;
+  --docs-table-head-bg: color-mix(in srgb, var(--nl-ds-neutral-1000) 2%, transparent);
+  --docs-table-cell-py: 6px;
+  --docs-table-head-py: 6px;
+  --docs-table-line-start: 1px;
+  --docs-table-line-bottom: 1px;
+  /* Mintlify's "anywhere" lets a word break at any letter, so in an auto
+     layout a column of field names shrinks to a few letters; "break-word"
+     keeps words whole and breaks one only if it can't fit at all. */
+  --docs-table-wrap: break-word;
+}
+
+/* The table sets its own --docs-table-wrap: the value goes here too. */
+[data-component-item="docs-table"] table {
+  --docs-table-wrap: break-word;
+  table-layout: auto;
+}
+
+[data-component-item="docs-table"] :is(th, td) {
+  width: auto;
+  padding-inline: 8px;
+}
+
+/* The first column holds labels ("Manual edit", "Outbound campaigns"): in
+   an auto layout a long description leaves it its narrowest width, one
+   word a line. 11rem keeps the short ones on one line; the 43 long ones
+   (sentences, URLs) still wrap. */
+[data-component-item="docs-table"] :is(th, td):first-child {
+  min-width: 11rem;
+  border-inline-start-width: 0;
+}
+
+[data-component-item="docs-table"] tbody tr:last-child > td {
+  border-bottom-width: 0;
+}
+
+article.folium thead [data-component-item="docs-table-header-cell"] {
+  color: var(--nl-ds-neutral-600);
+}
+
+/* Accordions as the platform's (client: ds/accordion, the Find Call pane),
+   Noam 21/12:
+   - no line between them (Mintlify draws a top border on each but the
+     first) and no band over the whole item on hover;
+   - the head in grey (text-tint, neutral-900); on hover a stronger wash
+     and the title and chevron in the text colour;
+   - the open content in a full block, 12px radius, 4px under its head.
+   - one open at a time in a group: js/accordion-single.js.
+   The fills are washes of the text colour, so they follow a callout's
+   fill as the tables do. */
+article.folium [data-component-item="accordion"] {
+  --accordion-item-hover: linear-gradient(transparent, transparent);
+  --accordion-indicator-color: var(--nl-ds-neutral-900);
+  --accordion-indicator-hover: var(--nl-ds-neutral-1000);
+  --accordion-trigger-hover: var(--nl-ds-neutral-1000);
+  gap: 4px;
+  background: transparent;
+}
+
+article.folium [data-component-item="accordion"] > [data-component-item="accordion-item"] {
+  border-top-width: 0;
+}
+
+/* The head has its own fill (Noam 21/12), a 2.5% wash, under the block's
+   4%, at the column's width: its text lines up with the block's (16px in).
+   The open one's head stands out from the others: a 6% wash and the text
+   colour, chevron included, as on hover. */
+/* The heads' fills are washes of a cool grey, not of the text colour: on
+   the warm page (#212120, #f5f3f0) the text colour's wash read reddish
+   next to the blue callouts (Noam 21/12). These two come out neutral grey:
+   about rgb(39) closed and rgb(46) open in dark mode. */
+article.folium [data-component-item="accordion"] {
+  --nl-accordion-head: color-mix(in srgb, #9ea3b0 5%, transparent);
+  --nl-accordion-head-strong: color-mix(in srgb, #9ea3b0 10%, transparent);
+}
+
+/* Light mode: a darker cool grey, for the same neutral grey. */
+:root:not([class~="dark"]) article.folium [data-component-item="accordion"] {
+  --nl-accordion-head: color-mix(in srgb, #5f6672 5%, transparent);
+  --nl-accordion-head-strong: color-mix(in srgb, #5f6672 10%, transparent);
+}
+
+article.folium [data-component-item="accordion-trigger"] {
+  padding: 6px 16px;
+  border-radius: 12px;
+  background-color: var(--nl-accordion-head);
+  color: var(--nl-ds-neutral-900);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+article.folium [data-component-item="accordion-trigger"][aria-expanded="true"] {
+  --accordion-indicator-color: var(--nl-ds-neutral-1000);
+  background-color: var(--nl-accordion-head-strong);
+  color: var(--nl-ds-neutral-1000);
+}
+
+@media (hover: hover) {
+  article.folium [data-component-item="accordion-trigger"]:hover {
+    background-color: var(--nl-accordion-head-strong);
+    color: var(--nl-ds-neutral-1000);
+  }
+}
+
+article.folium [data-component-item="accordion-trigger"]:focus-visible {
+  background-color: var(--nl-accordion-head-strong);
+  color: var(--nl-ds-neutral-1000);
+}
+
+article.folium [data-component-item="accordion-panel-box"] {
+  margin: 4px 0 8px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--nl-ds-neutral-1000) 4%, transparent);
+}
+
+article.folium [data-component-item="accordion-panel-box"] > :first-child {
+  margin-top: 0;
+}
+
+article.folium [data-component-item="accordion-panel-box"] > :last-child {
+  margin-bottom: 0;
+}
+
+[data-component-item="alert"] [data-slot="alert-description"] :is(strong, b) {
+  color: var(--nl-alert-fg);
+}
+
+/* In the grey callout, whose text is the page's, bold stays the page's
+   bold: the text colour, not the callout's grey. */
+[data-component-item="alert"][data-variant="default"] [data-slot="alert-description"] :is(strong, b) {
+  color: var(--nl-ds-neutral-1000);
+}
+
+/* Text drawn as on the platform (client: styles/_reset.scss). Without it,
+   macOS draws regular text thicker than the platform does. */
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------------------------------------------------------------------
+   Sidebar: the platform's nav (theme v2)
+
+   The values are the platform's (client: shared/components/nav, md and up):
+   a floating card on a 10px gutter, 12px radius, a soft border (the border
+   colour at 50%), the panels' fill at 35% blurred through, 28px rows at 13px,
+   grey until hovered or current. Colours are the platform's neutrals, light
+   and dark.
+
+   Hooks are Mintlify's data-layout-item attributes, the ones it keeps across
+   updates. Its own styles sit in CSS layers, so these unlayered rules win
+   without !important; only the rows' start padding, set inline, needs it.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --nl-nav-surface: rgba(238, 235, 231, 0.35); /* neutral-100 at 35% */
+  --nl-nav-border: rgba(213, 208, 200, 0.5); /* neutral-400 at 50% */
+  --nl-nav-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --nl-nav-text: #2b2925; /* neutral-1000 */
+  --nl-nav-text-tint: #45413b; /* neutral-900 */
+  --nl-nav-row-hover: #e2ddd6; /* neutral-300 */
+  --nl-nav-action-hover: #d5d0c8; /* neutral-400 */
+}
+
+:root[class~="dark"] {
+  --nl-nav-surface: rgba(42, 42, 41, 0.35);
+  --nl-nav-border: rgba(62, 62, 61, 0.5);
+  --nl-nav-shadow: 0 1px 2px rgba(0, 0, 0, 0.25),
+    0 4px 10px -4px rgba(0, 0, 0, 0.3);
+  --nl-nav-text: #fdfdfc;
+  --nl-nav-text-tint: #c0c0bf;
+  --nl-nav-row-hover: #393938;
+  --nl-nav-action-hover: #3e3e3d;
+}
+
+/* The card */
+[data-layout-item="sidebar"] {
+  border: 1px solid var(--nl-nav-border);
+  border-radius: 12px;
+  background: var(--nl-nav-surface);
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+  box-shadow: var(--nl-nav-shadow);
+}
+
+/* 274px wide on a 10px gutter: the same 284px column as Mintlify's. */
+@media (width >= 63.875rem) {
+  [data-layout-item="sidebar"] {
+    width: 274px;
+    margin: 10px 0 10px 10px;
+  }
+
+  /* No top bar: its search and its tabs are at the top of the menu (see
+     "Top of the menu" below). Under 63.875rem, Mintlify's phone bar stays.
+     Hidden but still laid out: with no width, Mintlify would fold its tabs
+     into a "More" menu, and the menu's switch clicks those tabs. */
+  [data-layout-item="navbar"] {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* Short windows let Mintlify unstick the card: keep its rule there. */
+@media (width >= 63.875rem) and (height >= 30rem) {
+  [data-layout-item="sidebar"] {
+    top: 10px;
+    height: calc(100dvh - 20px);
+  }
+}
+
+/* The logo row: 28px tall, 8px under the top edge, the logo on the icons' line. */
+[data-layout-item="sidebar"] > div:has(> [data-layout-item="logo"]) {
+  height: 28px;
+  margin-top: 8px;
+  padding: 0 8px 0 15px;
+}
+
+[data-layout-item="sidebar"] [data-layout-item="logo"] img {
+  height: 18px;
+}
+
+/* The theme switch, as the platform's nav buttons: bare until hovered. */
+[data-layout-item="sidebar"] [data-layout-item="theme-toggle"] {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--nl-nav-text-tint);
+}
+
+/* The lists: 8px from the card's edges, rows 2px apart. */
+[data-layout-item="sidebar"] nav {
+  padding: 0 8px;
+}
+
+[data-layout-item="sidebar"] nav > div,
+[data-layout-item="sidebar"] nav ul {
+  gap: 2px;
+}
+
+/* Section titles: 12px grey, the chevron only on hover. */
+[data-layout-item="sidebar"]
+  section[data-layout-item="sidebar-group"]
+  > h2
+  > [data-layout-item="sidebar-group-trigger"] {
+  padding: 10px 8px 4px 9px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--nl-nav-text-tint);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: normal;
+}
+
+[data-layout-item="sidebar"]
+  section[data-layout-item="sidebar-group"]
+  > h2
+  > [data-layout-item="sidebar-group-trigger"]
+  > span:last-child {
+  color: var(--nl-nav-text-tint);
+  opacity: 0;
+  transition:
+    opacity 120ms ease,
+    color 120ms ease;
+}
+
+/* The title and its chevron box, 18px tall: the 32px row of the platform. */
+[data-layout-item="sidebar"]
+  section[data-layout-item="sidebar-group"]
+  > h2
+  > [data-layout-item="sidebar-group-trigger"]
+  > span {
+  height: 18px;
+  line-height: 18px;
+}
+
+[data-layout-item="sidebar"]
+  section[data-layout-item="sidebar-group"]
+  > h2
+  > [data-layout-item="sidebar-group-trigger"]
+  > span:last-child
+  svg {
+  width: 12px;
+  height: 12px;
+}
+
+[data-layout-item="sidebar"]
+  section[data-layout-item="sidebar-group"]
+  > h2
+  > [data-layout-item="sidebar-group-trigger"]:is(:hover, :focus-visible)
+  > :is([data-layout-item="sidebar-label"], span:last-child) {
+  color: var(--nl-nav-text);
+  opacity: 1;
+}
+
+/* The tag of a section ("latest", "legacy" in docs.json): the platform's
+   neutral pill (client: ds/pill, status-neutral at 15% under its text
+   colour), at the size of the method pills of the rows and on their right
+   edge (Noam 22/12). The hidden chevron held 24px to its right: it now
+   shows before the pill. */
+[data-layout-item="sidebar"]
+  section[data-layout-item="sidebar-group"]
+  > h2
+  > [data-layout-item="sidebar-group-trigger"]
+  > [data-component-item="badge"] {
+  order: 1;
+  height: 16px;
+  margin: 1px -1px 0 0;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, #737373 15%, transparent);
+  color: #525252;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 14px;
+}
+
+:root[class~="dark"]
+  [data-layout-item="sidebar"]
+  section[data-layout-item="sidebar-group"]
+  > h2
+  > [data-layout-item="sidebar-group-trigger"]
+  > [data-component-item="badge"] {
+  color: #a1a1a1;
+}
+
+[data-layout-item="sidebar"]
+  section[data-layout-item="sidebar-group"]
+  > h2
+  > [data-layout-item="sidebar-group-trigger"]
+  > [data-component-item="badge"]
+  > [data-component-item="badge-label"] {
+  margin: 0;
+  padding: 0;
+}
+
+/* Rows: pages, and the folders that open (Flow Editor, Phone Numbers…). */
+[data-layout-item="sidebar"] :is(
+    [data-layout-item="sidebar-item"],
+    div[data-layout-item="sidebar-group"] > [data-layout-item="sidebar-group-trigger"]
+  ) {
+  min-height: 28px;
+  align-items: center;
+  gap: 8px;
+  padding-block: 4px;
+  padding-inline-end: 7px;
+  border-radius: 8px;
+  color: var(--nl-nav-text-tint);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+}
+
+/* Mintlify sets the start padding inline, 8px plus one indent per level;
+   the platform's rows start at 7px. */
+[data-layout-item="sidebar"] [style*="0 * var(--sidebar-indent"] {
+  padding-inline-start: 7px !important;
+}
+
+[data-layout-item="sidebar"] [style*="1 * var(--sidebar-indent"] {
+  padding-inline-start: calc(7px + var(--sidebar-indent, 0.75rem)) !important;
+}
+
+[data-layout-item="sidebar"] [style*="2 * var(--sidebar-indent"] {
+  padding-inline-start: calc(7px + 2 * var(--sidebar-indent, 0.75rem)) !important;
+}
+
+/* Icons and chevrons follow the row's text. */
+[data-layout-item="sidebar"] :is(
+    [data-layout-item="sidebar-item"],
+    div[data-layout-item="sidebar-group"] > [data-layout-item="sidebar-group-trigger"]
+  )
+  > span {
+  color: inherit;
+}
+
+/* The HTTP method badges, in the menu and at the top of the endpoint pages:
+   11px in a 16px pill, 4px on the sides (Noam 22/12). Mintlify draws them at
+   13px in 22px, 6px on the sides. Known by their tone: nothing else has it. */
+[data-component-item="badge"]:is(
+    [class*="special-teal"],
+    [class*="special-sky"],
+    [class*="special-plum"],
+    [class*="special-crimson"]
+  ) {
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+[data-component-item="badge"]:is(
+    [class*="special-teal"],
+    [class*="special-sky"],
+    [class*="special-plum"],
+    [class*="special-crimson"]
+  )
+  > [data-component-item="badge-label"] {
+  padding: 0;
+}
+
+/* Folder chevrons at the platform's 12px */
+[data-layout-item="sidebar"]
+  div[data-layout-item="sidebar-group"]
+  > [data-layout-item="sidebar-group-trigger"]
+  > span:last-child
+  svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* The current page (same list as the rows, so it outweighs their grey) */
+[data-layout-item="sidebar"] :is(
+    [data-layout-item="sidebar-item"],
+    div[data-layout-item="sidebar-group"] > [data-layout-item="sidebar-group-trigger"]
+  )[aria-current] {
+  background: var(--nl-nav-row-hover);
+  color: var(--nl-nav-text);
+}
+
+/* Hover only where there is a pointer, as on the platform: a touch screen
+   would keep the last row it touched lit. */
+@media (hover: hover) {
+  [data-layout-item="sidebar"] :is(
+      [data-layout-item="sidebar-item"],
+      div[data-layout-item="sidebar-group"] > [data-layout-item="sidebar-group-trigger"]
+    ):hover {
+    background: var(--nl-nav-row-hover);
+    color: var(--nl-nav-text);
+  }
+
+  [data-layout-item="sidebar"] [data-layout-item="theme-toggle"]:hover {
+    background: var(--nl-nav-action-hover);
+    color: var(--nl-nav-text);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Top of the menu: the Docs | API Reference switch and the search box.
+   js/nav-top.js writes them under the logo and hands each click to
+   Mintlify's own tab or search, hidden with the top bar.
+   The values are the client's DS, at its small size (26px):
+   - ds/segmented-control: a track of the ink at 5%, a pill at 8% that slides
+     under the chosen option, 2px inset, 8px radius (6px inside), 13px
+     regular in neutral-600, neutral-1000 when chosen, neutral-900 on hover;
+   - ds/search-input, filled (its default; box from ds/styles/_ds-field):
+     neutral-200, neutral-300 on hover, no border, 8px side padding, 8px
+     radius, the placeholder in neutral-600, the magnifier in neutral-900.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --nl-ds-neutral-200: #e9e5df;
+  --nl-ds-neutral-300: #e2ddd6;
+  --nl-ds-neutral-600: #a9a39a;
+  --nl-ds-neutral-900: #45413b;
+  --nl-ds-neutral-1000: #2b2925;
+}
+
+:root[class~="dark"] {
+  --nl-ds-neutral-200: #2f2f2e;
+  --nl-ds-neutral-300: #393938;
+  --nl-ds-neutral-600: #979796;
+  --nl-ds-neutral-900: #c0c0bf;
+  --nl-ds-neutral-1000: #fdfdfc;
+}
+
+.nl-nav-top {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 8px 0;
+}
+
+.nl-segmented {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  min-height: 26px;
+  padding: 2px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--nl-ds-neutral-1000) 5%, transparent);
+}
+
+.nl-segmented::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: calc((100% - 4px) / 2);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--nl-ds-neutral-1000) 8%, transparent);
+  translate: calc(var(--nl-seg-index, 0) * 100%) 0;
+  transition: translate 260ms cubic-bezier(0.32, 0.72, 0, 1);
+  pointer-events: none;
+}
+
+.nl-segmented a {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: var(--nl-ds-neutral-600);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.nl-segmented a[aria-current="page"] {
+  color: var(--nl-ds-neutral-1000);
+}
+
+.nl-search {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--nl-ds-neutral-200);
+  color: var(--nl-ds-neutral-600);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.nl-search svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--nl-ds-neutral-900);
+}
+
+.nl-search kbd {
+  margin-inline-start: auto;
+  font: inherit;
+  font-size: 12px;
+}
+
+@media (hover: hover) {
+  .nl-segmented a:not([aria-current="page"]):hover {
+    color: var(--nl-ds-neutral-900);
+  }
+
+  .nl-search:hover {
+    background: var(--nl-ds-neutral-300);
+  }
+}
+
+.nl-segmented a:focus-visible,
+.nl-search:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--nl-ds-neutral-1000) 45%, transparent);
+  outline-offset: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Page header: the title and the Copy page button.
+   The title is the platform's page title (client: styles/mixins/
+   _page-standard.scss, .page-title): Familjen Grotesk, medium, line-height
+   1.2, -0.01em. It is larger than the platform's 28px: a page of the docs
+   opens on it, like an article.
+   The button is the DS button, split (client: ds/styles/_ds-button.scss):
+   26px, neutral-300, neutral-400 on hover, no border, 8px radius, 13px
+   regular; the arrow half 26px wide, behind a line of the text color at 25%.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --nl-ds-neutral-400: #d5d0c8;
+}
+
+:root[class~="dark"] {
+  --nl-ds-neutral-400: #3e3e3d;
+}
+
+/* Mintlify's group name ("General") above the title: hidden. The menu, right
+   beside it, already shows the page under its group, and Mintlify hides it
+   on phones anyway. */
+[data-layout-item="eyebrow"] {
+  display: none;
+}
+
+/* Title and description at the scale of the website's article page
+   (d_website: blog-post.ds.scss, .pst-titre and .pst-accroche), sized down
+   for the docs: the title 48px instead of 64, line-height 1.12, -0.02em; the
+   description 20px, line-height 1.55. */
+[data-layout-item="page-title"] {
+  font-family: "Familjen Grotesk", var(--font-family-headings, sans-serif);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+/* "Voice Pearls only" / "Text Pearls only" next to a node page's title
+   (Noam 21/12): the platform's warning pill (client: ds/pill, md size),
+   amber at 15% under amber text, with the channel's icon. The page's own
+   (.nl-only, at the top of its content) is the same pill; js/page-badge.js
+   copies it into the title, and the page's is then hidden. */
+:is(.nl-only, .nl-only-pill) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background-color: color-mix(in srgb, var(--nl-warning) 15%, transparent);
+  color: var(--nl-warning-fg);
+  font-family: Roboto, -apple-system, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+
+.nl-only-pill {
+  margin-inline-start: 14px;
+  /* Centred on the title's capitals, not on its baseline. */
+  vertical-align: 0.5em;
+}
+
+.nl-only-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background-color: currentColor;
+  -webkit-mask: url("/icons/hugeicons/call-02.svg") center / contain no-repeat;
+  mask: url("/icons/hugeicons/call-02.svg") center / contain no-repeat;
+}
+
+.nl-only-pill[data-only="text"] .nl-only-icon {
+  -webkit-mask-image: url("/icons/hugeicons/message-multiple-01.svg");
+  mask-image: url("/icons/hugeicons/message-multiple-01.svg");
+}
+
+body:has([data-layout-item="page-title"] .nl-only-pill) article .nl-only {
+  display: none;
+}
+
+/* The description under the title: Mintlify stops it at 36rem (576px);
+   it runs the width of the text, and no word is left alone on its last
+   line. Not `balance`: it shortened every line to even them out, and the
+   text stopped well before the edge. */
+[data-layout-item="page-description"] {
+  max-width: none;
+  font-size: 20px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* The description reads as a lead: Familjen, the title's font, regular and
+   italic, so it stands apart from the Roboto text below; its colour is the
+   reading one, set with the rest of the text further down. Chosen on 21/12
+   over a regular Familjen. */
+[data-layout-item="page-description"],
+[data-layout-item="page-description"] p {
+  font-family: "Familjen Grotesk", var(--font-family-headings, sans-serif);
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* An endpoint's description comes from the OpenAPI file and can be long: a
+   few paragraphs, or a whole guide (Stream WebSocket). Its first paragraph
+   is the lead, above; what follows reads as the page does, with the text,
+   headings and gaps of the article (.folium), which Mintlify doesn't apply
+   to the description. */
+[data-layout-item="page-description"] > :not(p:first-child, h2, h3),
+[data-layout-item="page-description"] > :not(p:first-child, h2, h3) p {
+  font-family: Roboto, -apple-system, system-ui, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  line-height: 1.65;
+  letter-spacing: normal;
+}
+
+[data-layout-item="page-description"] > * + * {
+  margin-top: 17px;
+}
+
+[data-layout-item="page-description"] > div,
+[data-layout-item="page-description"] > div + * {
+  margin-top: 26px;
+}
+
+[data-layout-item="page-description"] > :is(h2, h3) {
+  color: var(--text-main-strong);
+  font-family: "Familjen Grotesk", var(--font-family-headings, sans-serif);
+  font-style: normal;
+  font-weight: 500;
+}
+
+[data-layout-item="page-description"] > h2 {
+  margin-top: 51px;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+[data-layout-item="page-description"] > h3 {
+  margin-top: 34px;
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+[data-layout-item="page-description"] > h2 + * {
+  margin-top: 13px;
+}
+
+[data-layout-item="page-description"] > h3 + * {
+  margin-top: 9px;
+}
+
+[data-layout-item="page-description"] :is(strong, b) {
+  color: var(--text-main-strong);
+}
+
+/* Inline code as in the page, upright in the lead too. */
+[data-layout-item="page-description"] code:not(pre *) {
+  padding: 0.1154em 0.3077em;
+  border: 1px solid var(--stroke-main-weak);
+  border-radius: var(--corner-kbd);
+  background: var(--surface-main-surface-2);
+  color: var(--text-main-strong);
+  font-size: 0.8667em;
+  font-style: normal;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Air above the title on a wide screen: Mintlify leaves 32px, less than the
+   48px under the description, and the title shared the top band with Copy
+   page. 96px, twice the space below the header. */
+@media (width >= 63.875rem) {
+  article.folium {
+    padding-top: 96px;
+  }
+}
+
+/* ==========================================================================
+   Reading text: one size, 16px, for the page and for everything boxed in
+   it (callouts, cards, accordions, tables). It read at 18px with the boxes
+   at 15px: two sizes for the same kind of text, Noam 21/12 (15px tried,
+   16 kept). 16px over 704px is about 85 characters a line.
+   Mintlify sizes its text from --folium-size on the article (.folium), the
+   headings in em of it. The headings take the website's: h2 in Familjen
+   26px, h3 20px, h4 18px, all 500 (Mintlify drew them 600), -0.02em on h2.
+   ========================================================================== */
+
+article.folium {
+  --folium-size: 16px;
+  --folium-leading: 1.65;
+}
+
+article.folium > h2 {
+  font-family: "Familjen Grotesk", var(--font-family-headings, sans-serif);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* Every heading in Familjen, as the page title and h2 (Noam 21/12). */
+article.folium > h3 {
+  font-family: "Familjen Grotesk", var(--font-family-headings, sans-serif);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+article.folium > h4 {
+  font-family: "Familjen Grotesk", var(--font-family-headings, sans-serif);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+
+/* Bulleted and numbered lists, everywhere (page, callouts, accordions):
+   12px between items instead of Mintlify's 6px, so each item reads as
+   its own, and set in from the text's edge (Noam 21/12, from a
+   reference): Mintlify drew the bullet on the edge and the text 24px in;
+   here the bullet 16px in and the text 16px after its start. Numbered
+   lists keep Mintlify's 24px after the number, which needs the room.
+   Steps are not lists of list-items: untouched. */
+article.folium :is(ul, ol):has(> [data-component-item="list-item"]) {
+  row-gap: 12px;
+  padding-inline-start: 16px;
+}
+
+article.folium ul:has(> [data-component-item="list-item"]) {
+  --list-gutter: 16px;
+}
+
+/* Boxes at the page's size: Mintlify writes 15px on callouts (and on
+   cards, accordions and tables outside the article). */
+article.folium :is([data-component-item="card"], [data-component-item*="accordion"], [data-component-item="docs-table"]),
+[data-component-item="alert"] [data-slot="alert-description"] {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* One colour for every text you read, the website's reading tone
+   (d_website, --texte-lecture): 45% of the text colour into the secondary
+   one, rgb 219 on the dark background, rgb 75 on the light one. Mintlify
+   spread three: 192 for paragraphs and lists, 141 for steps, tables and
+   card text, white for quotes. Titles, links, bold, code and badges keep
+   theirs, and callouts stay in their tone, as the platform's alerts (see
+   the callouts above): hence the :not() on what sits inside one. */
+:root {
+  --nl-text-reading: color-mix(in srgb, var(--nl-ds-neutral-1000) 45%, #666057);
+}
+
+:root[class~="dark"] {
+  --nl-text-reading: color-mix(in srgb, var(--nl-ds-neutral-1000) 45%, var(--nl-ds-neutral-900));
+}
+
+article.folium,
+[data-layout-item="page-description"],
+[data-layout-item="page-description"] p,
+article.folium :is(
+  [data-component-item="card-description"],
+  [data-component-item="steps-title"],
+  [data-component-item="steps-content"],
+  [data-component-item="docs-table-cell"],
+  [data-component-item="docs-table-header-cell"],
+  [data-component-item="tabs-panel"],
+  [data-component-item="quote-text"],
+  [data-component-item="accordion-panel-box"],
+  [data-component-item="field-body"],
+  [data-component-item="api-fields"]
+),
+article.folium :is(
+  [data-component-item="card-description"],
+  [data-component-item="steps-content"],
+  [data-component-item="tabs-panel"],
+  [data-component-item="quote-text"],
+  [data-component-item="accordion-panel-box"],
+  [data-component-item="field-body"],
+  [data-component-item="api-fields"]
+) :is(p, li):not([data-component-item="alert"] *),
+article.folium > :is(p, ul, ol),
+article.folium [data-component-item="list-item"]:not([data-component-item="alert"] *) {
+  color: var(--nl-text-reading);
+}
+
+/* Everything reads in Regular (400), bold included: Mintlify's 600, and
+   the website's 500 tried on 21/12, looked the same at 18px. A word in
+   bold stands out by its colour alone, the text colour (white in dark)
+   against the reading grey. */
+article.folium :is(strong, b) {
+  font-weight: 400;
+}
+
+[data-layout-item="page-actions"] {
+  border-radius: 8px;
+}
+
+[data-layout-item="page-actions"]::after {
+  box-shadow: none;
+}
+
+[data-layout-item="page-actions"] > button {
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--nl-ds-neutral-300);
+  box-shadow: none;
+  color: var(--nl-ds-neutral-1000);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  transition: background-color 0.15s ease;
+}
+
+[data-layout-item="page-actions"] > button svg {
+  width: 14px;
+  height: 14px;
+  color: inherit;
+}
+
+[data-layout-item="page-actions"] > button:first-child:not(:last-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+[data-layout-item="page-actions"] > button + button {
+  position: relative;
+  width: 26px;
+  padding: 0 6px;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+[data-layout-item="page-actions"] > button + button::before {
+  all: unset;
+  content: "";
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  left: 0;
+  width: 1px;
+  background-color: currentColor;
+  opacity: 0.25;
+}
+
+@media (hover: hover) {
+  [data-layout-item="page-actions"] > button:hover {
+    background: var(--nl-ds-neutral-400);
+  }
+}
+
+[data-layout-item="page-actions"] > button[data-popup-open] {
+  background: var(--nl-ds-neutral-400);
+}
+
+/* On a wide screen, Copy page leaves the title row for the page's top right
+   corner, and stays there as the page scrolls: 20px from the top and from
+   the right, so its middle (33px) lines up with the menu's logo row. */
+@media (width >= 63.875rem) {
+  [data-layout-item="page-actions"] {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 20;
+  }
+}
+
+/* ==========================================================================
+   The frame of the screenshots (Mintlify's <Frame>).
+   Mintlify draws it black, 20px around the picture: 4px on the frame, 12px
+   inside it, 4px on the pages' own <div className="p-1">. Here: one padding
+   of 4px, on the frame, in the DS's neutral-100 (#2a2a29 in dark, #eeebe7 in
+   light, one step from the page's neutral-0). The corners nest, as in the
+   DS: the frame's radius is the picture's plus the padding, 8 + 4 = 12px
+   (--br1, --br2), instead of a 14px picture in a 12px frame. Frames with
+   text inside (data-text) keep Mintlify's inner padding.
+   ========================================================================== */
+
+:root {
+  --nl-ds-neutral-100: #eeebe7;
+  --nl-frame-padding: 4px;
+  --nl-frame-inner-radius: 8px;
+}
+
+:root[class~="dark"] {
+  --nl-ds-neutral-100: #2a2a29;
+}
+
+[data-component-item="frame"] {
+  padding: var(--nl-frame-padding);
+  border-radius: calc(var(--nl-frame-inner-radius) + var(--nl-frame-padding));
+  background-color: var(--nl-ds-neutral-100);
+}
+
+[data-component-item="frame"] > div:not([data-text]) {
+  padding: 0;
+  border-radius: var(--nl-frame-inner-radius);
+}
+
+[data-component-item="frame"] > div:not([data-text]) > div {
+  padding: 0;
+}
+
+[data-component-item="frame"] img,
+[data-component-item="frame"] video {
+  border-radius: var(--nl-frame-inner-radius);
+}
+
+/* Mintlify turns a YouTube iframe into its own player (video-embed), framed
+   as ours (4px around, 12 and 8px corners) but on the page's colour, so the
+   frame did not show: it takes the frames' neutral-100. */
+[data-component-item="video-embed"] {
+  background-color: var(--nl-ds-neutral-100);
+}
+
+/* A cover that is not a -cover. picture (Noam 21/12): a page's top video
+   (<div className="nl-cover"><iframe>), or the docs' cover (DocsCover, world
+   map and wordmark) given by default to a page that had no picture
+   (<div className="nl-cover"><Frame><DocsCover>). They take the covers'
+   width and room; DocsCover drops its own margin and corners for the
+   frame's. */
+.nl-cover [data-component-item="frame"] [role="img"] {
+  margin: 0 !important;
+  border-radius: var(--nl-frame-inner-radius) !important;
+}
+
+/* The cover (the picture whose file ends in -cover.) runs wider than the
+   text on a wide screen: up to 800px against the text's 704px (48px out on
+   each side), centred on it, keeping 48px from the menu and from the right
+   edge. Never narrower than the text. */
+@media (width >= 63.875rem) {
+  [data-component-item="frame"]:has(img[src*="-cover."]),
+  .nl-cover :is([data-component-item="frame"], [data-component-item="video-embed"]) {
+    --nl-cover-width: clamp(100%, calc(100vw - 284px - 96px), 800px);
+
+    width: var(--nl-cover-width);
+    max-width: none;
+    margin-inline: calc((100% - var(--nl-cover-width)) / 2);
+  }
+}
+
+/* After the cover, the page starts the same way everywhere: half the pages
+   had a separator there (116px down to the text), the other half went
+   straight on (29px). The separator goes, and 80px down to the text close
+   the top of the page; above the cover, Mintlify's 48px from the
+   description stay. The separator follows the second twin (dark), the
+   space goes under each twin, of which only one shows. */
+article.folium > div:has(img[src*="-cover."]) + hr,
+article.folium > .nl-cover + hr {
+  display: none;
+}
+
+article.folium > div:has(img[src*="-cover."]),
+article.folium > .nl-cover {
+  margin-bottom: 80px;
+}
+
+/* A colour's square before its name (Noam 21/12): the variable groups on
+   Variables. The editor's variable chip colours (client: the placeholder
+   mixin), its fill (--color-<hue>-300) ringed with its text colour (-800). */
+.nl-swatch {
+  --nl-swatch-fill: #a7d2ff;
+  --nl-swatch-ring: #004dc9;
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-inline-end: 8px;
+  border-radius: 4px;
+  background-color: var(--nl-swatch-fill);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nl-swatch-ring) 60%, transparent);
+  vertical-align: -2px;
+}
+
+/* The square and its name stay on one line. */
+td:has(> .nl-swatch) {
+  white-space: nowrap;
+}
+
+.nl-swatch[data-tone="green"] { --nl-swatch-fill: #a3e0af; --nl-swatch-ring: #007300; }
+.nl-swatch[data-tone="yellow"] { --nl-swatch-fill: #eeca7e; --nl-swatch-ring: #785000; }
+.nl-swatch[data-tone="teal"] { --nl-swatch-fill: #82e2dc; --nl-swatch-ring: #006c67; }
+
+:root[class~="dark"] .nl-swatch { --nl-swatch-fill: #1d4e8c; --nl-swatch-ring: #74b4ff; }
+:root[class~="dark"] .nl-swatch[data-tone="green"] { --nl-swatch-fill: #045f29; --nl-swatch-ring: #5ecd7b; }
+:root[class~="dark"] .nl-swatch[data-tone="yellow"] { --nl-swatch-fill: #694800; --nl-swatch-ring: #e4a700; }
+:root[class~="dark"] .nl-swatch[data-tone="teal"] { --nl-swatch-fill: #005e5a; --nl-swatch-ring: #00cfc7; }
+
+/* Code blocks, piste B (Noam 21/12): one block instead of Mintlify's three
+   layers (a sunken frame, a header row, a raised card with its shadow).
+   The callouts' 4% wash, 12px radius; the title, if any, small and grey
+   above the code; the copy button a square in the top-right corner; the
+   line numbers (the fence's `lines`) in grey on the left. */
+article.folium [data-component-item="code-block"] {
+  position: relative;
+  gap: 6px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--nl-ds-neutral-1000) 4%, transparent);
+}
+
+article.folium [data-component-item="code-block-header"] {
+  height: auto;
+  min-height: 0;
+}
+
+article.folium [data-component-item="code-block-title"] {
+  padding: 0;
+  color: var(--nl-ds-neutral-600);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+article.folium [data-component-item="code-block-title"]:empty {
+  display: none;
+}
+
+/* No title and no tabs: the header holds only the copy, drawn out of the
+   flow; the gap under it goes too. */
+article.folium [data-component-item="code-block-header"]:not(:has([data-component-item="code-block-title"]:not(:empty), [data-component-item="code-block-tabs"])) {
+  margin-bottom: -6px;
+}
+
+article.folium [data-component-item="code-block-actions"] {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+}
+
+article.folium [data-component-item="code-block-copy"] {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--nl-ds-neutral-1000) 6%, transparent);
+  color: var(--nl-ds-neutral-600);
+}
+
+@media (hover: hover) {
+  article.folium [data-component-item="code-block-copy"]:hover {
+    background-color: color-mix(in srgb, var(--nl-ds-neutral-1000) 10%, transparent);
+    color: var(--nl-ds-neutral-1000);
+  }
+}
+
+article.folium [data-component-item="code-block-card"] {
+  background: transparent;
+  box-shadow: none;
+}
+
+article.folium [data-component-item="code-block-card"]::after {
+  display: none;
+}
+
+/* The code in regular, like the rest of the page; its column of numbers
+   just as wide as the longest number, flush with the title, 16px before
+   the code (js/code-block-shadow.js sets the code's side). */
+article.folium [data-component-item="code-block-code"] {
+  --cb-gutter: calc(var(--cb-digits) * 1ch);
+  padding-block: 0;
+  font-weight: 400;
+}
+
+/* The numbers scroll with the code rather than stay pinned on an opaque
+   strip of the page's colour, which drew a darker band in the wash. */
+article.folium [data-component-item="code-block-gutter"] {
+  position: static;
+  color: var(--nl-ds-neutral-500);
+}
+
+article.folium [data-component-item="code-block-gutter"] > span {
+  width: calc(var(--cb-gutter) + 16px);
+  padding-inline: 0 16px;
+  background: transparent;
+  line-height: 24px;
+}
+
+/* A card without a title: its content starts at the card's padding, as on
+   the other sides (Noam 21/12: an extra 8px on top, the room Mintlify
+   keeps under a title that isn't there). */
+article.folium [data-component-item="card-content"] > [data-component-item="card-description"]:first-child {
+  padding-top: 0;
+}
+
+/* The hand-made card heads of the phone pages (Inbound, Outbound, Phone
+   overview: a logo and a name, in light and dark twins with h-[22px]).
+   Noam 21/12:
+   - no room on top: in dark, the light twin is hidden and the dark one,
+     second, kept the 25.6px between two blocks; the head is now as tall
+     as its logo, and the text follows 12px under it;
+   - the logo's square as our cards' icon square: 32px, the 8% wash
+     (lighter than the card in dark), no border. !important: the pages
+     write its border and dark fill in a style attribute. (Mintlify serves
+     the pages' classes with a mint- prefix: mint-h-[22px].) */
+article.folium [data-component-item="card-description"] > div[class*="h-[22px]"] {
+  height: auto;
+  margin-top: 0;
+  gap: 12px;
+}
+
+article.folium [data-component-item="card-description"] > div[class*="h-[22px]"] + :not(div[class*="h-[22px]"]) {
+  margin-top: 12px;
+}
+
+/* Mintlify wraps the logo in a figure that opens it full screen on a
+   click: a logo has nothing to show bigger. */
+article.folium [data-component-item="card-description"] > div[class*="h-[22px]"] [data-component-item="image-lightbox-trigger"] {
+  pointer-events: none;
+}
+
+article.folium [data-component-item="card-description"] > div[class*="h-[22px]"] img {
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--nl-ds-neutral-1000) 8%, transparent) !important;
+}
+
+/* Tabs, piste A (Noam 21/12): the platform's tabs (ds/tabs). Grey labels,
+   the chosen one in the text colour, all in the same weight, at 16px like
+   the text of the page, the callouts and the tables; a 32px row with a 5%
+   wash on hover; a hairline in the platform's border colour under the row,
+   6px below it (Noam: 12px left too much room), and the chosen tab's line
+   laid on that hairline. The
+   panel follows 16px under it (Mintlify's own pt-4). */
+article.folium [data-component-item="tabs-list"] {
+  --tabs-list-gap: 8px;
+  --tabs-tab-height: 32px;
+  --tabs-tab-padding-x: 4px;
+  --tabs-tab-radius: 8px;
+  --tabs-tab-color: var(--nl-ds-neutral-600);
+  --tabs-tab-hover-bg: color-mix(in srgb, var(--nl-ds-neutral-1000) 5%, transparent);
+  --tabs-indicator-top: 100%;
+  --tabs-indicator-height: 1px;
+  --tabs-indicator-radius: 999px;
+  --tabs-indicator-bg: var(--nl-ds-neutral-1000);
+  --tabs-indicator-shadow: none;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--nl-ds-neutral-400);
+  font-size: 16px;
+}
+
+article.folium [data-component-item="tabs-tab"] {
+  font-size: 16px;
+}
+
+article.folium [data-component-item="tabs-tab"][data-active] {
+  color: var(--nl-ds-neutral-1000);
+}
+
+/* A tab's icon 8px before its label and centred on it, as in the
+   platform's tabs (ds/tabs: flex, align-items center, gap --s2). Mintlify
+   spaces an inline svg only: our hugeicons come in as an img, which sat
+   against the text, on the top of the line (Noam 21/12). */
+article.folium [data-component-item="tabs-tab-label"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+article.folium [data-component-item="tabs-tab-label"] > [data-component-item="icon"] {
+  flex: none;
+  vertical-align: middle !important;
+}
+
+/* The line as wide as the chosen label, not the tab (Noam 21/12): less
+   the tab's 4px padding and the label's 4px on each side. */
+article.folium [data-component-item="tabs-indicator"] {
+  width: calc(var(--active-tab-width) - 16px);
+  translate: calc(var(--active-tab-left) + 8px) 0;
+}
+
+/* Regular everywhere in the page (Noam 21/12: no bold type, as in the DS),
+   but the titles in Familjen, which keep their 500 (the page title, h2 to
+   h4). This brings back the weights Mintlify gives its own pieces (step,
+   callout, card and code-block titles, pagination, buttons) and those
+   written in the pages (font-semibold, fontWeight: 600 in a style). Code
+   blocks keep their highlighting. The Welcome hero's title is a page title
+   too. */
+#mint-skip-target :not(
+    pre, pre *,
+    [data-layout-item="page-title"], [data-layout-item="page-title"] *,
+    .nl-hero-title, .nl-hero-title *,
+    article.folium > :is(h2, h3, h4), article.folium > :is(h2, h3, h4) *,
+    [data-layout-item="page-description"] > :is(h2, h3),
+    [data-component-item="api-fields"] > section > div > h4
+  ) {
+  font-weight: 400 !important;
+}
+
+/* Inside a step, the blocks breathe as in the page (Noam 21/12): Mintlify
+   stacks them 4px apart (gap-1), so a table sat against the screenshot
+   under it and a callout against its text. 16px between any two blocks,
+   their own margins dropped so none adds to it, and 8px under the step's
+   title. A hidden light/dark twin takes no room (display: none). */
+article.folium [data-component-item="steps-content"] {
+  row-gap: 16px;
+}
+
+article.folium [data-component-item="steps-content"] > * {
+  margin-block: 0;
+}
+
+article.folium [data-component-item="steps-content"] > [data-component-item="steps-title"] + * {
+  margin-top: -8px;
+}
+
+/* A step's title, in regular now, stands out by its colour: the text
+   colour, above the reading colour of what follows (Noam 21/12). */
+article.folium [data-component-item="steps-title"] {
+  color: var(--nl-ds-neutral-1000);
+}
+
+/* ==========================================================================
+   "On this page", as in Notion.
+   ========================================================================== */
+
+:root {
+  --nl-toc-tick: var(--gray-6);
+  /* Folded, the 28px rows are drawn 12px apart. */
+  --nl-toc-squash: 0.4286;
+}
+
+/* Short lines on the right edge, halfway down the screen, and
+   the list when the pointer comes, in the same card as the menu. The right
+   column goes: the page takes its room and centers in what is left. */
+[data-layout-item="layout"] {
+  --rail-width: 0px;
+}
+
+[data-layout-item="right-rail"] {
+  position: fixed;
+  top: 50%;
+  right: 10px;
+  width: 242px;
+  max-height: calc(100dvh - 20px);
+  margin: 0;
+  padding: 0;
+  /* -6px: the folded title sits above the lines, so the lines themselves
+     land on the middle of the screen. */
+  translate: 0 calc(-50% - 6px);
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+/* Mintlify hides the column under 82.75rem. The lines take no room, so
+   they stay down to the width where the phone pill takes over. */
+@media (width >= 63.875rem) {
+  [data-layout-item="right-rail"] {
+    display: flex;
+  }
+}
+
+/* Folded, the whole card is squashed around its middle: the lines are
+   centered, and the card unfolds from them. */
+[data-layout-item="right-rail"] > nav {
+  flex: 0 1 auto;
+  padding: 8px;
+  transform: scaleY(var(--nl-toc-squash));
+  transform-origin: center right;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: blur(0);
+  pointer-events: none;
+  transition:
+    transform 0.2s ease 0.12s,
+    background-color 0.18s ease 0.12s,
+    border-color 0.18s ease 0.12s,
+    box-shadow 0.18s ease 0.12s,
+    backdrop-filter 0.18s ease 0.12s;
+}
+
+[data-layout-item="right-rail"] > nav > p {
+  padding: 2px 7px 6px;
+  color: var(--nl-nav-text-tint);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  transition: opacity 0.15s ease 0.12s;
+}
+
+[data-layout-item="right-rail"] [data-component-item="scroll-area-viewport"] {
+  overflow: hidden;
+}
+
+[data-layout-item="right-rail"] [data-component-item="scroll-area-content"] {
+  padding: 0;
+}
+
+[data-layout-item="right-rail"] [data-component-item="scroll-area-content"] > div:first-child {
+  padding: 0;
+}
+
+[data-layout-item="right-rail"] [data-component-item="scroll-area-content"] > div:first-child > svg {
+  display: none;
+}
+
+[data-layout-item="table-of-contents-item"] {
+  position: relative;
+  height: 28px;
+  min-height: 28px;
+  padding: 4px 36px 4px 7px;
+  border-radius: 8px;
+  color: var(--nl-nav-text-tint);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
+[data-layout-item="table-of-contents-item"][data-toc-level="1"] {
+  padding-inline-start: 19px;
+}
+
+[data-layout-item="table-of-contents-item"][data-toc-level="2"] {
+  padding-inline-start: 31px;
+}
+
+/* One line per title, cut with "…": the full title is in the tooltip. */
+[data-layout-item="table-of-contents-item"] > span {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity 0.15s ease 0.12s;
+}
+
+/* The line of each title. The deeper the title, the shorter the line. */
+[data-layout-item="table-of-contents-item"]::before {
+  all: unset;
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 16px;
+  height: calc(2px / var(--nl-toc-squash));
+  translate: 0 -50%;
+  border-radius: 1px;
+  background: var(--nl-toc-tick);
+  transition:
+    opacity 0.15s ease 0.12s,
+    background-color 0.15s ease;
+}
+
+[data-layout-item="table-of-contents-item"][data-toc-level="1"]::before {
+  width: 11px;
+}
+
+[data-layout-item="table-of-contents-item"][data-toc-level="2"]::before {
+  width: 7px;
+}
+
+[data-layout-item="table-of-contents-item"][aria-current]:not([aria-current="false"])::before {
+  background: var(--nl-nav-text);
+}
+
+/* Only the strip of lines opens the list: the rest of the column lets the
+   pointer through to the page. */
+[data-layout-item="table-of-contents-item"]::after {
+  all: unset;
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 40px;
+  pointer-events: auto;
+}
+
+/* Open: on hover, or when the keyboard reaches a title. */
+[data-layout-item="right-rail"]:is(:hover, :has(:focus-visible)) > nav {
+  transform: none;
+  border-color: var(--nl-nav-border);
+  background: var(--nl-nav-surface);
+  box-shadow: var(--nl-nav-shadow);
+  backdrop-filter: blur(40px);
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+[data-layout-item="right-rail"]:is(:hover, :has(:focus-visible)) > nav > p {
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+[data-layout-item="right-rail"]:is(:hover, :has(:focus-visible)) [data-component-item="scroll-area-viewport"] {
+  overflow: auto;
+}
+
+[data-layout-item="right-rail"]:is(:hover, :has(:focus-visible)) [data-layout-item="table-of-contents-item"] {
+  padding-inline-end: 7px;
+  pointer-events: auto;
+}
+
+[data-layout-item="right-rail"]:is(:hover, :has(:focus-visible)) [data-layout-item="table-of-contents-item"] > span {
+  opacity: 1;
+  transition-delay: 0.05s;
+}
+
+[data-layout-item="right-rail"]:is(:hover, :has(:focus-visible)) [data-layout-item="table-of-contents-item"]::before {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+[data-layout-item="right-rail"]:is(:hover, :has(:focus-visible)) [data-layout-item="table-of-contents-item"][aria-current]:not([aria-current="false"]) {
+  background: var(--nl-nav-row-hover);
+  color: var(--nl-nav-text);
+}
+
+@media (hover: hover) {
+  [data-layout-item="table-of-contents-item"]:hover {
+    background: var(--nl-nav-row-hover);
+    color: var(--nl-nav-text);
+  }
+}
+
+/* ==========================================================================
+   Endpoint pages: the request and response examples (Noam 22/12).
+   Mintlify writes them twice: in the page, under the endpoint's path, and
+   in a right column that takes over from 82.75rem. Here they stay in the
+   page at every width (Noam 22/12: better than two columns), as our code
+   blocks, plus what only these have: a language menu, and tabs for the
+   response codes.
+   ========================================================================== */
+
+[data-layout-item="right-rail"][data-rail="examples"] {
+  display: none;
+}
+
+article.folium > div:has(> [data-component-item="api-examples"]) {
+  display: flex;
+}
+
+/* An example written by hand (<RequestExample>) also stays where it stands in
+   the page: the copy above is enough. */
+article.folium > div:has(> [data-component-item="api-examples"]) + section[data-layout-item="request-example"] {
+  display: none;
+}
+
+[data-component-item="api-examples"] {
+  gap: 16px;
+}
+
+/* The language menu, a square of the copy button's height and wash, just
+   before it: 28px of button, 6px of gap, less the 8px the button already
+   takes from the block's 16px padding. */
+[data-component-item="api-examples"] [data-component-item="code-block-header"]:has([data-component-item="code-block-language-select"]) {
+  padding-inline-end: 26px;
+}
+
+[data-component-item="api-examples"] [data-component-item="code-block-language-select"] {
+  height: 28px;
+  margin-block: -4px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--nl-ds-neutral-1000) 6%, transparent);
+}
+
+[data-component-item="api-examples"] [data-component-item="code-block-language-select"]::after {
+  display: none;
+}
+
+@media (hover: hover) {
+  [data-component-item="api-examples"] [data-component-item="code-block-language-select"]:hover {
+    background-color: color-mix(in srgb, var(--nl-ds-neutral-1000) 10%, transparent);
+  }
+}
+
+/* The response codes as our tabs (piste A), at the code title's 13px: grey,
+   the chosen one in the text colour, its line on a hairline 6px under the
+   row. The first code starts flush with the code. */
+[data-component-item="api-examples"] [data-component-item="code-block-header"]:has([data-component-item="code-block-tabs"]) {
+  --tabs-list-gap: 4px;
+  --tabs-tab-height: 28px;
+  --tabs-tab-padding-x: 4px;
+  --tabs-tab-color: var(--nl-ds-neutral-600);
+  --tabs-indicator-bg: var(--nl-ds-neutral-1000);
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--nl-ds-neutral-400);
+}
+
+[data-component-item="api-examples"] [data-component-item="tabs-scroll-area"] {
+  margin: -4px 0 -1px -8px;
+  padding: 0;
+}
+
+[data-component-item="api-examples"] [data-component-item="code-block-tabs"] {
+  padding-bottom: 6px;
+}
+
+[data-component-item="api-examples"] [data-component-item="code-block-tab"] {
+  height: 28px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+/* ==========================================================================
+   Endpoint pages: the fields, as a table (piste A, Noam 22/12).
+   Mintlify stacks a field's name, type and description, 24px above and
+   below each. Here each field is a row of the docs' tables (see "Tables,
+   gridded"): name, type, description, with the same lines, radius, header
+   and 6/8 padding. An object's own fields open under its row in a rounded
+   block, as a list, from a chevron before its name (piste C3), down to 7
+   levels on Create Voice Pearl. The markup is Mintlify's: a list (div) of
+   api-field, each a field-header, a field-body, field-children.
+   ========================================================================== */
+
+[data-component-item="api-fields"] {
+  --nl-field-name: 192px;
+  --nl-field-stop: "";
+  --nl-field-type: 192px; /* "integer<int32> | null" on one line */
+  --nl-field-line: color-mix(in srgb, var(--nl-ds-neutral-1000) 6%, transparent);
+  gap: 48px;
+}
+
+/* The sections' titles (Authorizations, Body, Response) are the page's h2. */
+[data-component-item="api-fields"] > section > div > h4 {
+  font-family: "Familjen Grotesk", var(--font-family-headings, sans-serif);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+/* Mintlify writes 14px on what follows a title: the page's size, as the
+   docs' tables. */
+[data-component-item="api-fields"] div[class*="text-14-regular"] {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+[data-component-item="api-fields"] div[class*="text-14-regular"]:has(> div > [data-component-item="api-field"]) {
+  gap: 12px;
+}
+
+[data-component-item="api-fields"] div:has(> [data-component-item="api-field"]) {
+  overflow: clip;
+  border: 1px solid var(--nl-field-line);
+  border-radius: 8px;
+}
+
+/* On a page where a field opens, the first column grows by a tab stop, to
+   give the names back the room the chevron takes: in all the page's tables,
+   so their columns line up. */
+[data-component-item="api-fields"]:has([data-component-item="field-children"]) {
+  --nl-field-name: 216px;
+  --nl-field-stop: "\9";
+}
+
+/* A field, on its own: the name and its pills on a line, the description
+   under them. This is an object's field, and any field on a phone. */
+[data-component-item="api-fields"] [data-component-item="api-field"] {
+  --nl-field-gutter: 0px;
+  --nl-field-top: 8px;
+  --nl-field-side: 8px;
+  position: relative;
+  display: block;
+  padding: var(--nl-field-top) var(--nl-field-side);
+  border-top: 1px solid var(--nl-field-line);
+}
+
+[data-component-item="field-children"] [data-component-item="api-field"] {
+  --nl-field-top: 10px;
+  --nl-field-side: 0px;
+}
+
+/* Only the name of a field that opens leaves room for the chevron, 20px and
+   6px after it: the others start at the edge (Noam). */
+[data-component-item="api-fields"] [data-component-item="api-field"]:has(> [data-component-item="field-children"]) {
+  --nl-field-gutter: 26px;
+}
+
+[data-component-item="api-fields"] [data-component-item="api-field"]:first-child {
+  border-top: 0;
+}
+
+[data-component-item="api-fields"] [data-component-item="field-header"] {
+  gap: 2px 8px;
+  padding-inline-start: var(--nl-field-gutter);
+  line-height: 25.6px;
+}
+
+[data-component-item="api-fields"] [data-component-item="field-name"] {
+  line-height: inherit;
+}
+
+/* "pearl.agentPersonality": the block is inside pearl's row already. */
+[data-component-item="api-fields"] [data-component-item="field-name"] button > span {
+  display: none;
+}
+
+/* The type, in the platform's pill (ds-pill: 13px, 20px tall, 5px at the
+   sides, radius 6, the tone at 15%): grey, and red for "required" (Noam).
+   The default too, which Mintlify writes after the description, in a box of
+   its own without a name: the only such child of a field. */
+[data-component-item="api-fields"] [data-component-item="api-field"] > :is([data-component-item="field-header"], div:not([data-component-item])) > [data-component-item="badge"] {
+  max-width: 100%;
+  padding: 0 5px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  white-space: normal;
+}
+
+[data-component-item="api-fields"] [data-component-item="api-field"] > :is([data-component-item="field-header"], div:not([data-component-item])) > [data-component-item="badge"] > [data-component-item="badge-label"] {
+  max-width: none;
+  padding: 0;
+  overflow: visible;
+  white-space: normal;
+}
+
+[data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="badge"][class*="destructive"] {
+  background-color: color-mix(in srgb, var(--nl-danger) 15%, transparent);
+  color: var(--nl-danger-fg);
+}
+
+[data-component-item="api-fields"] [data-component-item="field-body"] {
+  padding-top: 2px;
+}
+
+[data-component-item="api-fields"] [data-component-item="api-field"] > div:not([data-component-item]) {
+  padding-top: 16px;
+}
+
+[data-component-item="api-fields"] [data-component-item="api-field"] > [data-component-item="field-header"] + div:not([data-component-item]) {
+  padding-top: 4px;
+}
+
+/* A list of values ("1 - Trident"), each written as its own paragraph. */
+[data-component-item="api-fields"] [data-component-item="field-body"] p:has(> code:only-child) + p:has(> code:only-child) {
+  margin-top: 4px;
+}
+
+/* What opens an object's fields. Mintlify writes a line under the field,
+   "Show 4 children": only its chevron shows, before the name, and the words
+   stay for screen readers. It is placed on the field itself, so the box
+   around it, empty until it opens, must not hold it. The chevron sits in a
+   square the size of the type's pill (20px, radius 6), centered on the
+   name's 25.6px line. */
+[data-component-item="api-fields"] [data-component-item="field-children"] {
+  position: static;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  cursor: auto;
+}
+
+[data-component-item="api-fields"] [data-component-item="field-children-trigger"] {
+  position: absolute;
+  top: calc(var(--nl-field-top) + 2.8px);
+  inset-inline-start: var(--nl-field-side);
+  width: 20px;
+  height: 20px;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--nl-ds-neutral-1000) 9%, transparent);
+  color: var(--nl-ds-neutral-900);
+  font-size: 0;
+}
+
+/* The whole row opens (js/field-row-toggle.js): the square answers wherever
+   the pointer is on it. Not on the block below, which has its own rows. */
+[data-component-item="api-fields"] [data-component-item="api-field"]:has(> [data-component-item="field-children"]) {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  [data-component-item="api-fields"] [data-component-item="api-field"]:has(> :is([data-component-item="field-header"], [data-component-item="field-body"]):hover) > [data-component-item="field-children"] > [data-component-item="field-children-trigger"],
+  [data-component-item="api-fields"] [data-component-item="field-children-trigger"]:hover {
+    background: color-mix(in srgb, var(--nl-ds-neutral-1000) 18%, transparent);
+    color: var(--nl-ds-neutral-1000);
+  }
+}
+
+[data-component-item="api-fields"] [data-component-item="field-children-trigger"]:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--nl-ds-neutral-1000) 45%, transparent);
+  outline-offset: -2px;
+}
+
+[data-component-item="api-fields"] [data-component-item="field-children-trigger"] [data-component-item="collapsible-icon"] {
+  color: inherit;
+}
+
+/* The block: no frame, a shade off what it sits on. Two shades take turns,
+   so each level stands out from the one around it and the fifth is no
+   lighter than the first. */
+[data-component-item="api-fields"] [data-component-item="field-children-panel"] > div {
+  padding: 8px 0 0;
+}
+
+[data-component-item="api-fields"] [data-component-item="field-children-panel"] div:has(> [data-component-item="api-field"]) {
+  padding: 0 14px;
+  border: 0;
+  background: var(--nl-field-block);
+}
+
+[data-component-item="field-children"] {
+  --nl-field-shade-1: var(--nl-ds-neutral-100);
+  --nl-field-shade-2: color-mix(in srgb, var(--nl-ds-neutral-1000) 4%, var(--nl-ds-neutral-100));
+  --nl-field-block: var(--nl-field-shade-1);
+
+  & & {
+    --nl-field-block: var(--nl-field-shade-2);
+  }
+
+  & & & {
+    --nl-field-block: var(--nl-field-shade-1);
+  }
+
+  & & & & {
+    --nl-field-block: var(--nl-field-shade-2);
+  }
+
+  & & & & & {
+    --nl-field-block: var(--nl-field-shade-1);
+  }
+
+  & & & & & & {
+    --nl-field-block: var(--nl-field-shade-2);
+  }
+}
+
+/* Inline code has the page's shade of grey: here it follows the block's. */
+[data-component-item="api-fields"] [data-component-item="field-children"] [data-component-item="field-body"] code {
+  background: color-mix(in srgb, var(--nl-ds-neutral-1000) 7%, transparent);
+}
+
+/* The table: from 40rem three columns fit, for the fields that are not
+   inside an object. */
+@media (width >= 40rem) {
+  /* The header row, one piece of text: its three names are set apart by
+     tabs, whose 24px stops fall on the columns (192 is the 8th, 384 the
+     16th). A first column of 216px takes one tab more, --nl-field-stop. */
+  [data-component-item="api-fields"] div:has(> [data-component-item="api-field"]):not([data-component-item="field-children"] *)::before {
+    content: "Field" var(--nl-field-stop) "\9\9\9\9\9\9\9Type\9\9\9\9\9\9\9 Description";
+    padding: 6px 8px;
+    background:
+      linear-gradient(var(--nl-field-line), var(--nl-field-line)) var(--nl-field-name) 0 / 1px 100% no-repeat,
+      linear-gradient(var(--nl-field-line), var(--nl-field-line)) calc(var(--nl-field-name) + var(--nl-field-type) - 1px) 0 / 1px 100% no-repeat,
+      color-mix(in srgb, var(--nl-ds-neutral-1000) 2%, transparent);
+    color: var(--nl-ds-neutral-600);
+    white-space: pre;
+    tab-size: 24px;
+  }
+
+  [data-component-item="api-fields"] [data-component-item="api-field"]:not([data-component-item="field-children"] *) {
+    --nl-field-top: 6px;
+    display: grid;
+    grid-template-columns: calc(var(--nl-field-name) + var(--nl-field-type)) minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+    border-top: 1px solid var(--nl-field-line);
+  }
+
+  /* Name and type, with the two lines between the columns. */
+  [data-component-item="api-fields"] [data-component-item="field-header"]:not([data-component-item="field-children"] *) {
+    display: grid;
+    grid-template-columns: var(--nl-field-name) minmax(0, 1fr);
+    align-content: start;
+    gap: 0;
+    padding: 0;
+    border-inline-end: 1px solid var(--nl-field-line);
+    background: linear-gradient(var(--nl-field-line), var(--nl-field-line)) var(--nl-field-name) 0 / 1px 100% no-repeat;
+  }
+
+  [data-component-item="api-fields"] [data-component-item="field-name"]:not([data-component-item="field-children"] *) {
+    grid-area: 1 / 1;
+    padding: 6px 8px;
+    padding-inline-start: calc(8px + var(--nl-field-gutter));
+  }
+
+  /* 8.8px above and below centers a pill on the name's line (6 + 25.6 + 6). */
+  [data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="badge"]:not([data-component-item="field-children"] *) {
+    grid-column: 2;
+    justify-self: start;
+    max-width: calc(100% - 12px);
+    margin: 8.8px 4px 8.8px 8px;
+  }
+
+  [data-component-item="api-fields"] [data-component-item="field-name"] + [data-component-item="badge"]:not([data-component-item="field-children"] *) {
+    grid-row: 1;
+  }
+
+  /* What else a field says, on a second line: "required" under the name,
+     where the token goes ("header") or a default under the type. */
+  [data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="badge"] ~ [data-component-item="badge"]:not([data-component-item="field-children"] *) {
+    grid-row: 2;
+    margin-top: -4.8px;
+  }
+
+  [data-component-item="api-fields"] [data-component-item="field-header"] > [data-component-item="badge"][class*="destructive"]:not([data-component-item="field-children"] *) {
+    grid-area: 2 / 1;
+    margin-inline-start: calc(8px + var(--nl-field-gutter));
+  }
+
+  [data-component-item="api-fields"] [data-component-item="field-body"]:not([data-component-item="field-children"] *) {
+    padding: 6px 8px;
+  }
+
+  /* The default, under the description and in its column (Noam 22/12: it sat
+     below the row, across the columns). The name and type run down to it, so
+     the lines between the columns do too. */
+  [data-component-item="api-fields"] [data-component-item="api-field"]:has(> div:not([data-component-item])):not([data-component-item="field-children"] *) > [data-component-item="field-header"] {
+    grid-row: 1 / span 2;
+  }
+
+  [data-component-item="api-fields"] [data-component-item="api-field"]:not([data-component-item="field-children"] *) > div:not([data-component-item]) {
+    grid-column: 2;
+    align-self: start;
+    padding: 10px 8px 8.8px; /* 16px under the text, as between its paragraphs */
+  }
+
+  [data-component-item="api-fields"] [data-component-item="api-field"]:not([data-component-item="field-children"] *) > [data-component-item="field-header"] + div:not([data-component-item]) {
+    padding-top: 8.8px;
+  }
+
+  /* A row that opens lights up under the pointer. */
+  @media (hover: hover) {
+    [data-component-item="api-fields"] [data-component-item="api-field"]:has(> [data-component-item="field-children"]):has(> :is([data-component-item="field-header"], [data-component-item="field-body"]):hover):not([data-component-item="field-children"] *) > :is([data-component-item="field-header"], [data-component-item="field-body"]) {
+      background-color: color-mix(in srgb, var(--nl-ds-neutral-1000) 3%, transparent);
+    }
+  }
+
+  [data-component-item="api-fields"] [data-component-item="field-children"]:not([data-component-item="field-children"] *) {
+    grid-column: 1 / -1;
+  }
+
+  [data-component-item="api-fields"] [data-component-item="field-children"]:not([data-component-item="field-children"] *) > [data-component-item="field-children-panel"] > div {
+    padding: 8px;
+  }
+}
+
+/* ==========================================================================
+   The previous and next pages (piste C, Noam 22/12).
+   Mintlify writes two grey links under the page, the second one starting
+   with "Next". Here: one bar cut in two, with the line, the radius, the text
+   size and the hover of our tables. The arrows say which is which: "Next"
+   stays for screen readers, as "Previous" already does.
+   ========================================================================== */
+
+[data-layout-item="pagination"] {
+  --nl-pagination-line: color-mix(in srgb, var(--nl-ds-neutral-1000) 6%, transparent);
+  gap: 0;
+  overflow: clip;
+  border: 1px solid var(--nl-pagination-line);
+  border-radius: 8px;
+}
+
+/* The first page has an empty box where the previous one would be: its next
+   page takes the whole bar. */
+[data-layout-item="pagination"] > span:empty {
+  display: none;
+}
+
+[data-layout-item="pagination"] > a {
+  height: auto;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 0;
+  color: var(--nl-ds-neutral-1000);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  transition: background-color 0.15s ease;
+}
+
+[data-layout-item="pagination"] > a + a {
+  border-inline-start: 1px solid var(--nl-pagination-line);
+}
+
+[data-layout-item="pagination"] > a:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--nl-ds-neutral-1000) 45%, transparent);
+  outline-offset: -2px;
+  border-radius: 7px;
+  box-shadow: none;
+}
+
+[data-layout-item="pagination"] > a > svg {
+  color: var(--nl-ds-neutral-600);
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+[data-layout-item="pagination-next"] [data-layout-item="pagination-label"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  [data-layout-item="pagination"] > a:hover {
+    background: color-mix(in srgb, var(--nl-ds-neutral-1000) 3%, transparent);
+    color: var(--nl-ds-neutral-1000);
+  }
+
+  [data-layout-item="pagination"] > a:hover > svg {
+    color: var(--nl-ds-neutral-1000);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-layout-item="pagination-previous"]:hover > svg {
+    transform: translateX(-3px);
+  }
+
+  [data-layout-item="pagination-next"]:hover > svg {
+    transform: translateX(3px);
+  }
+}
+
+/* On a phone half a bar cuts most names: one above the other. */
+@media (width < 40rem) {
+  [data-layout-item="pagination"] {
+    flex-direction: column;
+  }
+
+  [data-layout-item="pagination"] > a {
+    flex: none;
+  }
+
+  [data-layout-item="pagination"] > a + a {
+    border-inline-start: 0;
+    border-top: 1px solid var(--nl-pagination-line);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Welcome hero (snippets/docs-hero.jsx, Noam 21/12)                  */
+/* ------------------------------------------------------------------ */
+
+/* The website's entrance (d_website: index.css, nl-entree): each word rises a
+   little out of a blur. `backwards`, not `both`: the word keeps no filter once
+   in, so it does not stay on a layer of its own. */
+@keyframes nl-entree {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+.nl-hero .nl-mot {
+  display: inline-block;
+  animation: nl-entree 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+/* The hero replaces the page's own title and description, which stay in the
+   page for search engines and the tab. Copy page stays where it is. */
+[data-layout-item="article"]:has(.nl-hero) :is([data-layout-item="page-title"], [data-layout-item="page-description"]) {
+  display: none;
+}
+
+/* The whole width of the content area (Noam 21/12), from the menu to the
+   window's right edge, the title in the middle; the particles fill it and
+   fade out at its edges, so the hero has no frame and opens on the page.
+   The content area is made the hero's container, so 100cqw is its width;
+   the article is centred in it, so the hero goes out by the same amount on
+   each side. */
+[data-layout-item="content"]:has(.nl-hero) {
+  container-type: inline-size;
+}
+
+.nl-hero {
+  position: relative;
+  display: flex;
+  width: 100cqw;
+  max-width: none;
+  min-height: 360px;
+  margin-inline: calc((100% - 100cqw) / 2);
+  margin-bottom: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+/* And from the top of the window (Noam 21/12): on a wide screen the page
+   opens 144px down (the 96px above the titles, then 48px under the header,
+   empty here since the title is hidden). This page drops both, and the hero
+   grows by about as much, so the title stays near where it was. Copy page
+   floats over it, top right. */
+@media (width >= 63.875rem) {
+  article.folium:has(> .nl-hero) {
+    padding-top: 0;
+  }
+
+  article.folium:has(> .nl-hero) > [data-layout-item="page-header"] {
+    margin-bottom: 0;
+  }
+
+  .nl-hero {
+    min-height: 480px;
+    margin-top: 0;
+  }
+}
+
+.nl-hero-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  mask-image:
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(to bottom, #000, #000 72%, transparent);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+
+.nl-hero-field[data-awake] {
+  opacity: 1;
+}
+
+.nl-hero-field canvas {
+  display: block;
+}
+
+/* The website's product title (pearl-text-hero.ds.scss, .pt-hero-title),
+   at its size (Noam 21/12): 6.6% of the hero's width, between 26 and 64px.
+   The site's hero is the whole window, so its vw; here the hero is the
+   content area, its container, so cqw. */
+.nl-hero-title {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--nl-ds-neutral-1000);
+  font-family: "Familjen Grotesk", var(--font-family-headings, sans-serif);
+  font-size: clamp(26px, 6.6cqw, 64px);
+  font-weight: 500 !important;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.nl-hero-line {
+  display: block;
+}
+
+/* The slot (d_website: .pt-fente): a frame, no fill, a blur behind it so the
+   dots soften there instead of being cut. Its width is the word's, set in
+   pixels by the snippet; `content-box` so the frame and its air come on top.
+   The box is faster (0.34s) than the word (0.45s), and the word coming in
+   waits 0.12s, so the text never runs out of its frame.
+   The same air on every side of the capitals, 0.22em (Noam 21/12: less
+   padding, the text sat low). The word stays on the title's baseline, so
+   it is the frame that moves around it: with the site's even padding,
+   Familjen's tall ascent (1.03em, against a 0.65em cap height and a
+   0.22em descent) left 24px over the capitals and 10px under the baseline
+   at 64px. A line box of 0.8em, and paddings worked out from those three
+   metrics, put the frame 0.22em from the cap line and from the baseline.
+   If the title's font changes, measure them again. */
+.nl-hero-slot {
+  position: relative;
+  display: inline-block;
+  box-sizing: content-box;
+  padding: calc(0.064em - 1px) calc(0.22em - 1px) calc(0.226em - 1px);
+  line-height: 0.8em;
+  border: 1px solid var(--nl-ds-neutral-300);
+  border-radius: 0.26em;
+  text-align: left;
+  vertical-align: baseline;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  animation: nl-entree 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transition: width 0.34s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Its height: the words are all absolute. */
+.nl-hero-slot::before {
+  content: "\200b";
+}
+
+.nl-hero-slot-word {
+  position: absolute;
+  top: calc(0.064em - 1px);
+  left: calc(0.22em - 1px);
+  display: flex;
+  width: max-content;
+  align-items: center;
+  white-space: nowrap;
+  opacity: 0;
+  filter: blur(7px);
+  transform: translateY(0.2em);
+  transition:
+    opacity 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.nl-hero-slot-word[data-active] {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+  transition-delay: 0.12s;
+}
+
+/* The mark is 1.11 times the cap height of Familjen (0.65em): 0.72em.
+   Centred on the capitals, not on the line: the line's middle is 0.08em of
+   the title above them (0.113em of the mark's own size). */
+.nl-hero-slot-mark {
+  position: relative;
+  top: 0.113em;
+  display: inline-grid;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.3em;
+  place-items: center;
+  font-size: 0.72em;
+}
+
+.nl-hero-slot-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* A disc gives the DS glyphs the silhouette of the two brand logos. */
+.nl-hero-slot-glyph {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--nl-ds-neutral-400);
+  font-size: 0.62em;
+}
+
+html:not(.dark) .nl-hero-slot-glyph {
+  background: var(--nl-ds-neutral-200);
+}
+
+.nl-hero-slot-glyph > span {
+  width: 1em;
+  height: 1em;
+  background: var(--nl-ds-neutral-1000);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nl-hero :is(.nl-mot, .nl-hero-slot) {
+    animation: none;
+  }
+
+  .nl-hero-field {
+    transition: none;
+  }
+}

@@ -1,7 +1,7 @@
 ---
 title: Inbound Calls
-description: 'Configure your Pearl to handle incoming calls, from recording and transcripts to the holding line and webhooks.'
-icon: "phone"
+description: "Configure how your Pearl answers incoming calls: the phone number, call recording, masking of sensitive info, the message callers hear on hold, and webhooks."
+icon: "/icons/hugeicons/call-02.svg"
 iconType: "light"
 ---
 
@@ -29,8 +29,6 @@ iconType: "light"
   </Frame>
 </div>
 
----
-
 ## Setting Up Inbound Calls
 
 Once you have created a Pearl, you can enable it to receive inbound calls. Inbound settings are configured inside your Pearl, under **Inbound Settings**, giving callers a dynamic and responsive experience driven by your conversational flow.
@@ -41,11 +39,9 @@ Once you have created a Pearl, you can enable it to receive inbound calls. Inbou
 Inbound calls let your Pearl handle incoming calls, engaging with callers immediately and effectively using the conversational flow you defined.
 </Info>
 
----
-
 ## Attach a Phone Number
 
-To receive calls, your Pearl needs a phone number. Numbers are purchased and connected from **Settings → Phone Numbers** (or with **Buy or connect a number** in your Pearl's settings, see below).
+To receive phone calls, your Pearl needs a phone number. If people only talk to it inside your own app, through the [Realtime API](/pages/realtime/overview), you can go live without one: see [Go live without a phone number](#go-live-without-a-phone-number). Numbers are purchased and connected from **Settings → Phone Numbers** (or with **Buy or connect a number** in your Pearl's settings, see below).
 
 Click your **profile** at the bottom-left corner of the sidebar, then click **Settings**.
 
@@ -158,7 +154,13 @@ Once you have a number, attach it to your Pearl: on the Pearl's page, click **Se
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/choose-campaign-phone.png" alt="Choosing the phone number in the Pearl's Settings" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/choose-campaign-phone.png" alt="Choosing the phone number in the Pearl's Settings" className="rounded-[14px]" /></Frame></div>
 
----
+### Go live without a phone number
+
+In the same menu, the last section, **API**, holds one entry: **Stream**. Pick it to put your Pearl live for [Realtime API](/pages/realtime/overview) calls only, started from your own app. Nobody can reach it by phone.
+
+- Several Pearls can be on **Stream** at the same time, unlike a phone number.
+- A Pearl with a phone number takes Realtime API calls too: you don't need **Stream** for that.
+- You can move from **Stream** to a phone number, and back, at any time from the same menu.
 
 ## Inbound Settings
 
@@ -189,8 +191,6 @@ Call recording laws vary by region and often require informing or getting consen
 See the [Transfer Call Node](/pages/transfer_call) to learn how call transfers work.
 </Note>
 
----
-
 ### Mask Sensitive Info
 
 Replace personal details with `****` in everything that is kept after the call. **Off** keeps the transcript as-is; **On** masks it and opens the masking settings below.
@@ -210,8 +210,6 @@ Replace personal details with `****` in everything that is kept after the call. 
 With **Auto** detection, if a customer says *"My credit card number is 1234-5678-9012-3456"*, the transcript stores it as *"My credit card number is \*\*\*\*"*, so you can review interactions safely without exposing sensitive data.
 </Info>
 
----
-
 ### Hold Message
 
 Played once to callers when they are put on hold, typically when all agents are busy and the caller enters the holding line. Required, English only, max **300 characters**.
@@ -227,16 +225,12 @@ Example: *"Thanks for calling! One moment while I connect you to our team."*
 If your Pearl experiences high call volumes, callers are not turned away. They enter the holding line and hear your hold message and sound until an agent becomes available (the holding line takes up to 1,000 callers per Pearl). A caller can wait up to **4 hours**: they stay in line until an agent is free or they hang up.
 </Note>
 
----
-
 ### Estimated Wait Time
 
 When **On** (default **Off**), callers who have been waiting more than a few seconds hear their position in the queue and an estimated wait time (*"You are in position 2, it will take about 3 minutes"*), then the hold sound resumes. Setting expectations this way helps reduce hang-ups during busy periods.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/inbound-estimated-wait-time.png" alt="Estimated Wait Time set to Off" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/inbound-estimated-wait-time.png" alt="Estimated Wait Time set to Off" className="rounded-[14px]" /></Frame></div>
-
----
 
 ### Max Call Duration
 
@@ -245,16 +239,12 @@ How long a call can last at most, in **minutes** (1 to 120, default **30**). Whe
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/inbound-max-call-duration.png" alt="Max Call Duration set to 30 minutes" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/inbound-max-call-duration.png" alt="Max Call Duration set to 30 minutes" className="rounded-[14px]" /></Frame></div>
 
----
-
 ### Hold Sound
 
 The music that loops while callers wait in the holding line (required). Select one of the built-in tracks, or choose **Upload** to add your own `.mp3` file (we recommend tracks of up to **3 minutes**). Use the play button next to the field to listen to it.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/inbound-hold-sound.png" alt="The Hold Sound list, with Upload and the built-in tracks" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/inbound-hold-sound.png" alt="The Hold Sound list, with Upload and the built-in tracks" className="rounded-[14px]" /></Frame></div>
-
----
 
 ### Call Ambience
 
@@ -268,8 +258,6 @@ Pick an ambience from the list: the play icon next to an ambience lets you hear 
 <Note>
 Don't confuse this with **Hold Sound**: Call Ambience plays quietly behind Pearl's voice during the call, while Hold Sound only plays while a caller is waiting in the holding line.
 </Note>
-
----
 
 ### Webhooks
 
@@ -286,20 +274,18 @@ Send call lifecycle events to an external endpoint. Turn **Webhooks** **On** (de
 If your endpoint is behind a firewall, allow the NLPearl IP addresses listed in [IP Whitelisting](/pages/ip_whitelist).
 </Note>
 
-<Tip>
+<Check>
 Use Webhooks only if external tools need event notifications. For actual automations, rely on **Post-Call Actions** tied to how the call ended.
-</Tip>
+</Check>
 
 <Card
   title="Webhooks"
-  icon="webhook"
+  icon="/icons/hugeicons/webhook.svg"
   iconType="light"
   href="/pages/webhooks"
 >
   Learn how to configure webhooks, authenticate requests, and handle the events NLPearl sends.
 </Card>
-
----
 
 ## Project-Level Settings
 
@@ -317,14 +303,12 @@ Sets how many **simultaneous agents** handle this Pearl's incoming calls, i.e. h
 
 <Card
   title="Agents"
-  icon="users"
+  icon="/icons/hugeicons/user-group.svg"
   iconType="light"
   href="/pages/agents"
 >
   Learn how to manage the agents assigned to your inbound and outbound activities.
 </Card>
-
----
 
 ### Call Retention
 
@@ -332,8 +316,6 @@ Click the **Call Retention** value to open the **Call retention** window. Set th
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/inbound-call-retention.png" alt="The Call retention window" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/inbound-call-retention.png" alt="The Call retention window" className="rounded-[14px]" /></Frame></div>
-
----
 
 <Info>
 ### Monitoring and Adjusting Your Inbound Calls

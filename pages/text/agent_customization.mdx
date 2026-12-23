@@ -1,6 +1,7 @@
 ---
 title: "Pearl Settings"
-icon: "user-gear"
+description: "Set your chat Pearl's identity and behavior: its name and voices, the model it runs on, whether it takes voice calls, its personality, and the timezone it works in."
+icon: "/icons/hugeicons/user-settings-01.svg"
 iconType: "light"
 ---
 
@@ -30,8 +31,6 @@ iconType: "light"
 
 In the **Pearl Settings** tab of your Pearl's editor, you can customize your chat agent's identity and behavior by setting its **name** and **voices**, **Pearl Model**, **voice calls**, **personality**, and **timezone**.
 
----
-
 <a id="agent-name"></a>
 
 ## Agent Names, Languages & Voices
@@ -43,8 +42,6 @@ Set your Pearl's name (e.g., *Joe*, *Victoria*) and a voice for each language. E
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/text-agent-customization-name.png" alt="Agent Names, Languages & Voices in the Pearl Settings tab of a text Pearl" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/text-agent-customization-name.png" alt="Agent Names, Languages & Voices in the Pearl Settings tab of a text Pearl" className="rounded-[14px]" /></Frame></div>
-
----
 
 ## Pearl Model
 
@@ -82,30 +79,29 @@ The **Pearl Model** defines the intelligence, speed, and cost profile of your ag
 Pearl Orchid and Pearl Swan are available only for chat agents. Voice models (Flame, Hydra, Arrow, Trident, Oyster) cannot be selected on a text Pearl, except as the **Voice Model** of its [voice calls](#voice-calls).
 </Note>
 
----
-
 ## Voice Calls
 
-**Voice Calls** lets your [web chat](/pages/text/channels/web) visitors continue the conversation as a voice call. It adds a call button to the widget: a visitor who presses it continues the same conversation by voice, and what was said comes back to the chat when the call ends. Off by default.
+**Voice Calls** lets the people who chat with your Pearl continue the conversation as a voice call, on the same flow. What was said comes back to the chat when the call ends. Off by default, it works on two channels:
+
+- **[Web](/pages/text/channels/web)**: the widget gets a call button, which visitors press to continue by voice.
+- **[WhatsApp](/pages/text/channels/whatsapp#voice-calls)**: your Pearl answers when a customer taps WhatsApp's own call icon. Your number needs a setup on Meta's side first.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/text-agent-customization-voice-calls.png" alt="Voice Calls set to On, with the Voice Model list" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/text-agent-customization-voice-calls.png" alt="Voice Calls set to On, with the Voice Model list" className="rounded-[14px]" /></Frame></div>
 
 | Setting | Description |
 |---|---|
-| **Voice Calls** | **On** adds the call button to your Web channel's widget. **Off** (default) hides it. |
+| **Voice Calls** | **On**: your Pearl takes voice calls, and your Web channel's widget shows the call button. **Off** (default): it only chats. |
 | **Voice Model** | The model your Pearl uses on a voice call: a voice model such as Pearl Flame (recommended, filled in when you turn Voice Calls on). In the chat, your Pearl keeps its **Pearl Model**. |
 
-- **Voices**: on a call, your Pearl speaks with the voices of [Agent Names, Languages & Voices](#agent-name). The call starts in the language of the chat, and the visitor can switch language during the call. Without a voice, the widget shows no call button.
+- **Voices**: on a call, your Pearl speaks with the voices of [Agent Names, Languages & Voices](#agent-name). The call starts in the language of the chat, and the person can switch language during the call. Without a voice, your Pearl takes no calls and the widget shows no call button.
 - **Agents**: a call uses one of your Pearl's agents until it ends.
 - **Billing**: a call is billed per minute, like a voice call, at the rate of its Voice Model.
 - **Recording, call length, and daily minutes** are set in the [Inbound Settings](/pages/text/inbound#voice-calls) tab: **Record Voice Calls**, **Max Call Duration**, and **Daily Voice Minutes**.
 
 <Note>
-Voice Calls work on the **Web** channel only. A call is part of its chat: the post-chat, the webhook, and your credits show one conversation.
+A call is part of its chat: the post-chat, the webhook, and your credits show one conversation. SMS, Telegram, and the other text channels have no voice calls.
 </Note>
-
----
 
 ## Personality
 
@@ -114,9 +110,9 @@ Your AI agent can take on a wide range of personalities, from natural and profes
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/text-agent-customization-personality.png" alt="The Personality list in Pearl Settings, with its search" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/text-agent-customization-personality.png" alt="The Personality list in Pearl Settings, with its search" className="rounded-[14px]" /></Frame></div>
 
-<Tip>
+<Check>
 **Create your own personality.** You're not limited to the predefined list. Type any description in the **Personality** field and select **Use "&lt;your text&gt;" as a custom personality** to define your own.
-</Tip>
+</Check>
 
 <Note>
 Choose wisely. Your agent's personality will shape how it behaves in every interaction. Personality is optional, only **Agent Name** and **Timezone** are required.
@@ -170,8 +166,6 @@ The personalities below are **examples** to give you a feel for the range availa
 | Borat Sagdiyev              | Naive, awkward, hilariously inappropriate.              |
 | Albert Einstein             | Brilliant, theoretical, with quirky logic.              |
 | Dorothy Gale                | Innocent, curious, with wonder in her tone.             |
-
----
 
 ## Timezone
 

@@ -1,6 +1,7 @@
 ---
 title: Variables
-icon: "square-root-variable"
+description: "Store the data collected during a conversation, use it in your conditions and messages, and fill it in advance from external data or from the SIP headers of a call."
+icon: "/icons/hugeicons/2nd-bracket.svg"
 iconType: "light"
 ---
 
@@ -28,8 +29,6 @@ iconType: "light"
   </Frame>
 </div>
 
----
-
 ## Introduction
 
 Variables are placeholders that hold data during a conversation. They hold information such as:
@@ -49,8 +48,6 @@ Variables are placeholders that hold data during a conversation. They hold infor
 - **Enhance Actions**: Use variables in actions like personalized emails, SMS, or API requests.
 </Check>
 
----
-
 ## Variable Manager Overview
 
 Variables are managed in the **Variables & credentials** dialog of the Pearl editor, shared by the whole Pearl. Its **Variables** section lists every variable with its **Name**, its **ID**, and its group; **Credentials** holds the keys your API requests sign in with (see [API node](/pages/api_action#credentials-authentication)).
@@ -62,10 +59,10 @@ Variables belong to one of four groups, each with its own colour in the editor:
 
 | Group | Description | Colour |
 | --- | --- | --- |
-| **Pre-call** | Data known before the conversation starts, such as customer information, set from a lead file, the API, or the call itself. | Blue |
-| **In-call** (Collected in-call) | Data Pearl collects during the conversation, based on what the customer says. | Green |
-| **Post-call** | Data produced once the conversation ends, such as the summary, the transcript, or the recording. | Yellow |
-| **Environment** | A fixed value of the Pearl version, such as an API base URL or an account ID, filled in everywhere before each call. | Teal |
+| **Pre-call** | Data known before the conversation starts, such as customer information, set from a lead file, the API, or the call itself. | <span className="nl-swatch" data-tone="blue" />Blue |
+| **In-call** (Collected in-call) | Data Pearl collects during the conversation, based on what the customer says. | <span className="nl-swatch" data-tone="green" />Green |
+| **Post-call** | Data produced once the conversation ends, such as the summary, the transcript, or the recording. | <span className="nl-swatch" data-tone="yellow" />Yellow |
+| **Environment** | A fixed value of the Pearl version, such as an API base URL or an account ID, filled in everywhere before each call. | <span className="nl-swatch" data-tone="teal" />Teal |
 
 <Warning>
 **Post-call variables** are predefined by the platform: they can't be created or modified, and they're available only in **Post-Call Actions**, to send structured data (summaries, recordings) to your tools after the conversation.
@@ -76,6 +73,7 @@ Some variables are **built in**: they're listed first with a lock, set by the pl
 | Group | Built-in variables |
 | --- | --- |
 | **Pre-call** | Agent Name, Agent Phone Number, Call ID, Email Address, First Name, Last Name, Local Phone Number, Phone Number |
+| **In-call** | Files, on text Pearls only (see [File variables](#file-variables)) |
 | **Post-call** | Call Time, Summary, Recording, Duration, Transcript, Indicator Tags, Sentiment Analysis |
 
 <Warning>
@@ -119,9 +117,9 @@ In the **Variables** section, click **Add variable**, then pick its group at the
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/variables-new.png" alt="Form of a new in-call variable with its type, name, ID and description" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/variables-new.png" alt="Form of a new in-call variable with its type, name, ID and description" className="rounded-[14px]" /></Frame></div>
 
-<Tip>
+<Check>
 **Display name vs ID**: the **Display name** is what you read and what Pearl says; the **ID** is the key the system uses everywhere else. When importing leads or calling the API, the column header or `callData` key must match the variable's **ID**, not its Display name.
-</Tip>
+</Check>
 
 **Variable Types**
 
@@ -134,6 +132,9 @@ In the **Variables** section, click **Add variable**, then pick its group at the
 | **Date** | a birth date |
 | **Time** | an appointment time |
 | **Date & Time** | a meeting slot |
+| **File** _(text Pearls only)_ | a photo, an ID scan, a signed PDF |
+
+A **File** variable is always an in-call variable, with no **Allowed values** and no **Reset every interaction**. See [File variables](#file-variables).
 </Step>
 
 <Step title="Set the options (optional)">
@@ -181,7 +182,7 @@ Before each call, the platform replaces the variable everywhere in the flow with
 Environment variables can't receive an API response and aren't part of lead files. When you paste a version from another Pearl, this Pearl keeps its own values.
 </Note>
 
-<Card icon="circle-info" iconType="light">
+<Card icon="/icons/hugeicons/information-circle.svg" iconType="light">
   **Find, edit, and delete variables**
 
   - **Search**: type a name or an ID in **Search variables**, or filter the list by group with **Type**.
@@ -191,8 +192,6 @@ Environment variables can't receive an API response and aren't part of lead file
   <div className="block dark:hidden"><Frame><img src="/images/light_mode/variables-delete.png" alt="Two variables ticked, with the Delete bar" className="rounded-[14px]" /></Frame></div>
   <div className="hidden dark:block"><Frame><img src="/images/dark_mode/variables-delete.png" alt="Two variables ticked, with the Delete bar" className="rounded-[14px]" /></Frame></div>
 </Card>
-
----
 
 ## Using Variables in Conversations
 
@@ -212,7 +211,28 @@ In an SMS node's **SMS Content**: `Hi {firstName}, your appointment on {preferre
 In a post-call email, combine call results with collected data: `Summary of your call with {firstName}: {post_call_summary}`.
 </Card>
 
----
+### File variables
+
+On a text Pearl, the images and documents a customer sends can be used in your actions: attached to an email, sent to your API, or linked in a message. There are two ways to point to them:
+
+- **Files** (`files`), a built-in variable: every file the customer sent in the conversation. You can use it, not edit it.
+- **Your own File variable**: one precise file, such as an ID card or a photo of the damage. Its **Description** tells Pearl which file it is. Turn on **Allow multiple entries** to hold several files.
+
+Pearl picks the file when it runs an action that uses the variable, among the files the customer sent. What the action gets depends on where you use it:
+
+| Where | What is sent |
+| --- | --- |
+| **Attachments** of an [Email node](/pages/email_action) | The file itself. |
+| Body of an [API node](/pages/api_action) | A download link, or a list of links for several files. |
+| Text of an email, an SMS, or a Slack message | A link to the file on the platform. Your teammate signs in to open it. |
+
+Good to know before you use one:
+
+- **The channel must take files**: turn on **Files** in the channel's [media settings](/pages/text/pearl_text#media-settings).
+- **Voice notes are not files**: they aren't in **Files**, and a File variable can't hold one.
+- **After the conversation**, a File variable left empty is filled from the files the customer really sent, before your post-call actions run. To send everything, use **Files**.
+- **In actions only**: a File variable can't receive an API response, be sent before the conversation, or be written in a script.
+- **Files live as long as their conversation**: deleting the conversation deletes its files, and their links stop working.
 
 ## Implementing Conditional Logic with Variables
 
@@ -227,8 +247,6 @@ A survey node with two transitions:
 - *"`{satisfactionScore}` is 4 or 5"* → a node thanking the customer.
 - *"`{satisfactionScore}` is 3 or less"* → a node asking how to improve.
 </Card>
-
----
 
 ## Populating Variables from External Data
 
@@ -267,18 +285,12 @@ In **Manually**, enter the **Phone number**, then a value for each variable, the
 A value sent for a variable, through a lead file or the API, can be up to **200 characters**.
 </Note>
 
----
-
-<span style={{ fontSize: '18px', fontWeight: 600 }}>
-  Adding Variables via API
-</span>
+### Adding Variables via API
 
 1. **Use the Add Lead API Endpoint**: `PUT /v1/Outbound/{outboundId}/Lead`.
 2. **Include Variables** in the `callData` field of your JSON payload.
 
-<Card title="Example Request">
-
-```http
+```http Example Request lines
 PUT /v1/Outbound/{outboundId}/Lead
 Content-Type: application/json
 Authorization: Bearer <token>
@@ -292,20 +304,13 @@ Authorization: Bearer <token>
   }
 }
 ```
-</Card>
 
----
-
-<span style={{ fontSize: '18px', fontWeight: 600 }}>
-  Sending Variables in Single On-Demand Calls
-</span>
+### Sending Variables in Single On-Demand Calls
 
 1. **Use the Make Call API Endpoint**: `POST /v1/Outbound/{outboundId}/Call`.
 2. **Include Variables** in the `callData` field of your JSON payload.
 
-<Card title="Example Request">
-
-```http
+```http Example Request lines
 POST /v1/Outbound/{outboundId}/Call
 Content-Type: application/json
 Authorization: Bearer <token>
@@ -318,9 +323,6 @@ Authorization: Bearer <token>
   }
 }
 ```
-</Card>
-
----
 
 ### Passing Data on Inbound Calls with Custom SIP Headers
 
@@ -357,21 +359,17 @@ If none of these gives an answer, Pearl's speech isn't adjusted for gender.
 This is automatic: you don't need to ask PearlVibe for it or mention gender in your prompt.
 </Note>
 
----
+## Best Practices
 
-<Note>
-Best Practices for Using Variables
+A few habits keep your variables easy to find, reliable to fill, and safe to handle, from the first draft of a flow to the calls it runs in production:
 
-- **Use Descriptive Names**: Clearly name variables for easy identification (e.g. `customerEmail`).
-- **Describe In-call Variables**: The **Description** is what tells Pearl what to collect and when.
-- **Define Variables Early**: Plan your variables before building the conversation flow.
-- **Avoid Unnecessary Variables**: Only create variables that are essential to your conversation.
-- **Test Thoroughly**: Run test calls to make sure variables are filled as intended.
-- **Handle Data Securely**: Be cautious with personal and sensitive information.
-- **Use Allowed Values and Codes**: When appropriate, define allowed values and codes for cleaner data.
-</Note>
-
----
+- **Use Descriptive Names:** clearly name variables for easy identification (e.g. `customerEmail`).
+- **Describe In-call Variables:** the **Description** is what tells Pearl what to collect and when.
+- **Define Variables Early:** plan your variables before building the conversation flow.
+- **Avoid Unnecessary Variables:** only create variables that are essential to your conversation.
+- **Test Thoroughly:** run test calls to make sure variables are filled as intended.
+- **Handle Data Securely:** be cautious with personal and sensitive information.
+- **Use Allowed Values and Codes:** when appropriate, define allowed values and codes for cleaner data.
 
 ## Examples
 
@@ -419,8 +417,6 @@ Best Practices for Using Variables
 3. **Follow-up**: a post-call email using the collected data, thanking them or addressing their concerns.
 </Card>
 
----
-
 ## Frequently Asked Questions (FAQ)
 
 <AccordionGroup>
@@ -453,8 +449,6 @@ Best Practices for Using Variables
   </Accordion>
 </AccordionGroup>
 
----
-
 ## Conclusion
 
 Variables make your conversations dynamic and personalized. With them, you can:
@@ -463,7 +457,5 @@ Variables make your conversations dynamic and personalized. With them, you can:
 - **Personalize Interactions**: Create tailored experiences for each customer.
 - **Control Conversation Flow**: Direct the conversation based on answers and data.
 - **Integrate External Data**: Bring in information from your systems, and send results back.
-
----
 
 For additional support, contact our support team at [support@nlpearl.ai](mailto:support@nlpearl.ai).

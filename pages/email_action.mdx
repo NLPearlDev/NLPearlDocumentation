@@ -1,6 +1,7 @@
 ---
 title: "Email Node"
-icon: "envelope"
+description: "Send an email from your Pearl, like a confirmation, a quote, or a recap of the conversation, as soon as it reaches the node or once the conversation ends."
+icon: "/icons/hugeicons/mail-01.svg"
 iconType: "light"
 ---
 
@@ -95,6 +96,23 @@ The **Email** node sends an email from your Pearl: a confirmation, a quote, a re
         <img src="/images/dark_mode/email-content.png" alt="Subject and content of an Email node with the list of variables open" className="rounded-[14px]" />
       </Frame>
     </div>
+  </Step>
+  <Step title="Attach the customer's files (text Pearls only)">
+    In **Attachments**, pick the files to send with the email: **Files** for everything the customer sent, or one of your own [File variables](/pages/variables#file-variables) for a precise file.
+
+    <div className="block dark:hidden">
+      <Frame>
+        <img src="/images/light_mode/email-attachments.png" alt="Attachments list of an Email node, with Files and a File variable" className="rounded-[14px]" />
+      </Frame>
+    </div>
+    <div className="hidden dark:block">
+      <Frame>
+        <img src="/images/dark_mode/email-attachments.png" alt="Attachments list of an Email node, with Files and a File variable" className="rounded-[14px]" />
+      </Frame>
+    </div>
+
+    - An email carries up to **10 MB** and **20 files**. The files that don't fit are added at the end of the email as links, which your teammate opens by signing in to NLPearl.
+    - If the customer sent no file, the email goes out without attachments.
   </Step>
   <Step title="Set the transitions (in-call only)">
     In the **Transitions** tab, choose where the conversation goes once the email is sent. A new node starts with a single **Continue** transition. Use **New Transition** to add your own: each has a condition (**Transition**) and a **Node Chosen**. A post-call email has no transitions, since the conversation is over.
@@ -280,6 +298,6 @@ Email providers are workspace settings. You need the **Manage advanced settings*
 
 Personalize the subject and the content, and set dynamic **To** and **CC** recipients, with variables.
 
-<Card title="Using variables" icon="brackets-curly" href="/pages/variables" horizontal>
+<Card title="Using variables" icon="/icons/hugeicons/2nd-bracket.svg" href="/pages/variables" horizontal>
   Learn how to create and insert variables to tailor each email to the recipient.
 </Card>

@@ -1,7 +1,7 @@
 ---
 title: Twilio Integration
-description: 'Connect your Twilio account and use your Twilio numbers with NLPearl.AI.'
-icon: "object-intersect"
+description: "Connect your Twilio account to use your Twilio numbers for inbound and outbound calls, including in the countries where NLPearl doesn't sell numbers itself."
+icon: "/icons/hugeicons/connect.svg"
 iconType: "light"
 ---
 
@@ -30,9 +30,7 @@ iconType: "light"
 </div>
 
 
-Connect your Twilio account to NLPearl.AI and use your existing Twilio numbers for inbound and outbound campaigns. This gives you access to phone numbers from a wide range of countries, with local regulatory compliance handled directly by Twilio.
-
----
+Connect your Twilio account to NLPearl and use your existing Twilio numbers for inbound and outbound campaigns. This gives you access to phone numbers from a wide range of countries, with local regulatory compliance handled directly by Twilio.
 
 ### How to Integrate Your Twilio Account
 
@@ -143,9 +141,9 @@ Both values live in the **Account Info** panel on your Twilio Console dashboard.
 
 NLPearl checks your credentials with Twilio before saving them. If Twilio refuses them, nothing is saved: correct the values and click **Connect Twilio** again.
 
-<Tip>
+<Check>
 Use the **Open Twilio Console** and **Open Twilio API Keys** shortcuts inside the window to jump straight to the right Twilio pages while filling in your credentials.
-</Tip>
+</Check>
 
 </Step>
 
@@ -195,7 +193,7 @@ Numbers you already imported keep their own credentials: switching Twilio accoun
 
 <a id="deleting-phone-numbers"></a>
 
-<Card title="Deleting Phone Numbers" icon="circle-info" iconType="light">
+<Card title="Deleting Phone Numbers" icon="/icons/hugeicons/information-circle.svg" iconType="light">
 
 If you no longer need a Twilio number in NLPearl, you can remove it from your settings.
 
@@ -211,7 +209,6 @@ Deleting a number from NLPearl does not delete it from your Twilio account: the 
 </Info>
 
 </Card>
----
 
 <a id="disabling-http-basic-authentication-for-media-access"></a>
 
@@ -237,16 +234,15 @@ Under this section, select **Disabled** to allow media URLs to be publicly acces
 <div className="block dark:hidden"><Frame><img src="/images/dark_mode/twilio-integration-step-5.png" alt="Disable HTTP Basic Authentication for media access in Twilio" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/twilio-integration-step-5.png" alt="Disable HTTP Basic Authentication for media access in Twilio" className="rounded-[14px]" /></Frame></div>
 <Note>
-By disabling this setting, you ensure that NLPearl.AI can access and use media resources without authentication issues.
+By disabling this setting, you ensure that NLPearl can access and use media resources without authentication issues.
 </Note>
 </Step>
 </Steps>
 
----
 <Info>
 ### Advantages of Twilio Integration
 
-- **Access to Global Phone Numbers**: Use phone numbers from countries not directly supported by NLPearl.AI by purchasing them through Twilio.
+- **Access to Global Phone Numbers**: Use phone numbers from countries not directly supported by NLPearl by purchasing them through Twilio.
 
 - **No Country Limit on Calls**: Unlike NLPearl numbers, a Twilio number can call and transfer to numbers in other countries, as far as your Twilio account allows.
 
@@ -258,17 +254,15 @@ By disabling this setting, you ensure that NLPearl.AI can access and use media r
 <Warning>
 ### Important Considerations
 
-- **Phone Number Ownership**: Numbers are purchased and managed in your Twilio account. NLPearl.AI only lets you use them within the platform.
+- **Phone Number Ownership**: Numbers are purchased and managed in your Twilio account. NLPearl only lets you use them within the platform.
 
 - **Billing**: NLPearl charges no monthly fee for Twilio numbers. Twilio bills you directly for the numbers, calls, and messages, and NLPearl charges its usual usage for your Pearls' calls.
 
 - **Restricted Numbers**: If a number's Twilio credentials are revoked or no longer valid, the number shows **Restricted** in your Phone Numbers list and the Pearls using it are paused. Delete the number and import it again with valid credentials: connecting your account again is not enough.
 
-- **Running Activities**: Deleting a number from NLPearl.AI pauses the Pearls that use it. Assign them another number first to avoid disruptions.
+- **Running Activities**: Deleting a number from NLPearl pauses the Pearls that use it. Assign them another number first to avoid disruptions.
 </Warning>
 
----
-
-If you need assistance with the integration process or have questions about using Twilio phone numbers with NLPearl.AI, please refer to our support resources or contact our support team.
+If you need assistance with the integration process or have questions about using Twilio phone numbers with NLPearl, please refer to our support resources or contact our support team.
 
 

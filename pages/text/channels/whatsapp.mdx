@@ -1,7 +1,7 @@
 ---
 title: "WhatsApp"
-description: "Connect your Pearl Text agent to WhatsApp Business through Meta Embedded Signup, keeping your number active in the WhatsApp Business app or dedicating it to NLPearl."
-icon: "whatsapp"
+description: "Connect your Pearl Text agent to WhatsApp Business, either keeping your number in the WhatsApp Business app on your phone or dedicating it entirely to NLPearl."
+icon: "/icons/hugeicons/whatsapp.svg"
 iconType: "light"
 ---
 
@@ -29,8 +29,6 @@ iconType: "light"
   </Frame>
 </div>
 
----
-
 ## WhatsApp Channel
 
 Connect your Pearl Text agent to **WhatsApp** through your WhatsApp Business account. Pearl replies using the flow, knowledge, and actions defined in your Pearl, across both [inbound](/pages/text/inbound) conversations and [outbound](/pages/text/outbound) campaigns. Outbound campaigns open each conversation with a WhatsApp template approved by Meta (see [Outbound campaigns and templates](#outbound-campaigns-and-templates)).
@@ -46,8 +44,6 @@ The connection runs through **Meta Embedded Signup**: a Meta window opens on the
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/whatsapp-add-channel-chooser.png" alt="WhatsApp in the Add a Channel window opened from a Pearl's Settings" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/whatsapp-add-channel-chooser.png" alt="WhatsApp in the Add a Channel window opened from a Pearl's Settings" className="rounded-[14px]" /></Frame></div>
-
----
 
 ### Choose a connection mode
 
@@ -67,8 +63,6 @@ Both modes share WhatsApp's [messaging limits](https://developers.facebook.com/d
 <Note>
 If you already use the number in the WhatsApp Business app, choose **Coexistence** - you keep your app and chat history while Pearl handles conversations on the same number. Choose **Dedicated** for high-volume campaigns or when the channel must not depend on a phone.
 </Note>
-
----
 
 ### Connect in Coexistence mode
 
@@ -171,8 +165,6 @@ Before you start, keep your number active in the **WhatsApp Business app** on yo
 - For the full technical details, see [Meta's coexistence documentation](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users).
 </Info>
 
----
-
 ### Connect in Dedicated mode
 
 <Steps>
@@ -232,8 +224,6 @@ Before you start, keep your number active in the **WhatsApp Business app** on yo
   </Step>
 </Steps>
 
----
-
 ### Import your numbers
 
 Once connected, the platform lists the phone numbers of your WhatsApp Business account, under **WhatsApp Business Account**. Click **Add to account** next to each number you want to use - each one becomes a text channel on the platform, tagged **Dedicated**.
@@ -258,8 +248,6 @@ To use the channel, open the Pearl you want for [inbound](/pages/text/inbound) o
 <Note>
 A WhatsApp number can be used by only one Pearl at a time, live or not.
 </Note>
-
----
 
 ### Outbound campaigns and templates
 
@@ -328,9 +316,9 @@ NLPearl reads the latest statuses from Meta each time you open the tab.
 NLPearl submits templates in Meta's **Marketing** category. Meta may move a template to another category, such as **Utility**, during review. Meta bills template messages to the payment method of your WhatsApp Business account, at its own rates.
 </Note>
 
-<Tip>
+<Check>
 The quickest way to get a matching template is from your Pearl itself: when you set it live, NLPearl offers to create a template with the exact text of each opening sentence (see [Go live](#go-live)).
-</Tip>
+</Check>
 
 #### Import existing templates
 
@@ -395,8 +383,6 @@ The reason appears in a red banner on the conversation.
 | A payment issue on your WhatsApp Business account | The conversation and the lead move to **Error**. Add or update the payment method in Meta Business Suite → **Billing & payments**. |
 | A temporary error on WhatsApp's side | The lead moves to **Need Retry** and is contacted again, then to **Unreachable** once the attempts run out. |
 
----
-
 ### Manage the connection
 
 To come back to your connection, open **Settings** → **Text Channels**, click **Connect Channel**, and choose **WhatsApp**. A mode that already has numbers is marked **Connected**: pick it and click **Manage numbers**.
@@ -409,7 +395,77 @@ To come back to your connection, open **Settings** → **Text Channels**, click 
 
 In **Text Channels**, click the **⋯** menu of a WhatsApp number, then **Manage**. The **WhatsApp channel** window sets **Voice notes** (**Off** or **On**, with **Reply with a voice note** under On) and **Files** (**Off** or **On**): click **Save changes**. With **Reply with a voice note** on, Pearl answers a voice note with a WhatsApp voice message. See [Media settings](/pages/text/pearl_text#media-settings).
 
----
+### Voice calls
+
+Your customers can call your Pearl with WhatsApp's own call icon. The text Pearl that answers their messages takes the call: it knows what was written, speaks the language of the chat, and sends one short message after the call with what was agreed. A customer who never wrote to you can call too.
+
+WhatsApp calls reach NLPearl over SIP, like the calls of a [Custom VoIP](/pages/custom_voip) number. You connect the two sides once per number, and you need:
+
+- **A number in Dedicated mode**: Meta doesn't offer calls on a number still used in the WhatsApp Business app.
+- **A messaging limit of at least 2,000** customers per 24 hours on this number, required by Meta.
+- **A Meta app** in **Live** mode, with access to your WhatsApp Business account.
+- **An active inbound voice Pearl** to attach the number to. It answers only when your text Pearl doesn't take calls.
+
+<Steps>
+  <Step title="Turn on Voice Calls on your text Pearl">
+    In the **Pearl Settings** tab of the text Pearl assigned to this WhatsApp number, turn on [Voice Calls](/pages/text/agent_customization#voice-calls) and choose at least one voice. Then publish the Pearl.
+  </Step>
+  <Step title="Add the number as a Custom VoIP number">
+    In **Settings** → **Phone Numbers**, add the same WhatsApp number as a [Custom VoIP](/pages/custom_voip) number, and open its **Inbound configuration**:
+
+    - Turn on **TLS (SRTP) encryption**: Meta requires it.
+    - Keep **Credential-based authentication**. You replace the credentials in step 4.
+    - Copy the **SIP domain**, then click **Save**.
+
+    Attach the number to your active inbound voice Pearl.
+  </Step>
+  <Step title="Turn on calls on Meta">
+    In Meta's **WhatsApp Manager**, go to **Account tools** → **Phone numbers**, click the gear icon of your number, and open the **Calls** tab. Turn on voice calls, then set the SIP server under **Developer settings**: your **SIP domain** as the hostname, and `5061` as the port.
+
+    The key exchange must be **SDES**, while Meta starts on DTLS. This request to Meta's API sets everything at once:
+
+    ```bash lines
+    curl -X POST "https://graph.facebook.com/<VERSION>/<PHONE_NUMBER_ID>/settings" \
+         -H "Authorization: Bearer <META_ACCESS_TOKEN>" \
+         -H "Content-Type: application/json" \
+         -d '{
+           "calling": {
+             "status": "ENABLED",
+             "srtp_key_exchange_protocol": "SDES",
+             "sip": {
+               "status": "ENABLED",
+               "servers": [
+                 { "hostname": "<YOUR_SIP_DOMAIN>", "port": 5061 }
+               ]
+             }
+           }
+         }'
+    ```
+  </Step>
+  <Step title="Copy Meta's password into NLPearl">
+    Meta creates the password of your SIP server. Read it in `sip_user_password`, in the answer to this request:
+
+    ```bash lines
+    curl -G "https://graph.facebook.com/<VERSION>/<PHONE_NUMBER_ID>/settings" \
+         -d "include_sip_credentials=true" \
+         -H "Authorization: Bearer <META_ACCESS_TOKEN>"
+    ```
+
+    Back in the **Inbound configuration** of your Custom VoIP number, set the **Username** to your WhatsApp number, digits only and without the `+`, and the **Password** to the one Meta gave you. Click **Save**.
+  </Step>
+  <Step title="Make a test call">
+    From WhatsApp on your phone, write a message to your number, wait for the reply, then tap the call icon. Your Pearl answers and picks up from the chat.
+  </Step>
+</Steps>
+
+Good to know about these calls:
+
+- **One call per conversation**, and no waiting queue: the call is refused when all your Pearl's agents are busy, or while a teammate has taken over the chat.
+- **Your customers call you**: Pearl doesn't place WhatsApp calls.
+- **Recording** follows **Record Voice Calls**, in the [Inbound Settings](/pages/text/inbound#voice-calls) tab. WhatsApp shows no recording statement: tell your customers yourself if you record calls.
+- **Billing** is per minute, at the rate of the Pearl's **Voice Model**.
+
+For the details of Meta's side, see [Meta's SIP guide](https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/sip).
 
 ### Troubleshooting
 
@@ -431,13 +487,11 @@ In **Text Channels**, click the **⋯** menu of a WhatsApp number, then **Manage
   </Accordion>
 </AccordionGroup>
 
----
-
-<CardGroup cols={2}>
-  <Card title="Inbound" icon="inbox-in" iconType="light" href="/pages/text/inbound">
+<Columns cols={2}>
+  <Card title="Inbound" icon="/icons/hugeicons/call-incoming-03.svg" iconType="light" href="/pages/text/inbound">
     Deploy your agent on inbound channels to answer incoming WhatsApp messages instantly.
   </Card>
-  <Card title="Outbound" icon="paper-plane" iconType="light" href="/pages/text/outbound">
+  <Card title="Outbound" icon="/icons/hugeicons/sent.svg" iconType="light" href="/pages/text/outbound">
     Launch outbound WhatsApp campaigns to reach customers proactively.
   </Card>
-</CardGroup>
+</Columns>

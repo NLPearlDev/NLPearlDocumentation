@@ -1,7 +1,7 @@
 ---
 title: "Web"
-description: "Put a chat widget on your website and let your Pearl Text agent talk to your visitors, in writing or by voice."
-icon: "browser"
+description: "Put a chat widget on your website and let your Pearl Text agent talk to your visitors, in writing or by voice, in a widget you design yourself to match your brand."
+icon: "/icons/hugeicons/browser.svg"
 iconType: "light"
 ---
 
@@ -29,8 +29,6 @@ iconType: "light"
   </Frame>
 </div>
 
----
-
 ## Web Channel
 
 The **Web** channel adds an NLPearl chat widget to your website. Your visitors chat with your Pearl in a window at the corner of the page: they can type, send voice notes and files, and continue the conversation as a voice call.
@@ -40,8 +38,6 @@ You design the widget on the platform, copy one snippet, and paste it on your si
 <Note>
 A Web channel works with **inbound** text Pearls only. It can't be used for outbound campaigns.
 </Note>
-
----
 
 ## Set Up the Channel
 
@@ -84,22 +80,20 @@ A Web channel works with **inbound** text Pearls only. It can't be used for outb
 
 You can also connect a Web channel from the Pearl itself: in **Text Channel**, click **Add a channel** and choose **Web**. Its studio opens once it's connected.
 
-To come back to the studio later, click the **⋯** menu of your channel in **Text Channels**, then **Manage**.
-
----
+To come back to the studio later, open your Pearl's **Text Channel** menu and click **Settings** next to the channel, or go to **Text Channels**, click the channel's **⋯** menu, then **Manage**.
 
 ## Open or Verified
 
 **Who can chat** decides who can talk to your Pearl on your sites.
 
-<CardGroup cols={2}>
-  <Card title="Open" icon="globe" iconType="light">
+<Columns cols={2}>
+  <Card title="Open" icon="/icons/hugeicons/globe-02.svg" iconType="light">
     Anyone on your sites can chat, with nothing to build. The Pearl can't tell visitors apart: it keeps no memory of them.
   </Card>
-  <Card title="Verified" icon="user-check" iconType="light">
+  <Card title="Verified" icon="/icons/hugeicons/user-check-01.svg" iconType="light">
     Only the users your server signs a token for can chat. The Pearl knows who it talks to, and can receive their details.
   </Card>
-</CardGroup>
+</Columns>
 
 <Warning>
 On an **Open** channel, don't let your Pearl share personal data or act for a specific user: anyone can chat. To remember users or act on their data, choose **Verified**. An Open channel shows a warning icon next to its name in your Pearl's **Text Channel** list.
@@ -114,7 +108,7 @@ On an **Open** channel, don't let your Pearl share personal data or act for a sp
   <Step title="Sign a token for each user">
     On your server, sign a token for the signed-in user with the secret, in **HS256**, with an expiry of **24 hours** at most. The studio shows this sample under **Signing a user's token**:
 
-    ```javascript
+    ```javascript lines
     // On your server, never in a page
     const jwt = require('jsonwebtoken');
 
@@ -141,7 +135,7 @@ On an **Open** channel, don't let your Pearl share personal data or act for a sp
   <Step title="Paste the new snippet">
     Copy the snippet again: a Verified channel's snippet hides the widget until your page calls `show()`, and asks your server for a token each time the widget connects (when the chat opens, reconnects, or continues on another page):
 
-    ```html
+    ```html lines
     <script>
       // Run this once your user is signed in. The function asks YOUR server
       // for the user's chat token each time a chat starts.
@@ -159,8 +153,6 @@ Treat the secret like a password. **Rotate secret** stops the tokens signed with
 
 On a Verified channel, the same signed-in user continues the same conversation from any device or browser. New `vars` in a token apply from the user's next conversation.
 
----
-
 ## Design the widget
 
 The studio shows a live preview of your widget on a sample website. Its **Design** tab sets the look:
@@ -174,17 +166,20 @@ The studio shows a live preview of your widget on a sample website. Its **Design
 | **Launcher** | **Side by side** (default): a pill with the avatar, the agent name and the starter message. **Stacked**: a bubble with the name and the message above a round button. |
 | **Position** | **Bottom right** (default) or **Bottom left**. |
 | **Color** | The widget's color: pick one of the swatches, type a hex code, or click the swatch at the start of the field to open the color picker. |
+| **Tint** | **Off** (default) or **On**: the chat window takes a little of the widget's color, to blend with your site. |
+| **Expand button** | **On** (default) or **Off**: a button beside Close that opens the chat big on the page. |
+| **Size** | **Normal** (default) or **Large**: makes the whole chat bigger, for visitors who need larger text. |
+| **Window** | **Classic** (default) or **Glass**: a chat window that bends your site behind it like a lens, with an edge that takes your site's colors. Glass shows in Chrome and Edge; other browsers show the Classic window. |
+| **Frost** and **Lens** | Shown with **Glass**. **Frost** blurs what is behind the window, from **0 to 24 px** (default **5**). **Lens** sets how strongly the edge bends it, from **0 to 100%** (default **50**). The studio's preview shows Frost only: check Lens on your site. |
 | **Agent name** | The name shown in the widget's header and launcher. Required, up to **40 characters** (default *Assistant*). |
 | **Starter message** | The message on the launcher. Required, up to **20 characters** (default *Need Help?*). |
 | **Widget language** | The language of the widget's own buttons and messages, among 25 languages (default English). Arabic and Hebrew read right to left. Finnish isn't one of them yet. Your Pearl answers in its own language, Finnish included. |
 | **Call recording statement** | What a visitor accepts before a recorded voice call. Up to **300 characters**. Leave it empty to use the widget's own statement, in the widget's language. See [Voice calls](#voice-calls). |
-| **Avatar** | **Bubble** (default), or one of 6 icons. |
+| **Avatar** | **Liquid bubble** (default), **Wave bubble**, or one of 6 icons. |
 
 <Warning>
 The look travels inside the snippet. After you save a design change, copy the snippet again and paste it on your site. The settings of the **Settings** tab don't need a new snippet.
 </Warning>
-
----
 
 ## Channel settings
 
@@ -194,8 +189,6 @@ The studio's **Settings** tab holds the channel's details (name, websites, Who c
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/web-channel-studio-settings.png" alt="The Settings tab of the Web channel studio, with the widget key" className="rounded-[14px]" /></Frame></div>
 
 The **Widget key** identifies your channel in the snippet. **Rotate widget key** gives it a new one: every snippet with the current key stops opening chats at once, so paste the new snippet on your site afterwards.
-
----
 
 ## Voice notes and files
 
@@ -211,8 +204,6 @@ Listening to a voice note uses credits per minute of audio. A voice reply costs 
 
 A visitor can send up to **5 files** per message, by the attach button, by dragging them onto the chat, or by pasting them. Files the channel doesn't take (turned off, too large, or of an unsupported kind) are refused when the visitor attaches them: they never reach your Pearl and use no credits.
 
----
-
 ## Voice calls
 
 With **Voice Calls** on in your Pearl's settings, the widget shows a call button (**Start a voice call**). A visitor who presses it continues the same conversation by voice, and what was said comes back to the chat when the call ends. See [Voice Calls](/pages/text/agent_customization#voice-calls).
@@ -225,8 +216,6 @@ With **Voice Calls** on in your Pearl's settings, the widget shows a call button
 - The call button is hidden while a team member has taken over the chat, and taking a chat over during a call ends the call. Closing or minimizing the widget hangs up the call.
 - If your Pearl says goodbye on the call, the conversation closes as after a written goodbye. A handoff on the call gives the chat to a team member.
 - A call uses one of your Pearl's agents until it ends. While all its agents are on calls, your Pearl's written replies wait.
-
----
 
 ## What your visitors see
 
@@ -251,8 +240,6 @@ When the chat can't open, the widget tells the visitor why, in the widget's lang
 
 If the chat server can't be reached, the widget shows *Connection error* and tries again on its own. While a conversation is on screen, the widget shows *The chat is unavailable right now.* whatever the reason.
 
----
-
 ## Control the widget from your page
 
 The snippet adds an `nlpearlChat` object to your page. Its methods can be chained:
@@ -274,8 +261,6 @@ If your site sets a Content Security Policy, allow the widget: `https://text.age
 
 The widget keeps the visitor's chat in your site's `localStorage` (under `nlpearl.wex.<widget key>`), so it can continue from page to page. It sets no cookies.
 
----
-
 ## Conversations, API, and webhooks
 
 - A Web conversation shows in your Pearl's conversations like any other chat. Its `to` is the channel's name.
@@ -285,13 +270,11 @@ The widget keeps the visitor's chat in your site's `localStorage` (under `nlpear
 - One [Call Webhook](/pages/webhooks) is sent when the conversation ends, for the whole conversation, calls included.
 - In [Get Text Channels](/api-reference/v2/pearlSettings/get-text-channels), a Web channel has `channel` `8`.
 
----
-
-<CardGroup cols={2}>
-  <Card title="Inbound Settings" icon="message-arrow-down" iconType="light" href="/pages/text/inbound">
+<Columns cols={2}>
+  <Card title="Inbound Settings" icon="/icons/hugeicons/message-incoming-02.svg" iconType="light" href="/pages/text/inbound">
     Set the voice call limits and the other inbound options of your text Pearl.
   </Card>
-  <Card title="Post-Chat" icon="comments" iconType="light" href="/pages/text/postchat">
+  <Card title="Post-Chat" icon="/icons/hugeicons/message-multiple-01.svg" iconType="light" href="/pages/text/postchat">
     Review each web conversation, its voice calls, and take it over.
   </Card>
-</CardGroup>
+</Columns>

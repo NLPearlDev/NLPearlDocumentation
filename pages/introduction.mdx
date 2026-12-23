@@ -1,79 +1,72 @@
 ---
 title: "Welcome to NLPearl"
 sidebarTitle: "Welcome to NLPearl"
-description: "Build AI agents that talk and text with your customers, then run them on phone lines, messaging channels, your website or your own app. Start here."
-icon: "house"
+description: "Build AI agents that talk and text with your customers, on the phone, in messaging apps, and on your website, or build your own product on top of our voice models."
+icon: "/icons/hugeicons/home-01.svg"
 iconType: "light"
 ---
 
-<div className="cover-frame">
+import { DocsHero } from "/snippets/docs-hero.jsx";
+import { ParticleCard } from "/snippets/particle-card.jsx";
+import { VoiceFlow } from "/snippets/voice-flow.jsx";
 
-![NLPearl documentation cover](/images/dark_mode/introduction-cover.webp)
-
-</div>
+<DocsHero />
 
 NLPearl is a platform for building AI agents that hold real conversations with your customers: phone calls, WhatsApp, SMS, Telegram, web chat, or live voice inside your own product.
 
 In NLPearl, an agent is called a **Pearl**. You describe what it should do, connect it to a channel and to your systems, and it works like a trained operator. It answers, asks questions, looks things up, books, updates your CRM, and passes the conversation to a human when needed.
 
-<CardGroup cols={3}>
-  <Card title="Build your first agent" icon="rocket" href="/pages/getting_started">
+<Columns cols={3}>
+  <Card title="Build your first agent" icon="/icons/hugeicons/rocket-01.svg" href="/pages/getting_started">
     From sign-up to a live agent, step by step.
   </Card>
-  <Card title="Start with the API" icon="code" href="/api-reference/api_quickstart">
+  <Card title="Start with the API" icon="/icons/hugeicons/source-code.svg" href="/api-reference/api_quickstart">
     Get credentials and send your first request.
   </Card>
-  <Card title="Open the platform" icon="arrow-up-right-from-square" href="https://platform.nlpearl.ai">
+  <Card title="Open the platform" icon="/icons/hugeicons/link-square-02.svg" href="https://platform.nlpearl.ai">
     Sign in and start building.
   </Card>
-</CardGroup>
+</Columns>
 
-<Tip>
+<Check>
   You can build and test before paying anything. New accounts include complimentary minutes for test calls, with no credit card. Going live with inbound or outbound activity requires a [subscription](/pages/billing).
-</Tip>
+</Check>
 
 ## The NLPearl ecosystem
 
 One platform, a few building blocks. Everything runs on the same Pearls, so you can start with one product and add the others later.
 
-<CardGroup cols={2}>
-  <Card title="PearlVibe" icon="diagram-subtask" href="#pearlvibe">
-    The agent builder. Describe your agent in plain language and PearlVibe creates, configures, tests and improves it with you.
-  </Card>
-  <Card title="Voice agents" icon="phone-volume" href="#voice-agents">
-    Pearl Voice. Agents that answer and place phone calls in real time, on your own numbers.
-  </Card>
-  <Card title="Text agents" icon="messages" href="#text-agents">
-    Pearl Text. Agents that chat on WhatsApp, Telegram, SMS, your website or your own messaging system.
-  </Card>
-  <Card title="Realtime Speech-to-Speech API" icon="waveform-lines" href="#realtime-speech-to-speech-api">
-    The same voice engine, streamed into your own product over WebSocket. No phone line involved.
-  </Card>
-  <Card title="Text to Speech" icon="microphone-lines" href="#text-to-speech">
-    Pearl TTS. Turn text into natural speech and clone voices, in Voice Studio or through the API.
-  </Card>
-  <Card title="API" icon="terminal" href="#api-reference">
-    REST endpoints to create Pearls, push leads, read calls and analytics, and generate speech.
-  </Card>
-</CardGroup>
+<Columns cols={2}>
+  <ParticleCard title="PearlVibe" scene="vibe" href="/pages/pearl_vibe">
+    The agent builder. Describe your agent and PearlVibe builds it with you.
+  </ParticleCard>
+  <ParticleCard title="Voice agents" scene="voice" href="/pages/pearl_voice">
+    Pearl Voice. Agents that answer and place phone calls in real time.
+  </ParticleCard>
+  <ParticleCard title="Text agents" scene="text" href="/pages/text/pearl_text">
+    Pearl Text. Agents that chat on WhatsApp, SMS, Telegram or the web.
+  </ParticleCard>
+  <ParticleCard title="Realtime Speech-to-Speech API" scene="realtime" href="/pages/realtime/overview">
+    The same voice engine, live in your own product over WebSocket.
+  </ParticleCard>
+  <ParticleCard title="Text to Speech" scene="tts" href="/pages/voice_studio">
+    Pearl TTS. Natural speech and voice cloning, in Voice Studio or by API.
+  </ParticleCard>
+  <ParticleCard title="API" scene="api" href="/api-reference/api_quickstart">
+    REST endpoints to create Pearls, push leads, read calls and generate speech.
+  </ParticleCard>
+</Columns>
 
-<div className="key-terms">
-  <div className="key-terms-title">New here? Six terms you will see everywhere</div>
-  <div className="key-terms-list">
-    <div className="key-terms-term">Pearl</div>
-    <div className="key-terms-def">An AI agent, voice or text.</div>
-    <div className="key-terms-term">Flow</div>
-    <div className="key-terms-def">The conversation logic of a Pearl: nodes linked by transitions. You build it in [PearlVibe](/pages/pearl_vibe).</div>
-    <div className="key-terms-term">Node</div>
-    <div className="key-terms-def">One job in the flow: talk, search the knowledge base, call an API, send an SMS or an email, transfer the call, hand off to a human.</div>
-    <div className="key-terms-term">Variable</div>
-    <div className="key-terms-def">A piece of data the Pearl receives, collects or produces, such as a name, an order number or the call summary. See [Variables](/pages/variables).</div>
-    <div className="key-terms-term">Agent</div>
-    <div className="key-terms-def">In Settings, also a unit of capacity. One agent handles one call at a time, so more agents means more simultaneous calls. See [Agents](/pages/agents).</div>
-    <div className="key-terms-term">Draft and Published</div>
-    <div className="key-terms-def">Your edits stay in a draft version. Live conversations always use the published version.</div>
-  </div>
-</div>
+New here? These six terms come up on every page of the docs:
+
+| Term | What it means |
+| --- | --- |
+| Pearl | An AI agent, voice or text. |
+| Flow | The conversation logic of a Pearl: nodes linked by transitions. You build it in [PearlVibe](/pages/pearl_vibe). |
+| Node | One job in the flow: talk, search the knowledge base, call an API, send an SMS or an email, transfer the call, hand off to a human. |
+| Variable | A piece of data the Pearl receives, collects or produces, such as a name, an order number or the call summary. See [Variables](/pages/variables). |
+| Agent | In Settings, also a unit of capacity. One agent handles one call at a time, so more agents means more simultaneous calls. See [Agents](/pages/agents). |
+| Draft and Published | Your edits stay in a draft version. Live conversations always use the published version. |
 
 ## PearlVibe
 
@@ -89,7 +82,7 @@ PearlVibe is the builder behind every Pearl, voice or text. It pairs a chat with
 <div className="tabs-frame">
 
 <Tabs>
-  <Tab title="Create" icon="plus">
+  <Tab title="Create" icon="/icons/hugeicons/add-01.svg">
     Start from a single prompt. PearlVibe generates the personality, the conversation flow, the knowledge base and the connected actions. You can attach documents, images, or a call recording to turn into a flow.
 
     ```text Example prompt wrap
@@ -100,7 +93,7 @@ PearlVibe is the builder behind every Pearl, voice or text. It pairs a chat with
 
     More ready-made prompts by industry are in [Getting Started](/pages/getting_started).
   </Tab>
-  <Tab title="Configure" icon="sliders">
+  <Tab title="Configure" icon="/icons/hugeicons/preference-horizontal.svg">
     Change anything by asking for it, or open the node and edit it yourself.
 
     - Add, edit and reconnect nodes and transitions.
@@ -114,7 +107,7 @@ PearlVibe is the builder behind every Pearl, voice or text. It pairs a chat with
     After every call, log the outcome in our CRM.
     ```
   </Tab>
-  <Tab title="Test" icon="play">
+  <Tab title="Test" icon="/icons/hugeicons/play.svg">
     Click **Test Call** (or **Test Chat** for a text agent) to try the version you are editing. The canvas highlights the path the conversation takes, node by node, and **Past Calls** keeps the history.
 
     <div className="block dark:hidden"><Frame><img src="/images/light_mode/test-call-panel.png" alt="Test Call panel with phone numbers, lead variables, and the Call button" className="rounded-[14px]" /></Frame></div>
@@ -124,7 +117,7 @@ PearlVibe is the builder behind every Pearl, voice or text. It pairs a chat with
     Read my last test call and explain why the booking was skipped.
     ```
   </Tab>
-  <Tab title="Optimize" icon="chart-line">
+  <Tab title="Optimize" icon="/icons/hugeicons/chart-line-data-01.svg">
     PearlVibe reads your real calls and chats, explains what went wrong, compares your draft with the published version and checks the flow for dead ends. **Errors and Tasks** lists what still needs fixing before you publish, with a **Fix With Pearl** shortcut.
 
     ```text Example prompts wrap
@@ -139,50 +132,50 @@ PearlVibe is the builder behind every Pearl, voice or text. It pairs a chat with
 
 </div>
 
-<CardGroup cols={2}>
-  <Card title="PearlVibe guide" icon="diagram-subtask" href="/pages/pearl_vibe">
+<Columns cols={2}>
+  <Card title="PearlVibe guide" icon="/icons/hugeicons/ai-magic.svg" href="/pages/pearl_vibe">
     The full tour: chat, canvas, manual editing, versions.
   </Card>
-  <Card title="Variables" icon="square-root-variable" href="/pages/variables">
+  <Card title="Variables" icon="/icons/hugeicons/2nd-bracket.svg" href="/pages/variables">
     Collect, store and reuse data across the conversation.
   </Card>
-  <Card title="Credentials" icon="key" href="/pages/credentials">
+  <Card title="Credentials" icon="/icons/hugeicons/key-01.svg" href="/pages/credentials">
     Connect Google, Microsoft, Slack, HubSpot, Salesforce and more.
   </Card>
-  <Card title="Knowledge Base" icon="book" href="/pages/knowledge_base">
+  <Card title="Knowledge Base" icon="/icons/hugeicons/book-03.svg" href="/pages/knowledge_base">
     Give your agent the facts it needs to answer accurately.
   </Card>
-</CardGroup>
+</Columns>
 
 Each node of the flow has its own guide:
 
 <div className="node-guides">
-<CardGroup cols={2}>
-  <Card title="Dialogue Node" icon="comment-dots" href="/pages/dialogue" horizontal>
+<Columns cols={2}>
+  <Card title="Dialogue Node" icon="/icons/hugeicons/bubble-chat.svg" href="/pages/dialogue" horizontal>
     Talk with the customer.
   </Card>
-  <Card title="Knowledge Base Node" icon="book-open" href="/pages/knowledge_base_node" horizontal>
+  <Card title="Knowledge Base Node" icon="/icons/hugeicons/book-open-text.svg" href="/pages/knowledge_base_node" horizontal>
     Search your documents.
   </Card>
-  <Card title="API Node" icon="code" href="/pages/api_action" horizontal>
+  <Card title="API Node" icon="/icons/hugeicons/source-code.svg" href="/pages/api_action" horizontal>
     Call your systems.
   </Card>
-  <Card title="Email Node" icon="envelope" href="/pages/email_action" horizontal>
+  <Card title="Email Node" icon="/icons/hugeicons/mail-01.svg" href="/pages/email_action" horizontal>
     Send an email.
   </Card>
-  <Card title="SMS Node" icon="comments" href="/pages/sms_action" horizontal>
+  <Card title="SMS Node" icon="/icons/hugeicons/message-multiple-01.svg" href="/pages/sms_action" horizontal>
     Send a text message.
   </Card>
-  <Card title="Transfer Call Node" icon="phone-volume" href="/pages/transfer_call" horizontal>
+  <Card title="Transfer Call Node" icon="/icons/hugeicons/call-internal.svg" href="/pages/transfer_call" horizontal>
     Pass the call to a person.
   </Card>
-  <Card title="Recording Node" icon="record-vinyl" href="/pages/recording" horizontal>
+  <Card title="Recording Node" icon="/icons/hugeicons/mic-02.svg" href="/pages/recording" horizontal>
     Start recording mid-call.
   </Card>
-  <Card title="Hand-Off Node" icon="headset" href="/pages/text/handoff_action" horizontal>
+  <Card title="Hand-Off Node" icon="/icons/hugeicons/customer-support.svg" href="/pages/text/handoff_action" horizontal>
     Pass the chat to a human.
   </Card>
-</CardGroup>
+</Columns>
 </div>
 
 ## Voice agents
@@ -193,23 +186,14 @@ Depending on its flow and its integrations, a voice agent can do what a human op
 
 ### How a voice agent works
 
-<div className="diagram-frame">
+<VoiceFlow />
 
-```mermaid actions={false}
-%%{init: {"flowchart": {"rankSpacing": 40, "nodeSpacing": 24, "padding": 10}}}%%
-flowchart LR
-    caller(["Caller"]) <--> line["Phone line<br/>NLPearl, Twilio<br/>or Custom VoIP"]
-    line <--> pearl["Pearl<br/>voice engine + flow"]
-    pearl <--> systems["Your systems<br/>APIs, CRM, calendar"]
-    pearl --> after["After the call<br/>summary, transcript,<br/>webhooks"]
-```
-
-</div>
-
-- **Phone line.** Calls reach the Pearl through an NLPearl number, your Twilio account or your own SIP trunk.
+- **Phone line.** Calls come in and go out through an NLPearl number, your Twilio account or your own SIP trunk.
 - **Voice engine.** Listens and speaks at the same time, in the voice and language you chose.
 - **Flow.** Built in PearlVibe. It defines what to say, what to ask and when to act.
-- **Actions.** During the call, the Pearl queries your systems, sends messages or transfers the caller. After the call, it pushes the results to your tools.
+- **[Knowledge base](/pages/knowledge_base).** The background on your company that the Pearl relies on to answer questions.
+- **Actions.** During the call, the Pearl queries your systems, sends messages or [transfers the call](/pages/transfer_call) to your team.
+- **Results.** After the call, you get a summary, the transcript and, if recording is on, the recording in [Post-Call](/pages/postcall). [Webhooks](/pages/webhooks) send them to your tools.
 
 ### Create and configure a voice agent
 
@@ -276,7 +260,7 @@ All three options start from **Settings → Phone Numbers → Purchase or Connec
       Connect a SIP trunk for inbound, outbound or both.
     </Card>
   </Tab>
-  <Tab title="No phone line" icon="waveform-lines">
+  <Tab title="No phone line" icon="/icons/hugeicons/ai-voice.svg">
     Skip telephony entirely. With the [Realtime API](#realtime-speech-to-speech-api), your application starts the call and streams audio to the same Pearl.
   </Tab>
 </Tabs>
@@ -290,18 +274,18 @@ Compare the options side by side in [Phone Numbers Overview](/pages/phone_overvi
 <div className="tabs-frame">
 
 <Tabs>
-  <Tab title="Inbound" icon="phone">
+  <Tab title="Inbound" icon="/icons/hugeicons/call-02.svg">
     Attach a number and the Pearl answers every call that comes in.
 
     - When all agents are busy, callers wait in a holding line with your hold message, hold music and an estimated wait time.
     - Choose how calls are recorded and transcribed, including transcripts with sensitive information removed.
     - Receive call start and call end events in your systems through webhooks.
 
-    <Card title="Inbound Calls" icon="phone" href="/pages/inbound" horizontal>
+    <Card title="Inbound Calls" icon="/icons/hugeicons/call-02.svg" href="/pages/inbound" horizontal>
       Every inbound setting, explained.
     </Card>
   </Tab>
-  <Tab title="Outbound" icon="phone-arrow-up-right">
+  <Tab title="Outbound" icon="/icons/hugeicons/call-outgoing-03.svg">
     <Steps>
       <Step title="Import your leads">
         Upload a CSV or XLSX file, add leads by hand, or push them from your CRM with the [Add Lead](/api-reference/v2/outbound/add-lead) and [Add Leads](/api-reference/v2/outbound/add-leads) endpoints. Each lead can carry its own variables to personalize the call.
@@ -314,7 +298,7 @@ Compare the options side by side in [Phone Numbers Overview](/pages/phone_overvi
       </Step>
     </Steps>
 
-    <Card title="Outbound Calls" icon="phone-arrow-up-right" href="/pages/outbound" horizontal>
+    <Card title="Outbound Calls" icon="/icons/hugeicons/call-outgoing-03.svg" href="/pages/outbound" horizontal>
       Leads, scheduling and campaign settings.
     </Card>
   </Tab>
@@ -326,57 +310,57 @@ Compare the options side by side in [Phone Numbers Overview](/pages/phone_overvi
 
 A voice agent becomes useful when it can act. During the conversation and after it, a Pearl can reach your tools.
 
-<CardGroup cols={2}>
-  <Card title="API Node" icon="code" href="/pages/api_action">
+<Columns cols={2}>
+  <Card title="API Node" icon="/icons/hugeicons/source-code.svg" href="/pages/api_action">
     Call any HTTP API before, during or after the call, and reuse the response in the conversation.
   </Card>
-  <Card title="Integrations" icon="puzzle-piece" href="/pages/credentials">
+  <Card title="Integrations" icon="/icons/hugeicons/puzzle.svg" href="/pages/credentials">
     Ready-made connections such as Google Calendar, HubSpot, Salesforce and Slack. Sign in once, use it in any node.
   </Card>
-  <Card title="Transfer Call Node" icon="phone-volume" href="/pages/transfer_call">
+  <Card title="Transfer Call Node" icon="/icons/hugeicons/call-internal.svg" href="/pages/transfer_call">
     Send the caller to a person or a department, directly or with a warm introduction.
   </Card>
-  <Card title="SMS Node" icon="comments" href="/pages/sms_action">
+  <Card title="SMS Node" icon="/icons/hugeicons/message-multiple-01.svg" href="/pages/sms_action">
     Send a text message during or after the call.
   </Card>
-  <Card title="Email Node" icon="envelope" href="/pages/email_action">
+  <Card title="Email Node" icon="/icons/hugeicons/mail-01.svg" href="/pages/email_action">
     Send a confirmation or a recap by email.
   </Card>
-  <Card title="Webhooks" icon="webhook" href="/pages/webhooks">
+  <Card title="Webhooks" icon="/icons/hugeicons/webhook.svg" href="/pages/webhooks">
     Get notified when a call starts or ends, or when a lead changes status.
   </Card>
-</CardGroup>
+</Columns>
 
 ### What a voice agent can do
 
 With the right flow and the right integrations, a Pearl can take on the same work as a human operator. A few examples:
 
-<CardGroup cols={2}>
-  <Card title="Customer service and technical support" icon="headset" href="/pages/inbound" cta="Inbound Calls">
+<Columns cols={2}>
+  <Card title="Customer service and technical support" icon="/icons/hugeicons/customer-support.svg" href="/pages/inbound" cta="Inbound Calls">
     Answers every call, identifies the customer, solves the common requests and opens a ticket for the rest.
   </Card>
-  <Card title="Sales prospecting" icon="bullhorn" href="/pages/outbound" cta="Outbound Calls">
+  <Card title="Sales prospecting" icon="/icons/hugeicons/megaphone-01.svg" href="/pages/outbound" cta="Outbound Calls">
     Calls your lead list, presents the offer, handles objections and books a meeting with your sales team.
   </Card>
-  <Card title="Lead qualification" icon="filter" href="/pages/variables" cta="Variables">
+  <Card title="Lead qualification" icon="/icons/hugeicons/filter.svg" href="/pages/variables" cta="Variables">
     Asks your qualifying questions, stores the answers as variables and sends hot leads to your CRM.
   </Card>
-  <Card title="Appointment booking" icon="calendar-check" href="/pages/api_action" cta="API Node">
+  <Card title="Appointment booking" icon="/icons/hugeicons/calendar-check-in-01.svg" href="/pages/api_action" cta="API Node">
     Checks availability in your calendar, books, moves or cancels, and sends a confirmation.
   </Card>
-  <Card title="Follow-up and reminders" icon="bell" href="/pages/outbound#callback-requests" cta="Callback requests">
+  <Card title="Follow-up and reminders" icon="/icons/hugeicons/notification-01.svg" href="/pages/outbound#callback-requests" cta="Callback requests">
     Calls back at the time the customer asked for, reminds them of an appointment or a payment, and retries when nobody answers.
   </Card>
-  <Card title="Reception and call transfer" icon="phone-volume" href="/pages/transfer_call" cta="Transfer Call Node">
+  <Card title="Reception and call transfer" icon="/icons/hugeicons/call-internal.svg" href="/pages/transfer_call" cta="Transfer Call Node">
     Greets callers, understands what they need and transfers them to the right person with context.
   </Card>
-  <Card title="Business process automation" icon="gears" href="/pages/credentials" cta="Integrations">
+  <Card title="Business process automation" icon="/icons/hugeicons/settings-02.svg" href="/pages/credentials" cta="Integrations">
     Chains several systems in one call: verify an identity, read a record, apply a rule, write the result back.
   </Card>
-  <Card title="Surveys and feedback" icon="square-poll-vertical" href="/pages/postcall" cta="Post-Call">
+  <Card title="Surveys and feedback" icon="/icons/hugeicons/chart-histogram.svg" href="/pages/postcall" cta="Post-Call">
     Runs a structured survey after a purchase or a visit and delivers the answers as clean data.
   </Card>
-</CardGroup>
+</Columns>
 
 This list is not a limit. If a task can be described in a flow and the data is reachable through an API, a Pearl can handle it.
 
@@ -415,7 +399,7 @@ Connect a text agent to the channel your customers already use.
       From BotFather to a live bot in four steps.
     </Card>
   </Tab>
-  <Tab title="Web Widget" icon="browser">
+  <Tab title="Web Widget" icon="/icons/hugeicons/browser.svg">
     A chat widget for your website. You create and configure it from a text agent, style it in the widget studio, then paste one snippet on your pages.
 
     Visitors can type, send voice notes and files, and start a live voice call without leaving the widget. One text agent gives your site a conversational experience in both text and voice.
@@ -427,29 +411,29 @@ Connect a text agent to the channel your customers already use.
     <div className="block dark:hidden"><Frame><img src="/images/light_mode/web-channel-studio-design.png" alt="The Web channel studio, with the widget preview and the Design tab" className="rounded-[14px]" /></Frame></div>
     <div className="hidden dark:block"><Frame><img src="/images/dark_mode/web-channel-studio-design.png" alt="The Web channel studio, with the widget preview and the Design tab" className="rounded-[14px]" /></Frame></div>
 
-    <Card title="Web integration guide" icon="browser" href="/pages/text/channels/web" horizontal>
+    <Card title="Web integration guide" icon="/icons/hugeicons/browser.svg" href="/pages/text/channels/web" horizontal>
       Setup, design, snippet and page API.
     </Card>
   </Tab>
-  <Tab title="Generic API" icon="webhook">
+  <Tab title="Generic API" icon="/icons/hugeicons/webhook.svg">
     Connect any messaging system you own. Your system posts user messages to NLPearl, and NLPearl posts the Pearl's replies and events back to your URL. Both directions are authenticated with a signing secret, and dedicated requests let a human take over and hand back.
 
     **Direction:** inbound and outbound.
 
     **Use it for:** chat inside your mobile or web app, your CRM or helpdesk inbox, any channel NLPearl does not connect natively.
 
-    <Card title="Generic integration guide" icon="webhook" href="/pages/text/channels/generic" horizontal>
+    <Card title="Generic integration guide" icon="/icons/hugeicons/webhook.svg" href="/pages/text/channels/generic" horizontal>
       Webhooks, events, security and limits.
     </Card>
   </Tab>
-  <Tab title="SMS" icon="comment-sms">
+  <Tab title="SMS" icon="/icons/hugeicons/message-02.svg">
     Text messaging through your Twilio account. Connect Twilio once, import an SMS-enabled number and assign it to your Pearl.
 
     **Direction:** inbound and outbound.
 
     **Use it for:** appointment and payment reminders, re-engagement, two-way support by text.
 
-    <Card title="SMS integration guide" icon="comment-sms" href="/pages/text/channels/sms" horizontal>
+    <Card title="SMS integration guide" icon="/icons/hugeicons/message-02.svg" href="/pages/text/channels/sms" horizontal>
       Get an SMS-enabled number and import it.
     </Card>
   </Tab>
@@ -459,20 +443,20 @@ Connect a text agent to the channel your customers already use.
 
 ### Run your conversations
 
-<CardGroup cols={2}>
-  <Card title="Inbound" icon="comments" href="/pages/text/inbound">
+<Columns cols={2}>
+  <Card title="Inbound" icon="/icons/hugeicons/message-multiple-01.svg" href="/pages/text/inbound">
     Message limits, response delay, inactivity follow-ups and auto-close.
   </Card>
-  <Card title="Outbound" icon="paper-plane" href="/pages/text/outbound">
+  <Card title="Outbound" icon="/icons/hugeicons/sent.svg" href="/pages/text/outbound">
     Import leads and let the Pearl start the conversation.
   </Card>
-  <Card title="Hand-Off Node" icon="headset" href="/pages/text/handoff_action">
+  <Card title="Hand-Off Node" icon="/icons/hugeicons/customer-support.svg" href="/pages/text/handoff_action">
     Pass the conversation to a human and notify your team by SMS, email or API.
   </Card>
-  <Card title="Post-Chat" icon="message-check" href="/pages/text/postchat">
+  <Card title="Post-Chat" icon="/icons/hugeicons/message-done-01.svg" href="/pages/text/postchat">
     Summary, transcript and collected variables for every chat.
   </Card>
-</CardGroup>
+</Columns>
 
 ## Realtime Speech-to-Speech API
 
@@ -489,7 +473,7 @@ It is the same Pearl you would put on a phone number: same flow, same actions, s
   <Step title="Create a stream token from your backend">
     Call [Create Stream Token](/api-reference/v2/stream/create-token). You get a WebSocket URL and a single-use token valid for 60 seconds. Your API key never reaches the client.
 
-    ```bash Create a stream token
+    ```bash Create a stream token lines
     curl -X POST "https://api.nlpearl.ai/v2/Pearl/$PEARL_ID/Stream/Token" \
       -H "Authorization: Bearer $ACCOUNT_ID:$SECRET_KEY" \
       -H "Content-Type: application/json" \
@@ -504,55 +488,55 @@ It is the same Pearl you would put on a phone number: same flow, same actions, s
   </Step>
 </Steps>
 
-<Tip>
+<Check>
   Use `opus_24000` for web and mobile apps: HD audio at low bandwidth. The default format is `ulaw_8000`, which is phone quality.
-</Tip>
+</Check>
 
 ### What you can build
 
-<CardGroup cols={3}>
-  <Card title="Web and mobile apps" icon="mobile-screen-button">
+<Columns cols={3}>
+  <Card title="Web and mobile apps" icon="/icons/hugeicons/smart-phone-02.svg">
     A talk button inside your product.
   </Card>
-  <Card title="Embedded voice assistants" icon="microchip">
+  <Card title="Embedded voice assistants" icon="/icons/hugeicons/chip.svg">
     A voice for devices and connected hardware.
   </Card>
-  <Card title="Interactive kiosks" icon="display">
+  <Card title="Interactive kiosks" icon="/icons/hugeicons/computer.svg">
     Self-service in stores, lobbies and stations.
   </Card>
-  <Card title="Education apps" icon="graduation-cap">
+  <Card title="Education apps" icon="/icons/hugeicons/mortarboard-01.svg">
     Language practice and spoken tutoring.
   </Card>
-  <Card title="Simulations and training" icon="masks-theater">
+  <Card title="Simulations and training" icon="/icons/hugeicons/theater.svg">
     Role-play for sales, support and interviews.
   </Card>
-  <Card title="Custom voice interfaces" icon="sliders">
+  <Card title="Custom voice interfaces" icon="/icons/hugeicons/preference-horizontal.svg">
     Your design and audio pipeline, our conversation engine.
   </Card>
-</CardGroup>
+</Columns>
 
 ### Start building
 
-<CardGroup cols={2}>
-  <Card title="Realtime API overview" icon="waveform-lines" href="/pages/realtime/overview">
+<Columns cols={2}>
+  <Card title="Realtime API overview" icon="/icons/hugeicons/ai-voice.svg" href="/pages/realtime/overview">
     Prerequisites, audio formats, events and common errors.
   </Card>
-  <Card title="Python quickstart" icon="python" href="/pages/realtime/quickstart">
+  <Card title="Python quickstart" icon="/icons/hugeicons/python.svg" href="/pages/realtime/quickstart">
     Talk to your Pearl from a terminal with one script.
   </Card>
-  <Card title="Browser app" icon="chrome" href="/pages/realtime/browser">
+  <Card title="Browser app" icon="/icons/hugeicons/chrome.svg" href="/pages/realtime/browser">
     A working web page with a Node.js server that keeps your key safe.
   </Card>
-  <Card title="API Authorization" icon="key" href="/api-reference/authorization">
+  <Card title="API Authorization" icon="/icons/hugeicons/key-01.svg" href="/api-reference/authorization">
     An API key, or an OAuth app with the `pearls:stream` scope.
   </Card>
-  <Card title="Create Stream Token" icon="ticket" href="/api-reference/v2/stream/create-token">
+  <Card title="Create Stream Token" icon="/icons/hugeicons/ticket-01.svg" href="/api-reference/v2/stream/create-token">
     Reference for the token request and response.
   </Card>
-  <Card title="Stream WebSocket" icon="tower-broadcast" href="/api-reference/v2/stream/websocket">
+  <Card title="Stream WebSocket" icon="/icons/hugeicons/live-streaming-01.svg" href="/api-reference/v2/stream/websocket">
     Reference for messages, audio frames and limits.
   </Card>
-</CardGroup>
+</Columns>
 
 <Note>
   Looking for voice on your website without writing audio code? The [Web Widget](/pages/text/channels/web) adds text and voice with a single snippet.
@@ -565,7 +549,7 @@ It is the same Pearl you would put on a phone number: same flow, same actions, s
 <div className="tabs-frame">
 
 <Tabs>
-  <Tab title="Voice Studio" icon="microphone-lines">
+  <Tab title="Voice Studio" icon="/icons/hugeicons/mic-01.svg">
     The no-code way, inside the platform.
 
     - Type a line, pick a voice and generate audio you can play and download.
@@ -575,11 +559,11 @@ It is the same Pearl you would put on a phone number: same flow, same actions, s
     <div className="block dark:hidden"><Frame><img src="/images/light_mode/voice-studio-overview.png" alt="The Text to Speech page, with the draft, the voice settings and the generations" className="rounded-[14px]" /></Frame></div>
     <div className="hidden dark:block"><Frame><img src="/images/dark_mode/voice-studio-overview.png" alt="The Text to Speech page, with the draft, the voice settings and the generations" className="rounded-[14px]" /></Frame></div>
 
-    <Card title="Voice Studio" icon="microphone-lines" href="/pages/voice_studio" horizontal>
+    <Card title="Voice Studio" icon="/icons/hugeicons/mic-01.svg" href="/pages/voice_studio" horizontal>
       Text to speech, voice library and voice cloning.
     </Card>
   </Tab>
-  <Tab title="Speech API" icon="code">
+  <Tab title="Speech API" icon="/icons/hugeicons/source-code.svg">
     The same model, from your own code.
 
     - [Text to Speech](/api-reference/v2/speech/text-to-speech) returns a complete audio clip.
@@ -587,7 +571,7 @@ It is the same Pearl you would put on a phone number: same flow, same actions, s
     - [Clone a Voice](/api-reference/v2/speech/clone-voice) creates a voice from a recording and returns its voice ID.
     - [Get Voices](/api-reference/v2/pearlSettings/get-voices) lists the voices you can use.
 
-    ```bash Generate speech
+    ```bash Generate speech lines
     curl -X POST "https://api.nlpearl.ai/v2/Speech" \
       -H "Authorization: Bearer $ACCOUNT_ID:$SECRET_KEY" \
       -H "Content-Type: application/json" \
@@ -615,19 +599,19 @@ The NLPearl REST API is served from `https://api.nlpearl.ai`. Use it to manage P
 
 Every request carries an `Authorization` header. Use an **API secret key** for your own backend, with full access to the workspace. Use an **OAuth 2.0 app** when access must be limited to specific scopes, for example in a third-party integration.
 
-<CardGroup cols={3}>
-  <Card title="Quick Start" icon="rocket" href="/api-reference/api_quickstart">
+<Columns cols={3}>
+  <Card title="Quick Start" icon="/icons/hugeicons/rocket-01.svg" href="/api-reference/api_quickstart">
     Credentials and setup in four steps.
   </Card>
-  <Card title="API Secret Key" icon="key" href="/api-reference/api_secret_key">
+  <Card title="API Secret Key" icon="/icons/hugeicons/key-01.svg" href="/api-reference/api_secret_key">
     One key, full workspace access.
   </Card>
-  <Card title="OAuth 2.0" icon="shield-check" href="/api-reference/oauth">
+  <Card title="OAuth 2.0" icon="/icons/hugeicons/security-check.svg" href="/api-reference/oauth">
     Scoped tokens, valid for one hour.
   </Card>
-</CardGroup>
+</Columns>
 
-```bash First request: list your Pearls
+```bash First request: list your Pearls lines
 curl "https://api.nlpearl.ai/v2/Pearl" \
   -H "Authorization: Bearer $ACCOUNT_ID:$SECRET_KEY"
 ```
@@ -649,48 +633,48 @@ These links point to v2. The v1 endpoints are documented alongside them, and the
 
 ### Guides for builders
 
-<CardGroup cols={2}>
-  <Card title="Building a Pearl Flow" icon="diagram-project" href="/api-reference/building_a_flow">
+<Columns cols={2}>
+  <Card title="Building a Pearl Flow" icon="/icons/hugeicons/hierarchy-square-01.svg" href="/api-reference/building_a_flow">
     Describe a complete agent as a graph of nodes and transitions.
   </Card>
-  <Card title="Pearl Flow Variables Guidance" icon="square-root-variable" href="/api-reference/flow_variables">
+  <Card title="Pearl Flow Variables Guidance" icon="/icons/hugeicons/2nd-bracket.svg" href="/api-reference/flow_variables">
     Use variables correctly when you build flows through the API.
   </Card>
-  <Card title="Webhooks" icon="webhook" href="/pages/webhooks">
+  <Card title="Webhooks" icon="/icons/hugeicons/webhook.svg" href="/pages/webhooks">
     Call and lead events, payload formats and delivery rules.
   </Card>
-  <Card title="IP Whitelisting" icon="shield-check" href="/pages/ip_whitelist">
+  <Card title="IP Whitelisting" icon="/icons/hugeicons/security-check.svg" href="/pages/ip_whitelist">
     Allow NLPearl's addresses when your endpoints sit behind a firewall.
   </Card>
-</CardGroup>
+</Columns>
 
 ## Keep exploring
 
-<CardGroup cols={2}>
-  <Card title="Billing" icon="wallet" href="/pages/billing">
+<Columns cols={2}>
+  <Card title="Billing" icon="/icons/hugeicons/wallet-01.svg" href="/pages/billing">
     Plans, credits and auto recharge.
   </Card>
-  <Card title="Agents" icon="users" href="/pages/agents">
+  <Card title="Agents" icon="/icons/hugeicons/user-group.svg" href="/pages/agents">
     Capacity for simultaneous conversations.
   </Card>
-  <Card title="Users & Workspaces" icon="users-gear" href="/pages/users_workspaces">
+  <Card title="Users & Workspaces" icon="/icons/hugeicons/user-multiple-02.svg" href="/pages/users_workspaces">
     Invite your team and set permissions.
   </Card>
-  <Card title="Account Security Settings" icon="lock" href="/pages/security">
+  <Card title="Account Security Settings" icon="/icons/hugeicons/square-lock-02.svg" href="/pages/security">
     Protect access to your account.
   </Card>
-</CardGroup>
+</Columns>
 
 ## Stay up to date
 
-<CardGroup cols={3}>
-  <Card title="Changelog" icon="clock-rotate-left" color="#9BC15E" href="https://nlpearl.ai/changelog">
+<Columns cols={3}>
+  <Card title="Changelog" icon="/icons/hugeicons/time-quarter-pass.svg" color="#9BC15E" href="https://nlpearl.ai/changelog">
     Release notes: new features, improvements and fixes.
   </Card>
-  <Card title="LinkedIn" icon="linkedin" color="#0A66C2" href="https://www.linkedin.com/company/nlpearl/">
+  <Card title="LinkedIn" icon="/icons/hugeicons/linkedin-01.svg" color="#0A66C2" href="https://www.linkedin.com/company/nlpearl/">
     Follow product news and announcements.
   </Card>
-  <Card title="Contact support" icon="life-ring" color="#F97316" href="mailto:support@nlpearl.ai">
+  <Card title="Contact support" icon="/icons/hugeicons/help-circle.svg" color="#F97316" href="mailto:support@nlpearl.ai">
     Questions or an Enterprise need? Write to us.
   </Card>
-</CardGroup>
+</Columns>

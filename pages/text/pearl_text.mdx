@@ -1,36 +1,19 @@
 ---
 title: "Pearl Text"
 sidebarTitle: "Overview"
-description: "Build AI text agents that message your customers over SMS, WhatsApp, Telegram, and your own messaging systems - on inbound and outbound conversations."
-icon: "messages"
+description: "Build AI text agents that message your customers wherever they are: over SMS, WhatsApp, Telegram, a chat widget on your website, or your own messaging system."
+icon: "/icons/hugeicons/message-multiple-01.svg"
 iconType: "light"
 ---
 
-<div className="block dark:hidden">
-  <Frame>
-    <div className="p-1">
-      <img
-        src="/images/light_mode/pearl-text-cover.png"
-        alt="Pearl Text cover"
-        className="rounded-[14px]"
-      />
-    </div>
-  </Frame>
-</div>
-
-<div className="hidden dark:block">
-  <Frame>
-    <div className="p-1">
-      <img
-        src="/images/dark_mode/pearl-text-cover.png"
-        alt="Pearl Text cover"
-        className="rounded-[14px]"
-      />
-    </div>
-  </Frame>
-</div>
-
----
+<div className="nl-cover"><iframe
+  src="https://www.youtube.com/embed/ioi0H7Ow7k0"
+  title="NLPearl - Pearl Text"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  allowFullScreen
+  style={{ width: '100%', aspectRatio: '16/9', borderRadius: '0.5rem' }}
+></iframe></div>
 
 ## What is Pearl Text?
 
@@ -46,23 +29,22 @@ Pearl Text supports written conversations in any language, with no language or v
 Pearl Text and [Pearl Voice](/pages/pearl_voice) run on the same platform: the same builder, the same actions and variables, and the same post-conversation data, so your text and voice agents work the same way.
 </Note>
 
----
-
 ## How it works
 
 <Steps>
-  <Step title="Build your agent" icon="wand-magic-sparkles">
+  <Step title="Build your agent" icon="/icons/hugeicons/ai-magic.svg">
     Use [PearlVibe](/pages/pearl_vibe) - the same builder as Pearl Voice - to define your agent's personality, knowledge base, conversation logic, and connected actions from a single prompt-driven interface.
   </Step>
-  <Step title="Connect your channels" icon="comments">
+  <Step title="Connect your channels" icon="/icons/hugeicons/message-multiple-01.svg">
     Deploy your agent on [inbound](/pages/text/inbound) channels, such as a [Web](/pages/text/channels/web) chat on your site, to answer messages instantly, or launch [outbound](/pages/text/outbound) campaigns to reach customers over [SMS](/pages/text/channels/sms), [WhatsApp](/pages/text/channels/whatsapp), [Telegram](/pages/text/channels/telegram), Glassix, or the [Generic](/pages/text/channels/generic) channel.
   </Step>
-  <Step title="Monitor and optimize" icon="chart-mixed">
+  <Step title="Monitor and optimize" icon="/icons/hugeicons/chart-ring.svg">
     Review [Post-Chat](/pages/text/postchat) summaries, transcripts, and extracted variables for every conversation, then iterate on your agent's behavior.
   </Step>
 </Steps>
 
----
+<div className="block dark:hidden"><Frame><img src="/images/light_mode/pearl-text-chat-details.png" alt="A finished chat, with its summary, details, variables and transcript" className="rounded-[14px]" /></Frame></div>
+<div className="hidden dark:block"><Frame><img src="/images/dark_mode/pearl-text-chat-details.png" alt="A finished chat, with its summary, details, variables and transcript" className="rounded-[14px]" /></Frame></div>
 
 ## Use cases
 
@@ -91,8 +73,6 @@ Pearl Text fits a wide range of written conversations, across both inbound chann
   </Tab>
 </Tabs>
 
----
-
 ## Model
 
 Text agents run on one of two text models, billed per message. Pricing is relative to the **Standard Rate** (Pearl Swan).
@@ -104,8 +84,6 @@ Text agents run on one of two text models, billed per message. Pricing is relati
 
 See [Pearl Model](/pages/text/agent_customization#pearl-model) to change it.
 
----
-
 ## Images, voice notes, and documents
 
 Customers can send more than text. Pearl reads what they attach, up to **20 MB** per file. An attachment is billed only when a customer sends one.
@@ -115,6 +93,8 @@ Customers can send more than text. Pearl reads what they attach, up to **20 MB**
 | **Images** — screenshots, photos, scans | JPG, PNG, WEBP, GIF | **Vision**, per image |
 | **Voice notes and audio messages** | OGG, MP3, M4A, WAV, WEBM | **Audio input**, per started minute |
 | **Documents** | PDF, TXT, DOCX | Per 50,000 characters read |
+
+Pearl can also pass these images and documents on: attach them to an email, send them to your API, or link them in a notification. See [File variables](/pages/variables#file-variables).
 
 ### Media settings
 
@@ -131,50 +111,46 @@ Each channel has two media settings. Set them when you connect a Web, Generic, o
 - A **voice reply** is spoken with the voice of your Pearl's agent for the language it answers in (see [Agent Names, Languages & Voices](/pages/text/agent_customization#agent-name)), and costs the same as a text message. A reply longer than 1,500 characters, or in a language with no voice, goes out as text. Customers can ask for text only, or for voice replies, at any time.
 - An attachment Pearl doesn't take (turned off, too large, or of an unsupported kind) uses no credits.
 
----
-
 ## Get Started
 
-<CardGroup cols={2}>
+<Columns cols={2}>
 
-<Card title="Actions" icon="bolt" iconType="light" href="/pages/email_action">
+<Card title="Actions" icon="/icons/hugeicons/flash.svg" iconType="light" href="/pages/email_action">
   Execute real-time actions mid-conversation: send emails, hand off to a human, and call your APIs.
 </Card>
 
-<Card title="Post-Chat" icon="message-check" iconType="light" href="/pages/text/postchat">
+<Card title="Post-Chat" icon="/icons/hugeicons/message-done-01.svg" iconType="light" href="/pages/text/postchat">
   Access structured summaries, transcripts, and extracted variables for every conversation.
 </Card>
 
-<Card title="Inbound" icon="inbox-in" iconType="light" href="/pages/text/inbound">
+<Card title="Inbound" icon="/icons/hugeicons/call-incoming-03.svg" iconType="light" href="/pages/text/inbound">
   Deploy agents on inbound channels to answer messages instantly and route conversations.
 </Card>
 
-<Card title="Outbound" icon="paper-plane" iconType="light" href="/pages/text/outbound">
+<Card title="Outbound" icon="/icons/hugeicons/sent.svg" iconType="light" href="/pages/text/outbound">
   Launch outbound messaging campaigns to reach customers proactively at scale.
 </Card>
 
-</CardGroup>
-
----
+</Columns>
 
 ## Next steps
 
-<CardGroup cols={2}>
+<Columns cols={2}>
 
-<Card title="PearlVibe" icon="wand-magic-sparkles" iconType="light" href="/pages/pearl_vibe">
+<Card title="PearlVibe" icon="/icons/hugeicons/ai-magic.svg" iconType="light" href="/pages/pearl_vibe">
   Build and customize your agent's logic, knowledge, and actions from a single prompt.
 </Card>
 
-<Card title="Variables" icon="brackets-curly" iconType="light" href="/pages/variables">
+<Card title="Variables" icon="/icons/hugeicons/2nd-bracket.svg" iconType="light" href="/pages/variables">
   Collect, store, and reuse data during conversations - from user inputs to CRM lookups.
 </Card>
 
-<Card title="API Quick Start" icon="code" iconType="light" href="/api-reference/api_quickstart">
+<Card title="API Quick Start" icon="/icons/hugeicons/source-code.svg" iconType="light" href="/api-reference/api_quickstart">
   Integrate NLPearl programmatically via the REST API.
 </Card>
 
-<Card title="Pearl Voice" icon="phone-volume" iconType="light" href="/pages/pearl_voice">
+<Card title="Pearl Voice" icon="/icons/hugeicons/call-internal.svg" iconType="light" href="/pages/pearl_voice">
   Pair your text agents with AI voice agents for connected, cross-channel conversations.
 </Card>
 
-</CardGroup>
+</Columns>

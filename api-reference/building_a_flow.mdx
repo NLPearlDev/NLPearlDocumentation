@@ -1,9 +1,13 @@
 ---
 title: Building a Pearl Flow
-description: 'How to build a Pearl as a graph of nodes and transitions through the API, for both Voice and Text.'
-icon: "diagram-project"
+description: "Build a Pearl through the API as a graph of nodes and transitions, for both Voice and Text: the node types, their IDs, how transitions work, and how the opening is set."
+icon: "/icons/hugeicons/hierarchy-square-01.svg"
 iconType: "light"
 ---
+
+import { DocsCover } from "/snippets/docs-cover.jsx";
+
+<div className="nl-cover"><Frame><DocsCover badge="api" alt="NLPearl API cover" /></Frame></div>
 
 A **Pearl** can be driven in one of two ways:
 
@@ -20,8 +24,6 @@ Endpoints for node-graph Pearls:
 - **Read back**: [Get Pearl Settings](/api-reference/v2/pearlFlow/get-pearl-flow)
 </Note>
 
----
-
 ## The mental model
 
 A Pearl flow is a **directed graph**:
@@ -35,8 +37,6 @@ You send the whole graph in the `pearl.nodes` array. You do not draw the graph v
 <Note>
 The words "call" and "EndCall" are kept for both channels. On a Text Pearl they simply mean the conversation and the end-of-conversation node.
 </Note>
-
----
 
 ## Node types
 
@@ -61,11 +61,9 @@ Every node has a `nodeType` (an integer). This is the single most important fiel
 Sending a node type that is not allowed for the channel is rejected. For example an SMS node (`50`) or a TransferCall node (`60`) in a Text Pearl, or a HandoffChatToHuman node (`31`) in a Voice Pearl.
 </Note>
 
----
-
 ## Anatomy of a node
 
-```json
+```json lines
 {
   "nodeId": "triage",
   "name": "Triage the caller",
@@ -94,8 +92,6 @@ Sending a node type that is not allowed for the channel is rejected. For example
 <Note>
 Only fields marked `🧩 May support variables` accept the `{variableId}` syntax. See [Flow Variables](/api-reference/flow_variables) for the full variable system.
 </Note>
-
----
 
 ## Node IDs and transitions
 
@@ -133,13 +129,11 @@ Write transition names as readable **conditions**, not code. Use "Age greater th
 { "name": "Wants to reschedule", "toNodeId": "reschedule" }
 ```
 
----
-
 ## The opening
 
 Every flow needs an entry point. In most flows that is a single **OpeningSentence** node (`nodeType: 2`).
 
-```json
+```json lines
 {
   "nodeId": "opening",
   "name": "Greeting",
@@ -167,8 +161,6 @@ Because of this, the opening rules are strict:
 - **Without a PreCallAPI**: exactly **one** OpeningSentence node.
 - **With a PreCallAPI**: **one or two** OpeningSentence nodes (see the next section).
 
----
-
 ## Pre-call API
 
 A **PreCallAPI** node (`nodeType: 3`) runs an API call **before** the conversation starts, typically to look the customer up so the opening can be personalized. A flow may contain **at most one** PreCallAPI node.
@@ -188,7 +180,7 @@ Its transitions are special: each one must set `apiResult`, and each one must le
 
 **Two openings (branch on the outcome):** the Success transition leads to the "known customer" opening, the Failure transition to the "unknown customer" opening. They must point at two different OpeningSentence nodes.
 
-```json
+```json lines
 {
   "nodeId": "lookup",
   "name": "Customer lookup",
@@ -211,8 +203,6 @@ Its transitions are special: each one must set `apiResult`, and each one must le
 
 Here `method: 1` is a GET (see the method codes under [Action nodes](#action-nodes)). `outputBody` maps a field of the API response onto a flow variable so the opening can use `{firstName}`.
 
----
-
 ## Connecting nodes into a sequence
 
 A flow is only valid when it is fully connected. The rules:
@@ -223,7 +213,7 @@ A flow is only valid when it is fully connected. The rules:
 
 A simple linear chain looks like this (order in the array does not matter, the `toNodeId` links do the wiring):
 
-```json
+```json lines
 "nodes": [
   {
     "nodeId": "opening",
@@ -258,11 +248,9 @@ A simple linear chain looks like this (order in the array does not matter, the `
 ]
 ```
 
-<Tip>
+<Check>
 Give the EndCall node a stable ID like `endCall` and point every terminal branch at it. It keeps the graph easy to reason about, and every action node (transfer, SMS, email) should ultimately continue to it.
-</Tip>
-
----
+</Check>
 
 ## Action nodes
 
@@ -278,7 +266,7 @@ Action nodes do work instead of talking. Each carries the settings object that m
 
 `apiSettings` (`method` codes: `1` GET, `2` POST, `3` PUT, `4` DELETE, `5` PATCH):
 
-```json
+```json lines
 {
   "nodeId": "checkAvail",
   "name": "Check availability",
@@ -310,7 +298,7 @@ A TransferCall node behaves differently depending on how it is reached, and this
 | **Wired** (another node has a transition into it) | **Not allowed** | The flow decides when the transfer happens. |
 | **Floating** (no incoming transition) | **Required** | The agent fires the transfer on its own, based on the description, from anywhere in the call. |
 
-```json
+```json lines
 {
   "nodeId": "toBilling",
   "name": "Transfer to billing",
@@ -326,8 +314,6 @@ A TransferCall node behaves differently depending on how it is reached, and this
 A TransferCall node does **not** need an outgoing transition. Once the call is handed off there is nothing left to branch on, so the platform connects it **straight to the EndCall node** on its own. This holds whether the transfer is **wired** (it has an incoming transition) or **floating** (it has none): in both cases you can leave its `transitions` empty and the post-call flow still runs. The `{ "name": "Continue", "toNodeId": "endCall" }` transition shown above is therefore optional.
 </Note>
 
----
-
 ## Post-call actions
 
 Post-call actions run **after** the conversation ends. They are fire-and-forget: the platform sends them and moves on, so they never have transitions and their result is not captured.
@@ -339,7 +325,7 @@ The structure has two parts:
 
 When the call ends, the platform evaluates all of EndCall's transitions at once. Each condition that is true triggers its container, and multiple containers can fire in parallel (logical OR). Use a transition named "Always" for a container that should run on every call.
 
-```json
+```json lines
 "nodes": [
   {
     "nodeId": "endCall",
@@ -396,8 +382,6 @@ When the call ends, the platform evaluates all of EndCall's transitions at once.
 Post-call actions are the only place where **post-call variables** (`post_call_summary`, `post_call_transcript`, `post_call_recording`, ...) are available. See [Flow Variables](/api-reference/flow_variables).
 </Note>
 
----
-
 ## Voice vs Text
 
 The node logic above is identical for both channels. The differences are the node types allowed, the model, and a few channel fields.
@@ -418,7 +402,7 @@ The node logic above is identical for both channels. The differences are the nod
 
 By default, the agent waits for the caller to reply after a node's script. Set `autoContinue` to `true` on an OpeningSentence or Dialogue node and the agent moves on to the next step right after speaking. Use it on lines that don't ask the caller anything, such as a disclaimer or a short explanation. It is the **Auto Continue** switch of the [Dialogue node](/pages/dialogue) in the flow editor.
 
-```json
+```json lines
 {
   "nodeId": "disclaimer",
   "name": "Recording disclaimer",
@@ -439,7 +423,7 @@ By default, the agent waits for the caller to reply after a node's script. Set `
 
 The Text equivalent of a transfer. It hands the conversation to a human and can fire inline notifications through its `handOffAction` array. Those sub-actions may be SMS (`50`), Email (`51`), or API (`40`), have **no transitions** of their own, and the Hand-Off node itself transitions to EndCall.
 
-```json
+```json lines
 {
   "nodeId": "handoff",
   "name": "Escalate to a human",
@@ -467,15 +451,13 @@ The Text equivalent of a transfer. It hands the conversation to a human and can 
 
 See the [Hand-Off node](/pages/text/handoff_action) guide for the full behavior.
 
----
-
 ## Creating vs updating
 
 ### Create
 
 Send the whole thing at once. The request wrapper is the same shape for both channels (only the settings variant differs):
 
-```json
+```json lines
 {
   "name": "Bright Dental Reception",
   "pearl": {
@@ -513,8 +495,6 @@ There is no partial edit of a single node. To change one node you resend the ent
 The channel patch works field by field: sending `{ "inbound": { "waitingSentence": "..." } }` changes only the waiting sentence and preserves everything else. This is why `inbound`/`outbound` behave as a patch while `pearl` does not.
 </Note>
 
----
-
 ## Validation checklist
 
 Before you send a flow, confirm:
@@ -529,21 +509,19 @@ Before you send a flow, confirm:
 - [ ] Transition names are **unique within their node** and written as plain-language conditions.
 - [ ] `autoContinue: true` only on OpeningSentence and Dialogue nodes, and **never on a Text Pearl**.
 
----
-
 ## Related
 
-<CardGroup cols={2}>
-  <Card title="Flow Variables" icon="square-root-variable" iconType="light" href="/api-reference/flow_variables">
+<Columns cols={2}>
+  <Card title="Flow Variables" icon="/icons/hugeicons/2nd-bracket.svg" iconType="light" href="/api-reference/flow_variables">
     The `{variableId}` syntax, variable groups, and built-in variables.
   </Card>
-  <Card title="API Node" icon="code" iconType="light" href="/pages/api_action">
+  <Card title="API Node" icon="/icons/hugeicons/source-code.svg" iconType="light" href="/pages/api_action">
     Request body, headers, credentials, and response output schema.
   </Card>
-  <Card title="Get Pearl Settings" icon="gear" iconType="light" href="/api-reference/v2/pearlFlow/get-pearl-flow">
+  <Card title="Get Pearl Settings" icon="/icons/hugeicons/settings-01.svg" iconType="light" href="/api-reference/v2/pearlFlow/get-pearl-flow">
     Read the current flow back before updating it.
   </Card>
-  <Card title="Hand-Off Node" icon="headset" iconType="light" href="/pages/text/handoff_action">
+  <Card title="Hand-Off Node" icon="/icons/hugeicons/customer-support.svg" iconType="light" href="/pages/text/handoff_action">
     Escalate a Text conversation to a human.
   </Card>
-</CardGroup>
+</Columns>

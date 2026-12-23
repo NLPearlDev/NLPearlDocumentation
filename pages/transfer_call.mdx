@@ -1,10 +1,11 @@
 ---
 title: "Transfer Call Node"
-icon: "phone-volume"
+description: "Hand the live call off to another phone number, so your Pearl can bring a human or another line into the conversation, with an optional briefing first."
+icon: "/icons/hugeicons/call-internal.svg"
 iconType: "light"
 ---
 
-<Callout icon="phone" color="#2563EB" iconType="regular">Available on **voice Pearls** only. Text Pearls use the [**Hand-Off**](/pages/text/handoff_action) node to route conversations to a human.</Callout>
+<div className="nl-only" data-only="voice">Voice Pearls only</div>
 
 <div className="block dark:hidden">
   <Frame>
@@ -30,7 +31,7 @@ iconType: "light"
   </Frame>
 </div>
 
-The **Transfer Call** node hands the live call off to another phone number, so your Pearl can bring a human or another line into the conversation.
+The **Transfer Call** node hands the live call off to another phone number, so your Pearl can bring a human or another line into the conversation. On text Pearls, use the [**Hand-Off**](/pages/text/handoff_action) node instead to route conversations to a human.
 
 ## What it does
 
@@ -58,8 +59,6 @@ You can use both patterns in one flow: place scripted transfers inline through t
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/transfer-canvas.png" alt="Floating Transfer Call node on the canvas, with no incoming transition" className="rounded-[14px]" /></Frame></div>
 
 To configure the node by hand, click it on the canvas and open it with the pencil of its tile in the chat (**Manual edit**), or hover it and click **Edit Manually**. Your changes are kept once you click **Save Changes**.
-
----
 
 ## How to Configure
 
@@ -100,8 +99,6 @@ To configure the node by hand, click it on the canvas and open it with the penci
   </Step>
 </Steps>
 
----
-
 ## Transfer types
 
 A Transfer Call can happen in two ways, controlled by the **Warm Transfer** switch.
@@ -133,7 +130,7 @@ If a variable of the intro has no value yet, Pearl first tries to fill it from t
 Transfer Call is **terminal**: the call leaves Pearl, so the node has no **Transitions** tab. Validation flags *"Missing Phone Number"*, and *"Missing Trigger Description"* when the node is floating.
 </Note>
 
-<Card icon="circle-info" iconType="light">
+<Card icon="/icons/hugeicons/information-circle.svg" iconType="light">
 ### Important Considerations
 
 **Country restriction on NLPearl numbers**: when the call runs on a phone number purchased from NLPearl, the transfer destination must be a number from the same country. A transfer to another country is refused during the call: the caller stays with your Pearl, and the failed transfer appears in the call's Event Log. Numbers connected through [Twilio](/pages/twilio_integration) or [Custom VoIP](/pages/custom_voip) have no such restriction.

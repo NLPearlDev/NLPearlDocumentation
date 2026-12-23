@@ -1,6 +1,7 @@
 ---
 title: "Knowledge Base"
-icon: "book"
+description: "Give your Pearl the background it needs to answer well on calls: your company description, the files it can search, its memory, and keywords for speech recognition."
+icon: "/icons/hugeicons/book-03.svg"
 iconType: "light"
 ---
 
@@ -30,8 +31,6 @@ iconType: "light"
 
 Before your Pearl can answer questions accurately, it needs context. This step helps define the essential background information your agent will rely on during conversations.
 
----
-
 ## Company Name
 
 These settings live in the **Knowledge Base** tab of your Pearl's editor (**Edit Pearl** in the **Settings** of the Pearl's page). Changes are saved automatically in your Pearl's draft: publish the Pearl to use them in live calls.
@@ -41,16 +40,12 @@ Give your Pearl the name of the company it represents. This name may be used whe
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/knowledge-base-screen.png" alt="The Company Name field in the Knowledge Base tab" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/knowledge-base-screen.png" alt="The Company Name field in the Knowledge Base tab" className="rounded-[14px]" /></Frame></div>
 
----
-
 ## Company Description
 
 Add a brief company description including your industry, mission, or key services. This allows Pearl to answer questions with more contextual relevance. It's **required**, up to **500 characters**: a few sentences are enough.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/knowledge-base-screen-5.png" alt="The Company Description field in the Knowledge Base tab" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/knowledge-base-screen-5.png" alt="The Company Description field in the Knowledge Base tab" className="rounded-[14px]" /></Frame></div>
-
----
 
 ## Pearl Knowledge Base
 
@@ -90,9 +85,9 @@ These caps apply **per Pearl**: they cover every file attached to that Pearl's K
 
 There is no page limit and no character cap on an individual document, only the shared 25 MB and character totals apply. The free-text field has its own 20,000-character budget and does **not** consume the characters reserved for files.
 
-<Tip>
+<Check>
 Once the text extracted from your files passes **100,000 characters**, a usage gauge appears next to your files (e.g. *17% of 1M characters*). It turns red if you go over the limit.
-</Tip>
+</Check>
 
 <Warning>
 Pearl uses the **text extracted** from your `.pdf`, `.docx`, and `.txt` files. Standalone image files can't be uploaded, so make sure anything Pearl needs to answer with exists as text in the document.
@@ -110,8 +105,6 @@ You can also add, download, and remove the files of a published Pearl with the A
 If you publish a draft from the editor after adding files through the API, the draft's file list replaces them: the files added through the API are removed.
 </Warning>
 
----
-
 ## Memory
 
 When enabled, Pearl remembers the user or lead, allowing it to seamlessly continue conversations from where they left off. Choose **On** or **Off** (off by default).
@@ -125,12 +118,12 @@ How it works:
 - Pearls in a [group](/pages/pearl_groups) with **Shared Memory** turned on share the same profiles.
 - No phone number, no memory: for example, a [stream call](/pages/stream/overview) started without an `endUserId` is neither remembered nor recognized.
 
-<Tip>
+<Check>
 This feature is particularly useful for:
 - Multi-step processes  
 - Follow-ups  
 - Any scenario where continuity matters
-</Tip>
+</Check>
 
 <Card>
 ### Example use case: Hospitality
@@ -149,8 +142,6 @@ Memory is never cleared automatically. To give a phone number a fresh start, res
 
 This is especially important in contexts like hospitality: when a guest checks out, have your system reset the memory of their number, so the next guest starts with a clean experience.
 </Info>
-
----
 
 ## Speech Recognition Keywords
 
@@ -182,8 +173,6 @@ Here's how you'd define it:
 Write the variants the way a transcription would spell them, as real words, not as phonetic spellings: if the caller's "FluffoBun" comes out as "fluffy bun", Pearl now reads it as FluffoBun.
 </Card>
 
----
-
 ## Speech Output Pronunciations
 
 Speech Output Pronunciations let you fine-tune how Pearl *pronounces* specific words or short phrases out loud. You provide the text as it appears (**Pearl says**) and a simple phonetic respelling of how it should actually sound (**Caller hears**).
@@ -194,6 +183,8 @@ Speech Output Pronunciations let you fine-tune how Pearl *pronounces* specific w
 Whenever Pearl is about to speak a word or phrase listed in **Pearl says**, it uses the **Caller hears** respelling instead. It changes the **audio only**: your scripts, variables, and node text stay exactly as you wrote them.
 
 Matching is on **whole words or phrases**, regardless of case (`dr.` matches `Dr.`). When two entries overlap, the longest one applies first.
+
+Chinese, Japanese, and Thai are written without spaces, so an entry in one of these languages matches **anywhere in the sentence**, even inside a longer word. List the full word or phrase rather than a single character: `行` alone would also change `銀行`.
 
 Reach for it whenever text-to-speech mispronounces something important, such as:
 

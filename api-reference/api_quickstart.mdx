@@ -1,47 +1,26 @@
 ---
 title: Quick Start
-description: 'Get started with the NLPearl.AI API by following these simple steps to set up your subscription, API secret key, and authentication.'
-icon: "rocket"
+description: "Get started with the NLPearl API in a few simple steps: set up your subscription, create your API secret key, and authenticate your first request to the API."
+icon: "/icons/hugeicons/rocket-01.svg"
 iconType: "light"
 ---
 
+import { DocsCover } from "/snippets/docs-cover.jsx";
 
-<div className="block dark:hidden">
-  <Frame>
-    <div className="p-1">
-      <img
-        src="/images/dark_mode/api-quickstart-cover.svg"
-        alt="NLPearl.AI API cover"
-        className="rounded-[14px]"
-      />
-    </div>
-  </Frame>
-</div>
+<div className="nl-cover"><Frame><DocsCover badge="api" alt="NLPearl API cover" /></Frame></div>
 
-<div className="hidden dark:block">
-  <Frame>
-    <div className="p-1">
-      <img
-        src="/images/dark_mode/api-quickstart-cover.svg"
-        alt="NLPearl.AI API cover"
-        className="rounded-[14px]"
-      />
-    </div>
-  </Frame>
-</div>
+## Quick Start with NLPearl API
 
-## Quick Start with NLPearl.AI API
-
-Getting started with the NLPearl.AI API is straightforward. Follow these steps to set up your subscription, create an API secret key, and authenticate your API requests.
+Getting started with the NLPearl API is straightforward. Follow these steps to set up your subscription, create an API secret key, and authenticate your API requests.
 
 
 ### Step 1: Choose a Subscription
 
-Before you can use the NLPearl.AI API, you need to select a subscription plan that suits your needs. See [Billing](/pages/billing) to view and choose the plan that best fits your requirements.
+Before you can use the NLPearl API, you need to select a subscription plan that suits your needs. See [Billing](/pages/billing) to view and choose the plan that best fits your requirements.
 
 ### Step 2: Create Your Credentials
 
-To interact with the NLPearl.AI API, you need credentials. Open **Settings** on the platform, select the **API Access** page, and create one of the two:
+To interact with the NLPearl API, you need credentials. Open **Settings** on the platform, select the **API Access** page, and create one of the two:
 
 - An [**API secret key**](/api-reference/api_secret_key) - full access to your workspace, for code you own and run yourself. Store it securely.
 - An [**OAuth 2.0 app**](/api-reference/oauth) - a Client ID and Client Secret with only the [scopes](/api-reference/oauth#scopes) you select, for a third-party integration or an app that should reach only part of your workspace.
@@ -57,11 +36,11 @@ Your Account ID is required to authenticate with an API secret key. Open **Setti
 To authenticate your API requests, include your credentials in the header of each request. Check the guide that matches the credentials you created:
 
 
-<CardGroup cols={2}>
+<Columns cols={2}>
 
   <Card
     title="API Secret Key"
-    icon="key"
+    icon="/icons/hugeicons/key-01.svg"
     iconType="light"
     href="/api-reference/api_secret_key"
   >
@@ -69,14 +48,39 @@ To authenticate your API requests, include your credentials in the header of eac
   </Card>
   <Card
     title="OAuth 2.0"
-    icon="shield-check"
+    icon="/icons/hugeicons/security-check.svg"
     iconType="light"
     href="/api-reference/oauth"
   >
     Request an access token and scope what an integration can reach.
   </Card>
-</CardGroup>
-## Conclusion
-Starting with the NLPearl.AI API is easy and straightforward. By following these steps, you can quickly set up your account and begin integrating powerful AI capabilities into your applications.
+</Columns>
 
-To run a Pearl inside your own app, website or phone system, see [Stream Calls](/pages/stream/overview).
+## Rate limits
+
+Your account can send **100 requests per minute** to the API. The limit is shared by all its API keys and OAuth 2.0 apps. Contact us if you need a higher one.
+
+| Requests | Limit |
+| --- | --- |
+| With valid credentials | 100 per minute for the whole account |
+| Without credentials, including the OAuth token endpoint | 100 per minute per IP address |
+| With wrong credentials | 20 per minute per IP address |
+| [Text to Speech](/api-reference/text_to_speech#concurrency) and voice cloning | No limit per minute: the number of requests in flight at once is limited instead |
+
+Over the limit, the API answers `429 Too Many Requests` with these headers:
+
+| Header | Description |
+| --- | --- |
+| `Retry-After` | How many seconds to wait before sending again. |
+| `X-RateLimit-Limit` | How many requests you can send per minute. |
+| `X-RateLimit-Remaining` | How many are left in the current minute. |
+| `X-RateLimit-Reset` | When the next minute starts, as a Unix timestamp. |
+
+Wait for the time given in `Retry-After`, then send the request again. To read many calls at once, use [Get Calls Bulk](/api-reference/v2/pearl/get-calls-bulk) rather than one [Get Call](/api-reference/v2/call/get-call) per call.
+
+After 20 requests with wrong credentials, the answer is a `429` whose body has the error `too_many_requests`. Check your credentials, then try again a minute later.
+
+## Conclusion
+Starting with the NLPearl API is easy and straightforward. By following these steps, you can quickly set up your account and begin integrating powerful AI capabilities into your applications.
+
+To run a Pearl inside your own app, website or phone system, see [Realtime API](/pages/realtime/overview).

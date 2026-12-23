@@ -1,19 +1,21 @@
 {
   "name": "NLPearl Documentation",
   "theme": "maple",
+  "version": 2,
   "logo": {
-    "dark": "/images/dark_mode/logo_white.png",
-    "light": "/images/light_mode/logo_dark.png"
+    "dark": "/logo/pearl-mark-white.svg",
+    "light": "/logo/pearl-mark-black.svg"
   },
   "favicon": "/logo/NLPearlPhoneBlack.png",
   "colors": {
-    "primary": "#111111",
-    "light": "#F7F7F7",
-    "dark": "#111111"
+    "primary": "#2B2925",
+    "light": "#FDFDFC",
+    "dark": "#2B2925"
   },
   "background": {
     "color": {
-      "dark": "#1A1A19"
+      "light": "#F5F3F0",
+      "dark": "#212120"
     }
   },
   "fonts": {
@@ -32,7 +34,7 @@
   "anchors": [
     {
       "name": "Platform",
-      "icon": "globe",
+      "icon": "/icons/hugeicons/globe-02.svg",
       "url": "https://platform.nlpearl.ai/"
     }
   ],
@@ -54,7 +56,7 @@
               "pages/pearl_vibe",
               {
                 "group": "Flow Editor",
-                "icon": "diagram-project",
+                "icon": "/icons/hugeicons/hierarchy-square-01.svg",
                 "pages": [
                   "pages/dialogue",
                   "pages/knowledge_base_node",
@@ -79,7 +81,7 @@
               "pages/pearl_voice",
               {
                 "group": "Phone Numbers",
-                "icon": "mobile",
+                "icon": "/icons/hugeicons/smart-phone-01.svg",
                 "pages": [
                   "pages/phone_overview",
                   "pages/nlpearl_phones",
@@ -89,7 +91,7 @@
               },
               {
                 "group": "Realtime API",
-                "icon": "waveform-lines",
+                "icon": "/icons/hugeicons/ai-voice.svg",
                 "pages": [
                   "pages/realtime/overview",
                   "pages/realtime/quickstart",
@@ -99,14 +101,14 @@
               "pages/languages",
               {
                 "group": "Pearl Configurations",
-                "icon": "sliders",
+                "icon": "/icons/hugeicons/preference-horizontal.svg",
                 "pages": [
                   "pages/agent_customization",
                   "pages/knowledge_base",
                   "pages/pearl_analytics",
                   {
                     "group": "Campaign Settings",
-                    "icon": "rocket",
+                    "icon": "/icons/hugeicons/rocket-01.svg",
                     "pages": [
                       "pages/inbound",
                       "pages/outbound"
@@ -116,7 +118,7 @@
               },
               {
                 "group": "Post Call & Analytics",
-                "icon": "chart-simple",
+                "icon": "/icons/hugeicons/analytics-01.svg",
                 "pages": [
                   "pages/postcall",
                   "pages/analytics"
@@ -130,14 +132,14 @@
               "pages/text/pearl_text",
               {
                 "group": "Pearl Configurations",
-                "icon": "sliders",
+                "icon": "/icons/hugeicons/preference-horizontal.svg",
                 "pages": [
                   "pages/text/agent_customization",
                   "pages/text/knowledge_base",
                   "pages/text/pearl_analytics",
                   {
                     "group": "Campaign Settings",
-                    "icon": "rocket",
+                    "icon": "/icons/hugeicons/rocket-01.svg",
                     "pages": [
                       "pages/text/inbound",
                       "pages/text/outbound"
@@ -148,7 +150,7 @@
               "pages/text/postchat",
               {
                 "group": "Text Channel",
-                "icon": "comments",
+                "icon": "/icons/hugeicons/message-multiple-01.svg",
                 "pages": [
                   "pages/text/channels/sms",
                   "pages/text/channels/telegram",
@@ -187,7 +189,7 @@
               "api-reference/api_quickstart",
               {
                 "group": "API Authorization",
-                "icon": "lock",
+                "icon": "/icons/hugeicons/square-lock-02.svg",
                 "expanded": true,
                 "root": "api-reference/authorization",
                 "pages": [
@@ -236,6 +238,7 @@
                 "pages": [
                   "api-reference/v2/call/get-call",
                   "api-reference/v2/call/get-recording",
+                  "api-reference/v2/call/get-conversation-file",
                   "api-reference/v2/call/delete-call",
                   "api-reference/v2/call/hangup-call"
                 ]

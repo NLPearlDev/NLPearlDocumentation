@@ -1,6 +1,7 @@
 ---
 title: "SMS Node"
-icon: "comments"
+description: "Send a text message to your customer or to your team during the conversation or once it has ended: a confirmation, a useful link, a reminder, or a notification."
+icon: "/icons/hugeicons/message-multiple-01.svg"
 iconType: "light"
 ---
 
@@ -505,7 +506,7 @@ export const SmsCalculator = () => {
   );
 };
 
-<Callout icon="phone" color="#2563EB" iconType="regular">Available on **voice Pearls** only: the editor doesn't offer the SMS node on text Pearls.</Callout>
+<div className="nl-only" data-only="voice">Voice Pearls only</div>
 
 <div className="block dark:hidden">
   <Frame>
@@ -533,8 +534,6 @@ export const SmsCalculator = () => {
 
 The **SMS** node sends a text message to your customer or to your team, during the conversation (In-Call) or once it ends (Post-Call): a confirmation, a link, a reminder, or a notification.
 
----
-
 ## Adding the Node
 
 In the [PearlVibe editor](/pages/pearl_vibe), click **Add Node** and pick **SMS** in the **Actions** section of the tab for the moment the SMS should be sent. You can also ask PearlVibe to add one for you in the chat (**Build** mode). The SMS is sent based on where the node sits in your flow: there is **no separate trigger field** on the node itself.
@@ -555,8 +554,6 @@ In the [PearlVibe editor](/pages/pearl_vibe), click **Add Node** and pick **SMS*
 </Tabs>
 
 To configure the node by hand, click it on the canvas and open it with the pencil of its tile in the chat (**Manual edit**), or hover it and click **Edit Manually**. Your changes are kept once you click **Save Changes**.
-
----
 
 ## Fields to Configure
 
@@ -608,24 +605,20 @@ To configure the node by hand, click it on the canvas and open it with the penci
   </Step>
 </Steps>
 
-<Tip>
+<Check>
   **Regulatory compliance**: Pearl sends the SMS when the flow reaches the node. To respect your customers' preferences and communication laws, have Pearl ask for their consent in a [Dialogue](/pages/dialogue) node before the SMS node.
-</Tip>
-
----
+</Check>
 
 ## Example Use Cases
 
-<CardGroup cols={2}>
-  <Card title="Reservation confirmations" icon="calendar-check" iconType="light">
+<Columns cols={2}>
+  <Card title="Reservation confirmations" icon="/icons/hugeicons/calendar-check-in-01.svg" iconType="light">
     After confirming a reservation, Pearl automatically sends an SMS with the details.
   </Card>
-  <Card title="Appointment reminders" icon="bell" iconType="light">
+  <Card title="Appointment reminders" icon="/icons/hugeicons/notification-01.svg" iconType="light">
     Pearl sends a reminder SMS about an upcoming appointment or event.
   </Card>
-</CardGroup>
-
----
+</Columns>
 
 ## SMS Credit Cost
 

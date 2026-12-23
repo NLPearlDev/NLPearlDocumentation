@@ -1,6 +1,7 @@
 ---
 title: "Pearl Settings"
-icon: "user-gear"
+description: "Set your voice Pearl's identity and behavior before it takes calls: its name, language, and voice, the model it runs on, its personality, and the timezone it works in."
+icon: "/icons/hugeicons/user-settings-01.svg"
 iconType: "light"
 ---
 
@@ -30,8 +31,6 @@ iconType: "light"
 
 In this step, you can customize your voice agent's identity and behavior by setting its **name**, **language**, **voice**, **personality**, and **timezone**.
 
----
-
 ## Agent Names, Languages & Voices
 
 To define your agent's identity:
@@ -50,8 +49,6 @@ The **first agent** you create is the **Default Agent** and always opens the con
 <Info>
 Explore [Voice and Language](/pages/languages) to view all the language options available.
 </Info>
-
----
 
 ## Pearl Model
 
@@ -144,15 +141,13 @@ When selecting a model, consider three main dimensions:
 | **Reasoning / intelligence** | For the most demanding use cases that need the deepest reasoning, choose Pearl Hydra. For complex qualification, multi-step troubleshooting, or situations where the agent needs to "think", Pearl Flame is a strong choice. For simple flows with clear scripts and few edge cases, Pearl Oyster is more than sufficient. |
 | **Cost** | Pearl Trident runs at the standard rate. Pearl Flame costs one extra credit per minute (+1 credit/min), Pearl Hydra and Pearl Arrow two (+2 credits/min). Pearl Oyster is cheaper per minute (–2 credits/min), ideal when cost per call is the main constraint. |
 
-<Tip>
+<Check>
 You can use different models for different Pearls depending on their role, volume, and business impact (for example: Hydra for the most complex high-stakes calls, Flame for main inbound and outbound support, Oyster for large reminder campaigns).
-</Tip>
+</Check>
 
 <Info>
 Start with Pearl Flame as your default, then use Analytics to compare performance and cost. If you need deeper reasoning, move to Pearl Hydra; if you need to optimize budget for simple flows, switch to Pearl Oyster.
 </Info>
-
----
 
 ## Personality
 
@@ -161,9 +156,9 @@ Your AI agent can take on a wide range of personalities, from natural and profes
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/voice-language-screen-1.png" alt="The Personality list in Pearl Settings, with its search" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/voice-language-screen-1.png" alt="The Personality list in Pearl Settings, with its search" className="rounded-[14px]" /></Frame></div>
 
-<Tip>
+<Check>
 **Create your own personality.** You're not limited to the predefined list. Type any description in the **Personality** field and select **Use "&lt;your text&gt;" as a custom personality** to define your own.
-</Tip>
+</Check>
 
 <Note>
 Choose wisely. Your agent's personality will shape how it sounds and behaves in every interaction. Personality is optional, only **Agent Name** and **Timezone** are required.
@@ -217,8 +212,6 @@ The personalities below are **examples** to give you a feel for the range availa
 | Borat Sagdiyev              | Naive, awkward, hilariously inappropriate.              |
 | Albert Einstein             | Brilliant, theoretical, with quirky logic.              |
 | Dorothy Gale                | Innocent, curious, with wonder in her tone.             |
-
----
 
 ## Timezone
 

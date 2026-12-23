@@ -1,7 +1,7 @@
 ---
 title: Webhooks
-description: 'Understand the webhook payloads sent by NLPearl.AI for lead and call events in real time.'
-icon: "webhook"
+description: "Receive lead and call events from NLPearl in real time on your own server, and understand every payload: its fields, the statuses, the event log, and the transcript."
+icon: "/icons/hugeicons/webhook.svg"
 iconType: "light"
 ---
 
@@ -29,45 +29,41 @@ iconType: "light"
   </Frame>
 </div>
 
----
-
 ## Overview
 
 When configuring a Pearl, you can set up webhooks to receive real-time notifications at key moments of the call lifecycle. The webhooks available to you depend on whether your Pearl is configured for **Inbound** or **Outbound** activity.
 
-<CardGroup cols={2}>
+<Columns cols={2}>
   <Card
     title="Inbound Pearl"
-    icon="phone-arrow-down-left"
+    icon="/icons/hugeicons/call-incoming-03.svg"
     iconType="light"
   >
     Access to the **Call Webhook** only.
   </Card>
   <Card
     title="Outbound Pearl"
-    icon="phone-arrow-up-right"
+    icon="/icons/hugeicons/call-outgoing-03.svg"
     iconType="light"
   >
     Access to both the **Call Webhook** and the **Lead Webhook**.
   </Card>
-</CardGroup>
+</Columns>
 
 <Info>
 The **Call Webhook** payload is identical whether it originates from an Inbound or Outbound Pearl. The **Lead Webhook** is exclusive to Outbound campaigns, as leads are a concept specific to outbound call management.
 </Info>
 
-<Tip>
+<Check>
 Use webhooks only when an **external tool needs event notifications**. For actual automations tied to how a call ended, rely on **[Post-Call Actions](/pages/postcall)** instead.
-</Tip>
-
----
+</Check>
 
 ## Webhook Types
 
-<CardGroup cols={2}>
+<Columns cols={2}>
   <Card
     title="Call Webhook"
-    icon="phone"
+    icon="/icons/hugeicons/call-02.svg"
     iconType="light"
     href="#call-webhook-payload"
   >
@@ -75,15 +71,13 @@ Use webhooks only when an **external tool needs event notifications**. For actua
   </Card>
   <Card
     title="Lead Webhook"
-    icon="user"
+    icon="/icons/hugeicons/user.svg"
     iconType="light"
     href="#lead-webhook-payload"
   >
     Sent when an outbound call starts and when it ends, with the lead's current status. Available for Outbound Pearls only.
   </Card>
-</CardGroup>
-
----
+</Columns>
 
 ## Webhook Version
 
@@ -95,8 +89,6 @@ Select the version that matches your Pearl configuration. **V2 is the recommende
 <Note>
 In V2, all JSON payload keys use **camelCase** (e.g. `pearlId`, `phoneNumber`, `collectedData`). Statuses, roles, and sentiments are sent as numbers: use the **Code** column of the tables below. The keys of `callData` and `collectedData` are sent exactly as stored, i.e. your variable IDs.
 </Note>
-
----
 
 ## Call Webhook Payload
 
@@ -120,6 +112,7 @@ The **Call Webhook** is sent when a call ends, and when an outbound call starts.
 | `name` | `string` | The name associated with the call, if available. |
 | `duration` | `integer` | The duration of the conversation with Pearl, in seconds (queue and transfer time excluded). |
 | `queueDuration` | `integer` | The time in seconds the caller waited in the inbound queue before Pearl picked up (the whole wait if they hung up while still queued). `null` if the call did not go through the queue. |
+| `ringDuration` | `integer` | How long the phone rang, in seconds: before the pickup on an outbound call, or in total when nobody answered. `null` for an inbound call Pearl answered, when the ringing couldn't be measured, and in the webhooks sent before the end of the call. |
 | `transferCallDuration` | `integer` | The duration in seconds of the transferred part of the call, after Pearl handed it over. `null` if the call was not transferred. |
 | `creditDebited` | `integer` | The number of credits debited for the call when the webhook is sent. `0` in the webhook sent at the start of the call. |
 | `recording` | `string` *(URL)* | A URL to the call recording, if recording is enabled. |
@@ -133,6 +126,7 @@ The **Call Webhook** is sent when a call ends, and when an outbound call starts.
 | `leadId` | `string` | The unique identifier of the associated lead, if the call is linked to one. Otherwise `null`. |
 | `eventLogs` | `object[]` | The events of the call, in time order: the actions shown in the call's **Event Log** (API calls, SMS, emails, transfers…). See [Event Logs](#event-logs) below. `null` in the webhook sent at the start of a call. |
 | `isMachineDetected` | `boolean` | `true` when the call reached a voicemail. The same value as [Get Call](/api-reference/v2/call/get-call). Always `false` in the webhook sent at the start of a call. |
+| `files` | `object[]` | The images and documents the customer sent in a text conversation, each with its download link. See [Files](#files) below. An empty list when they sent none, `null` for a voice call. |
 
 <Note>
 - **Transferred calls** send one more Call Webhook. The one sent when Pearl hands the call over has `status` `InProgress` and `transferCallDuration` set to `null`. A final webhook follows once the transferred part ends, with the final `status`, the `transferCallDuration` and the updated `creditDebited`.
@@ -170,7 +164,7 @@ Each entry in the `eventLogs` array is one event of the call, as the call's **Ev
 - With **Send masked payloads** on (see [Mask Sensitive Info](/pages/inbound#mask-sensitive-info)), personal values masked in the call are also masked in the events, as `****`. With it off, the events are sent as they happened, like the transcript.
 </Info>
 
-```json
+```json lines
 "eventLogs": [
   {
     "type": "api",
@@ -223,7 +217,7 @@ Each entry in the `eventLogs` array is one event of the call, as the call's **Ev
 | `Error` | 500 | An error occurred during the conversation. |
 
 <Note>
-The definition of **Success** and **NotSuccessful** is configured at the Pearl level. Refer to the [Create a Pearl](/pages/create_pearl#pearl-name) page for more details.
+The definition of **Success** and **NotSuccessful** is configured at the Pearl level. Refer to [Define the Success of Your Pearl](/pages/pearl_analytics#define-the-success-of-your-pearl) for more details.
 </Note>
 
 ### Call Statuses
@@ -258,6 +252,28 @@ Each entry in the `collectedInfo` array represents a variable captured during th
 | `name` | `string` | The display name of the variable. |
 | `value` | `any` | The value collected for this variable during the call. |
 
+### Files
+
+Each entry in the `files` array is an image or a document the customer sent in the conversation, in the order they were sent. Voice notes aren't listed.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | `string` | The ID of the file. A [File variable](/pages/variables#file-variables) in `collectedInfo` holds this ID. |
+| `url` | `string` *(URL)* | The link to download the file, with an API key of your account. See [Get Conversation File](/api-reference/v2/call/get-conversation-file). |
+| `type` | `string` | The media type, such as `image/jpeg` or `application/pdf`. |
+| `sentAt` | `datetime` | When the customer sent the file (UTC). |
+
+```json lines
+"files": [
+  {
+    "id": "3f2a9c1e7b5d4f60a8c2e1d09b7f6a54.pdf",
+    "url": "https://api.nlpearl.ai/v2/File/64f3b9ffe4b0d3a5f1c9e100/64f3c300e4b0d3a5f1c9e299/3f2a9c1e7b5d4f60a8c2e1d09b7f6a54.pdf",
+    "type": "application/pdf",
+    "sentAt": "2024-06-01T10:16:40Z"
+  }
+]
+```
+
 ### Sentiment Values
 
 | Value | Code | Description |
@@ -270,7 +286,7 @@ Each entry in the `collectedInfo` array represents a variable captured during th
 
 ### Example Payload
 
-```json
+```json lines
 {
   "id": "64f3c300e4b0d3a5f1c9e299",
   "pearlId": "64f3b9ffe4b0d3a5f1c9e100",
@@ -284,6 +300,7 @@ Each entry in the `collectedInfo` array represents a variable captured during th
   "name": "John Doe",
   "duration": 142,
   "queueDuration": null,
+  "ringDuration": 12,
   "transferCallDuration": null,
   "creditDebited": 24,
   "recording": "https://recordings.nlpearl.ai/calls/64f3c300e4b0d3a5f1c9e299.mp3",
@@ -317,11 +334,10 @@ Each entry in the `collectedInfo` array represents a variable captured during th
   "isCallTransferred": false,
   "overallSentiment": 4,
   "leadId": "64f3c2a1e4b0d3a5f1c9e271",
-  "isMachineDetected": false
+  "isMachineDetected": false,
+  "files": null
 }
 ```
-
----
 
 ## Lead Webhook Payload
 
@@ -333,7 +349,7 @@ The **Lead Webhook** is sent when an outbound call starts and when it ends, and 
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | `string` *(ObjectId)* | The unique identifier of the lead in the NLPearl.AI system. |
+| `id` | `string` *(ObjectId)* | The unique identifier of the lead in the NLPearl system. |
 | `pearlId` | `string` | The unique identifier of the Pearl associated with this lead. |
 | `externalId` | `string` | The ID from an external system such as a CRM, for cross-referencing. |
 | `phoneNumber` | `string` | The phone number of the lead. |
@@ -370,12 +386,12 @@ The **Lead Webhook** is sent when an outbound call starts and when it ends, and 
 | `Error` | 500 | An error occurred while processing this lead. |
 
 <Note>
-The definition of **Success** and **NotSuccessful** is set at the Pearl level. Refer to the [Create a Pearl](/pages/create_pearl#pearl-name) page for details.
+The definition of **Success** and **NotSuccessful** is set at the Pearl level. Refer to [Define the Success of Your Pearl](/pages/pearl_analytics#define-the-success-of-your-pearl) for details.
 </Note>
 
 ### Example Payload
 
-```json
+```json lines
 {
   "id": "64f3c2a1e4b0d3a5f1c9e271",
   "pearlId": "64f3b9ffe4b0d3a5f1c9e100",
@@ -412,8 +428,6 @@ The definition of **Success** and **NotSuccessful** is set at the Pearl level. R
 In V1, all JSON payload keys use **PascalCase** (e.g. `PearlId`, `PhoneNumber`, `CollectedInfo`). Statuses, roles, and sentiments are sent as numbers: use the **Code** column of the tables below. The keys of `CallData` are sent exactly as stored, i.e. your variable IDs.
 </Note>
 
----
-
 ## Call Webhook Payload
 
 The **Call Webhook** is sent when a call ends, and when an outbound call starts.
@@ -428,8 +442,8 @@ The **Call Webhook** is sent when a call ends, and when an outbound call starts.
 | `PearlId` | `string` | The unique identifier of the Pearl used during this call. |
 | `RelatedId` | `string` | The unique identifier of the related inbound or outbound entity (e.g. campaign ID). |
 | `StartTime` | `datetime` | The date and time when the call processing started. |
-| `ConversationStatus` | `int (enum)` | The status of the conversation. See [Conversation Statuses](#conversation-statuses-v1) below. |
-| `Status` | `int (enum)` | The overall technical status of the call. See [Call Statuses](#call-statuses-v1) below. |
+| `ConversationStatus` | `int (enum)` | The status of the conversation. See [Conversation Statuses](#conversation-statuses-2) below. |
+| `Status` | `int (enum)` | The overall technical status of the call. See [Call Statuses](#call-statuses-2) below. |
 | `From` | `string` | The phone number from which the call was made. On a [Realtime API](/pages/realtime/overview) call, the `endUserId` (empty without one) on an inbound Pearl, `PearlStream` on an outbound one. |
 | `To` | `string` | The phone number to which the call was made. On a Realtime API call, `PearlStream` on an inbound Pearl, the `endUserId` (empty without one) on an outbound one. |
 | `Channel` | `string` | `phone` for a phone call, `stream` for a [Realtime API](/pages/realtime/overview) call. |
@@ -437,19 +451,21 @@ The **Call Webhook** is sent when a call ends, and when an outbound call starts.
 | `Name` | `string` | The name associated with the call, if available. |
 | `Duration` | `integer` | The duration of the conversation with Pearl, in seconds (queue and transfer time excluded). |
 | `QueueDuration` | `integer` | The time in seconds the caller waited in the inbound queue before Pearl picked up (the whole wait if they hung up while still queued). `null` if the call did not go through the queue. |
+| `RingDuration` | `integer` | How long the phone rang, in seconds: before the pickup on an outbound call, or in total when nobody answered. `null` for an inbound call Pearl answered, when the ringing couldn't be measured, and in the webhooks sent before the end of the call. |
 | `TransferCallDuration` | `integer` | The duration in seconds of the transferred part of the call, after Pearl handed it over. `null` if the call was not transferred. |
 | `CreditDebited` | `integer` | The number of credits debited for the call when the webhook is sent. `0` in the webhook sent at the start of the call. |
 | `Recording` | `string` *(URL)* | A URL to the call recording, if recording is enabled. |
-| `Transcript` | `object[]` | The full conversation transcript as a list of messages. See [Transcript Message](#transcript-message-v1) below. |
+| `Transcript` | `object[]` | The full conversation transcript as a list of messages. See [Transcript Message](#transcript-message-2) below. |
 | `Summary` | `string` | A concise AI-generated summary of the conversation. |
-| `CollectedInfo` | `object[]` | Structured data points collected during the call. See [Collected Info](#collected-info-v1) below. |
+| `CollectedInfo` | `object[]` | Structured data points collected during the call. See [Collected Info](#collected-info-2) below. |
 | `CallData` | `object` *(key-value)* | Custom variables provided before the call to personalize the Pearl conversation: the lead's call data for a call to one of your leads, or the call data sent with [Make Call](/api-reference/v1/outbound/make-call) or, for a [Realtime API](/pages/realtime/overview) call, [Create Stream Token](/api-reference/v2/stream/create-token). `null` when the call has none, which is always the case for a call received on an inbound Pearl's phone number. |
 | `Tags` | `string[]` | Tags or labels triggered during the conversation. |
 | `IsCallTransferred` | `boolean` | Whether the call was transferred to a human agent or external number. |
-| `OverallSentiment` | `int (enum)` | The overall emotional tone detected from the client. See [Sentiment Values](#sentiment-values-v1) below. |
+| `OverallSentiment` | `int (enum)` | The overall emotional tone detected from the client. See [Sentiment Values](#sentiment-values-2) below. |
 | `LeadId` | `string` | The unique identifier of the associated lead, if applicable. Otherwise `null`. |
-| `EventLogs` | `object[]` | The events of the call, in time order: the actions shown in the call's **Event Log** (API calls, SMS, emails, transfers…). `null` in the webhook sent at the start of a call. See [Event Logs](#event-logs-v1) below. |
+| `EventLogs` | `object[]` | The events of the call, in time order: the actions shown in the call's **Event Log** (API calls, SMS, emails, transfers…). `null` in the webhook sent at the start of a call. See [Event Logs](#event-logs-2) below. |
 | `IsMachineDetected` | `boolean` | `true` when the call reached a voicemail. Always `false` in the webhook sent at the start of a call. |
+| `Files` | `object[]` | The images and documents the customer sent in a text conversation: `Id`, `Url`, `Type`, `SentAt`, with the same values as V2's `files` (see the **V2 (Latest)** tab). An empty list when they sent none, `null` for a voice call. |
 
 <Note>
 V1 includes an additional `RelatedId` field referencing the inbound or outbound entity. This field does not exist in V2.
@@ -521,7 +537,7 @@ V1 includes an additional `RelatedId` field referencing the inbound or outbound 
 
 ### Example Payload
 
-```json
+```json lines
 {
   "Id": "64f3c300e4b0d3a5f1c9e299",
   "PearlId": "64f3b9ffe4b0d3a5f1c9e100",
@@ -536,6 +552,7 @@ V1 includes an additional `RelatedId` field referencing the inbound or outbound 
   "Name": "John Doe",
   "Duration": 142,
   "QueueDuration": null,
+  "RingDuration": 12,
   "TransferCallDuration": null,
   "CreditDebited": 24,
   "Recording": "https://recordings.nlpearl.ai/calls/64f3c300e4b0d3a5f1c9e299.mp3",
@@ -569,11 +586,10 @@ V1 includes an additional `RelatedId` field referencing the inbound or outbound 
   "IsCallTransferred": false,
   "OverallSentiment": 4,
   "LeadId": "64f3c2a1e4b0d3a5f1c9e271",
-  "IsMachineDetected": false
+  "IsMachineDetected": false,
+  "Files": null
 }
 ```
-
----
 
 ## Lead Webhook Payload
 
@@ -585,12 +601,12 @@ The **Lead Webhook** is sent when an outbound call starts and when it ends, and 
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `Id` | `string` *(ObjectId)* | The unique identifier of the lead in the NLPearl.AI system. |
+| `Id` | `string` *(ObjectId)* | The unique identifier of the lead in the NLPearl system. |
 | `OutboundId` | `string` | The unique identifier of the outbound campaign or configuration associated with this lead. |
 | `ExternalId` | `string` | The ID from an external system such as a CRM, for cross-referencing. |
 | `PhoneNumber` | `string` | The phone number of the lead. |
 | `TimeZone` | `string` | The time zone assigned to the lead. |
-| `Status` | `int (enum)` | The current status of the lead. See [Lead Statuses](#lead-statuses-v1) below. |
+| `Status` | `int (enum)` | The current status of the lead. See [Lead Statuses](#lead-statuses-2) below. |
 | `Created` | `datetime` | The date and time when the lead was created. |
 | `CallsId` | `string[]` | A list of all call IDs associated with this lead. |
 | `CallData` | `object` *(key-value)* | Custom variables provided before the call to personalize the Pearl conversation. |
@@ -618,7 +634,7 @@ V1 uses `OutboundId` to reference the campaign. V2 replaces this with `pearlId` 
 
 ### Example Payload
 
-```json
+```json lines
 {
   "Id": "64f3c2a1e4b0d3a5f1c9e271",
   "OutboundId": "64f3c1ffe4b0d3a5f1c9e200",
@@ -641,8 +657,6 @@ V1 uses `OutboundId` to reference the campaign. V2 replaces this with `pearlId` 
   </Tab>
 </Tabs>
 
----
-
 ## Differences Between V1 and V2
 
 | | V1 | V2 |
@@ -652,8 +666,6 @@ V1 uses `OutboundId` to reference the campaign. V2 replaces this with `pearlId` 
 | **Lead: post-call collected data** | ❌ Not available | ✅ `collectedData` |
 | **Call: entity reference** | `RelatedId` | ❌ Removed |
 | **Call: events** | `EventLogs` | `eventLogs` |
-
----
 
 ## Setting Up Webhooks
 
@@ -682,21 +694,21 @@ Click the version pill at the end of the **Calls** line to choose **V1** or **V2
 </Step>
 
 <Step title="Sign Your Webhooks (Optional)">
-Click the signature pill of a webhook line to attach a **Credential**, so NLPearl.AI authenticates its requests to your endpoint: pick one of your tokens, create one with **New token**, or update the selected one with **Edit token**. **No signature** sends the webhook without credentials.
+Click the signature pill of a webhook line to attach a **Credential**, so NLPearl authenticates its requests to your endpoint: pick one of your tokens, create one with **New token**, or update the selected one with **Edit token**. **No signature** sends the webhook without credentials.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/webhooks-signature.png" alt="Signature menu of the Calls webhook with No signature, a token and New token" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/webhooks-signature.png" alt="Signature menu of the Calls webhook with No signature, a token and New token" className="rounded-[14px]" /></Frame></div>
 
-The selected credential is applied to every webhook delivery, letting your server verify the request genuinely originates from NLPearl.AI.
+The selected credential is applied to every webhook delivery, letting your server verify the request genuinely originates from NLPearl.
 
-<Tip>
+<Check>
 Credentials work the same way as in the [API Node](/pages/api_action#credentials-authentication). A token created here can be reused across your webhooks.
-</Tip>
+</Check>
 </Step>
 </Steps>
 
 <Note>
-Make sure your webhook endpoint is publicly accessible and responds within **10 seconds**. When a delivery fails (a non-`2xx` response, an error, or a timeout), NLPearl.AI tries again up to **3 attempts** in total, **30 seconds** apart. Since a delivery can arrive more than once, make your endpoint idempotent.
+Make sure your webhook endpoint is publicly accessible and responds within **10 seconds**. When a delivery fails (a non-`2xx` response, an error, or a timeout), NLPearl tries again up to **3 attempts** in total, **30 seconds** apart. Since a delivery can arrive more than once, make your endpoint idempotent.
 
 Each request is a `POST` with the headers `Content-Type: application/json; charset=utf-8` and `User-Agent: NLPearl/Agent`, plus the ones your credential adds.
 </Note>
@@ -704,8 +716,6 @@ Each request is a `POST` with the headers `Content-Type: application/json; chars
 <Info>
 If your endpoint is behind a firewall, allow the NLPearl IP addresses listed in [IP Whitelisting](/pages/ip_whitelist).
 </Info>
-
----
 
 ## Checking Webhook Deliveries
 
@@ -718,12 +728,10 @@ The other events of this Event Log are the ones the Call Webhook sends in `event
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/webhooks-delivery.png" alt="Call Webhook event expanded in a conversation's Event Log, with its attempt, status code and error" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/webhooks-delivery.png" alt="Call Webhook event expanded in a conversation's Event Log, with its attempt, status code and error" className="rounded-[14px]" /></Frame></div>
 
----
-
-<CardGroup cols={2}>
+<Columns cols={2}>
   <Card
     title="Outbound Campaigns"
-    icon="phone-arrow-up-right"
+    icon="/icons/hugeicons/call-outgoing-03.svg"
     iconType="light"
     href="/pages/outbound"
   >
@@ -731,10 +739,10 @@ The other events of this Event Log are the ones the Call Webhook sends in `event
   </Card>
   <Card
     title="API Reference – Get Calls"
-    icon="code"
+    icon="/icons/hugeicons/source-code.svg"
     iconType="light"
     href="/api-reference/v2/call/get-call"
   >
     Explore the full call object structure returned by the API.
   </Card>
-</CardGroup>
+</Columns>

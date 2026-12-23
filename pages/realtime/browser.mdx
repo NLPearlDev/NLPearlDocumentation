@@ -1,9 +1,13 @@
 ---
 title: "Browser App"
-description: "Talk to your Pearl from a web page: the microphone in, Pearl's voice out."
-icon: "browser"
+description: "Talk to your Pearl from a web page: a small server opens the connection, and the page streams your microphone in and plays Pearl's voice back through your speakers."
+icon: "/icons/hugeicons/browser.svg"
 iconType: "light"
 ---
+
+import { DocsCover } from "/snippets/docs-cover.jsx";
+
+<div className="nl-cover"><Frame><DocsCover /></Frame></div>
 
 A web page that talks to your Pearl, in four small files. Your server creates the stream token and keeps the [API key](/api-reference/authorization); the page connects with the token, streams the microphone and plays Pearl's voice through a small jitter buffer. The audio is HD Opus, coded by the browser itself with [WebCodecs](https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API), with no library to add.
 
@@ -18,7 +22,7 @@ public/pearl-audio.js the microphone and the speaker, in an AudioWorklet
 
 Node.js 18 or later: `npm install express`.
 
-```javascript server.mjs
+```javascript server.mjs lines
 // server.mjs: serves the page and creates the stream token. Your API key stays here.
 import express from "express";
 
@@ -46,7 +50,7 @@ Use your own id for the visitor as `endUserId`, so Pearl remembers them and thei
 
 ## The page
 
-```html public/index.html
+```html public/index.html lines
 <!doctype html>
 <html>
   <body>
@@ -57,7 +61,7 @@ Use your own id for the visitor as `endUserId`, so Pearl remembers them and thei
 </html>
 ```
 
-```javascript public/app.js
+```javascript public/app.js lines
 // app.js: asks your server for a stream token, then streams the microphone to Pearl and plays its voice.
 const talk = document.querySelector("#talk");
 const hangUp = document.querySelector("#hang-up");
@@ -149,7 +153,7 @@ talk.onclick = async () => {
 
 An [AudioWorklet](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet) runs in real time, which gives the pacing the protocol asks for without any timer: it sends one 20 ms frame of the microphone every 20 ms, silence included when the end user is muted, and plays Pearl's frames once 80 ms are buffered.
 
-```javascript public/pearl-audio.js
+```javascript public/pearl-audio.js lines
 // pearl-audio.js: one AudioWorklet that records the microphone and plays Pearl's voice, both at 24 kHz.
 const FRAME = 480;        // 20 ms at 24 kHz
 const CUSHION = 1920;     // start playing with 80 ms buffered
@@ -213,7 +217,7 @@ registerProcessor("pearl-audio", PearlAudio);
 
 ## Run it
 
-```bash
+```bash lines
 export NLPEARL_API_KEY="<AccountId>:<SecretKey>"
 export NLPEARL_PEARL_ID="<pearlId>"
 node server.mjs
@@ -234,6 +238,6 @@ Open `http://localhost:3000`, click **Talk to Pearl** and allow the microphone. 
 - **Hang-up button:** `hangup` is answered by `ended`, then the socket closes and `onclose` releases the microphone.
 - **Transfers:** a `transfer` event carries the target set on your Pearl's [Transfer Call](/pages/transfer_call) node. In a browser there is usually no phone line to pass on, so show the end user the next step instead, or let your server act on it.
 
-<Card title="Stream WebSocket" icon="plug" iconType="light" href="/api-reference/v2/stream/websocket">
+<Card title="Stream WebSocket" icon="/icons/hugeicons/plug-01.svg" iconType="light" href="/api-reference/v2/stream/websocket">
   Every message, audio format, event and limit.
 </Card>

@@ -1,7 +1,7 @@
 ---
 title: "Post-Call"
-description: "All you need to know about Post-Call in NLPearl"
-icon: "pager"
+description: "Everything NLPearl gives you after each call: the call details, a summary, the transcript and the event log, the variables collected during the call, and the recording."
+icon: "/icons/hugeicons/task-done-02.svg"
 iconType: "light"
 
 ---
@@ -30,8 +30,6 @@ iconType: "light"
   </Frame>
 </div>
 
----
-
 ## What is a Post-Call?  
 In NLPearl, a **post-call** is the view of a single phone conversation handled by Pearl. It centralizes all key information captured before, during, and after the call to ensure full traceability, improve quality, and support human follow‑up when needed.
 
@@ -44,8 +42,6 @@ To open one, go to your Pearl's page, open the **Calls** tab, and click a call: 
 The view also works while a call is still in progress: you can follow it live, and end it with the hang-up button at the top (*Hang up this ongoing call*). The call then shows **Hangup: Ended manually** in its details.
 </Note>
 
----
-
 ## What Does the Post-Call Include?
 
 A post-call provides multiple key sections to review and analyze the outcome of a conversation:
@@ -56,11 +52,9 @@ A unique identifier for each call. Click **Call ID** at the top right of the pan
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/post-call-call-id.png" alt="The Call ID button and its tooltip" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/post-call-call-id.png" alt="The Call ID button and its tooltip" className="rounded-[14px]" /></Frame></div>
 
-<Tip>
+<Check>
 Next to it, the **PearlVibe** button (*Review this call with PearlVibe*) opens your Pearl's [PearlVibe](/pages/pearl_vibe) chat with this call as context, to understand what happened and improve your flow.
-</Tip>
-
----
+</Check>
 
 ### Call Details  
 
@@ -75,6 +69,7 @@ This section summarizes the essential metadata captured during the call, such as
 | **Duration** | The length of the call, in mm:ss. |
 | **Transfer Duration** | Time spent with a human agent after a transfer. |
 | **Queue Duration** | Time the caller spent waiting in the holding line before being answered. |
+| **Ring Duration** | How long the phone rang: before the pickup on an outbound call, or in total when nobody answered. |
 | **Credits Used** | The number of credits consumed by the call. |
 | **SMS Credits Used** | The number of credits consumed by SMS messages sent during the call. |
 | **Status** | The technical call status (e.g. Completed, Busy, No Answer). |
@@ -83,15 +78,14 @@ This section summarizes the essential metadata captured during the call, such as
 | **Events** | A shortcut to the actions triggered during the call — click **View** to jump to the Event Log. |
 
 <Note>
-Some fields only appear when they apply: **Callback** when a callback was booked, **Lead Name** when the name is known, **Transfer Duration** when the call was transferred, **Queue Duration** when the caller was queued, **SMS Credits Used** when at least one SMS was sent, and **Hangup** when the call was ended manually.
+Some fields only appear when they apply: **Callback** when a callback was booked, **Lead Name** when the name is known, **Transfer Duration** when the call was transferred, **Queue Duration** when the caller was queued, **Ring Duration** when the ringing could be measured (an inbound call your Pearl answered has none), **SMS Credits Used** when at least one SMS was sent, and **Hangup** when the call was ended manually.
 </Note>
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/post-call-details.png" alt="The Call Details section" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/post-call-details.png" alt="The Call Details section" className="rounded-[14px]" /></Frame></div>
 
----
+#### Call Status
 
-**Call Status** <br />
 The technical status of the call (whether the user answered or not), shown as the **Status** field in the [Call Details](#call-details) section above. Possible values include:
 
 | Status        | Description                                                                 |
@@ -106,9 +100,8 @@ The technical status of the call (whether the user answered or not), shown as th
 
 <Info>Call Status refers to the telephony-level result of the call connection, such as whether the call was picked up, missed, busy, or failed to connect.</Info>
 
----
+#### Conversation Status
 
-**Conversation Status** <br />
 Indicates the outcome of the conversation from a business or process perspective. It is shown as a colored badge in the header, next to the caller and receiver numbers. Possible values include:
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/post-call-status-and-phone.png" alt="The conversation status badge and the phone numbers in the header" className="rounded-[14px]" /></Frame></div>
@@ -127,7 +120,7 @@ Indicates the outcome of the conversation from a business or process perspective
 | `Blacklisted`        | The number is on your [blacklist](/pages/blacklist), so the call was not handled. |
 | `Error`              | The call failed or was canceled.                                      |
 
-<Card icon="circle-info" iconType="light">
+<Card icon="/icons/hugeicons/information-circle.svg" iconType="light">
   <b>Important distinctions about Conversation Status</b>:
 
   - `Voicemail Left` and `Need Retry` only apply to **outbound** activities.
@@ -143,17 +136,15 @@ Indicates the outcome of the conversation from a business or process perspective
 
 <Note> For more information on Success Definitions, see [Pearl Analytics](/pages/pearl_analytics#define-the-success-of-your-pearl).</Note>
 
----
+#### Tags
 
-**Tags** <br />
   The [Indicator Tags](/pages/pearl_analytics#indicator-tags) this call received, shown as colored chips at the top of the left column. Pearl assigns them automatically, based on the conditions you set for each tag.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/post-call-tags.png" alt="The Booked and Escalated tags of a call" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/post-call-tags.png" alt="The Booked and Escalated tags of a call" className="rounded-[14px]" /></Frame></div>
 
----
+#### Events
 
-**Events** <br />
   A log of the actions triggered by Pearl during the call. Each event includes a timestamp, the action details, and an execution status. The **Events** row in Call Details shows one icon per event (hover it for its name) — click **View** to jump straight to the **Event Log**.
 
   Possible event types include:
@@ -178,9 +169,8 @@ Each event carries an execution status: the **HTTP status code** for API calls (
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/post-call-events.png" alt="The Events row of Call Details, with View" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/post-call-events.png" alt="The Events row of Call Details, with View" className="rounded-[14px]" /></Frame></div>
 
----
+#### Sentiment
 
-**Sentiment** <br />
   An automatic classification of the customer's tone and emotional state throughout the conversation, shown as the **Sentiment** row of Call Details. Possible values include:
 
 | Sentiment Value       | Description                                                       |
@@ -194,8 +184,6 @@ Each event carries an execution status: the **HTTP status code** for API calls (
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/post-call-sentiment-analysis.png" alt="The Sentiment row of Call Details" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/post-call-sentiment-analysis.png" alt="The Sentiment row of Call Details" className="rounded-[14px]" /></Frame></div>
 
----
-
 ### Summary  
 
 A concise, human‑readable recap of the conversation, generated by Pearl and shown at the top of the left column. This includes:
@@ -205,8 +193,6 @@ A concise, human‑readable recap of the conversation, generated by Pearl and sh
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/post-call-summary.png" alt="The Summary of a call" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/post-call-summary.png" alt="The Summary of a call" className="rounded-[14px]" /></Frame></div>
-
----
 
 ### Transcript & Event Log
 
@@ -221,8 +207,6 @@ A toggle at the top of the right-hand column switches between the **Transcript**
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/post-call-event-log.png" alt="The Event Log with an API request expanded" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/post-call-event-log.png" alt="The Event Log with an API request expanded" className="rounded-[14px]" /></Frame></div>
-
----
 
 ### Variables
 
@@ -240,9 +224,6 @@ Variables displayed here are based on those defined in your **Pearl configuratio
 <Info> 
 You can learn more about creating variables in the Pearl [here](/pages/variables).
 </Info>
-
-
----
 
 ### Recording
 
@@ -264,40 +245,33 @@ The audio player only appears when the **Call Status** is `Completed` **and** re
 
 If you're unable to listen to your recording and you imported a phone number from your Twilio account by connecting it to the platform, it is possible that you cannot access the recording because you have not disabled the 'HTTP Basic Authentication' option in your Twilio settings. For more information see [Disable HTTP Auth from Twilio](/pages/twilio_integration#disabling-http-basic-authentication-for-media-access)
 
-
----
-
-<Tip>
+<Check>
 **Navigation & shortcuts** — a few actions make it faster to move around and act on a call:
 
 - **Open the linked Lead** — for outbound calls, the **Lead** button opens the lead's details in a popover directly from the call.
 - **Move between calls** — use the **Previous** / **Next** arrows or the **↑ / ↓** keyboard keys to jump to the previous or next call without leaving the post-call view.
 - **Jump to the Event Log** — click **View** on the Events row in Call Details to switch straight to the Event Log tab.
-</Tip>
-
----
+</Check>
 
 ## Why the Post-Call Matters
 
-<CardGroup cols={2}>
+<Columns cols={2}>
 
-<Card title="Traceability" icon="check" iconType="light">
+<Card title="Traceability" icon="/icons/hugeicons/checkmark-circle-02.svg" iconType="light">
   Every call leaves a documented trace for accountability.
 </Card>
 
-<Card title="Faster Follow‑Up" icon="check" iconType="light">
+<Card title="Faster Follow‑Up" icon="/icons/hugeicons/checkmark-circle-02.svg" iconType="light">
   Helps support and operations teams follow up efficiently with customers.
 </Card>
 
-<Card title="Quality & Analytics" icon="check" iconType="light">
+<Card title="Quality & Analytics" icon="/icons/hugeicons/checkmark-circle-02.svg" iconType="light">
   Enables continuous improvement through quality review, sentiment tracking, and conversation analysis.
 </Card>
 
-<Card title="Auditing & Compliance" icon="check" iconType="light">
+<Card title="Auditing & Compliance" icon="/icons/hugeicons/checkmark-circle-02.svg" iconType="light">
   Provides an auditable record of AI-driven conversations to meet regulatory or internal policy needs.
 </Card>
-</CardGroup>
-
----
+</Columns>
 
 By consolidating all these elements, the **post-call view** provides a complete overview of each AI-handled conversation, ensuring transparency, traceability, and actionable insights for your team.

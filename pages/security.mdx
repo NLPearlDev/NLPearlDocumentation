@@ -1,7 +1,7 @@
 ---
 title: Account Security Settings
-description: 'Manage session timeout, public recordings, audit logs, two-factor authentication, and enterprise access controls.'
-icon: "lock"
+description: "Manage session timeout, public recordings, and two-factor authentication, review the audit logs of your account, and set up single sign-on (SSO) for your team."
+icon: "/icons/hugeicons/square-lock-02.svg"
 iconType: "light"
 ---
 
@@ -29,26 +29,22 @@ iconType: "light"
   </Frame>
 </div>
 
----
-
 Use account security settings to manage how users access your workspace, how long sessions stay active, and how administrators review important account activity.
 
-<CardGroup cols={2}>
-  <Card title="Session timeout" icon="clock" iconType="light">
+<Columns cols={2}>
+  <Card title="Session timeout" icon="/icons/hugeicons/clock-01.svg" iconType="light">
     Automatically log users out after a period of inactivity.
   </Card>
-  <Card title="Two-factor authentication" icon="shield" iconType="light">
+  <Card title="Two-factor authentication" icon="/icons/hugeicons/shield-01.svg" iconType="light">
     Add an extra verification step when you log in.
   </Card>
-  <Card title="Audit log" icon="list" iconType="light">
+  <Card title="Audit log" icon="/icons/hugeicons/left-to-right-list-bullet.svg" iconType="light">
     Track workspace activity and security-related events.
   </Card>
-  <Card title="Enterprise SSO" icon="building-lock" iconType="light">
+  <Card title="Enterprise SSO" icon="/icons/hugeicons/building-04.svg" iconType="light">
     Connect enterprise identity providers through Single Sign-On.
   </Card>
-</CardGroup>
-
----
+</Columns>
 
 ## Accessing Your Settings
 
@@ -63,8 +59,6 @@ All the settings on this page live in your **Settings**. To open them, click you
 </Frame>
 
 From there, use the left menu: **Security** (under *Account*) for two-factor authentication and your password, and **General Settings** or **Audit Log** (under *Workspace*) for the session timeout, public recordings, and the activity log.
-
----
 
 ## Customizing Your Session Timeout
 
@@ -89,9 +83,9 @@ The value is set in **minutes**, from **30 minutes** to **7 days** (10,080 minut
   </Step>
 </Steps>
 
-<Tip>
+<Check>
   Shorter session timeouts are recommended for shared devices, public computers, or workspaces with stricter security policies.
-</Tip>
+</Check>
 
 ### Public recordings
 
@@ -100,8 +94,6 @@ Right under the session timeout, the **Public Recordings** switch controls who c
 <Warning>
   Anyone who has the link to a public recording can listen to it. Leave **Public Recordings** off unless you need to share recordings outside the platform.
 </Warning>
-
----
 
 ## Reviewing Workspace Activity with Audit Logs
 
@@ -249,8 +241,6 @@ The audit log records the following events. The **Event type** filter uses the s
 | Delete Voice | A cloned voice was deleted. |
 | Share Voice | A cloned voice was published. |
 
----
-
 ## Enterprise Single Sign-On (SSO)
 
 Single Sign-On (SSO) is available for Enterprise workspaces. It allows your team to authenticate through your company identity provider and centralize access management.
@@ -287,8 +277,6 @@ Once SSO is enabled for your email domain, it's the only way to sign in with an 
 <Note>
 Email addresses are not case-sensitive: `Jane.Doe@Company.com` and `jane.doe@company.com` are the same account.
 </Note>
-
----
 
 ## Setting Up Two-Factor Authentication (2FA)
 
@@ -365,8 +353,6 @@ Once 2FA is on, every login opens the **Two-Factor Authenticator** window after 
 </Step>
 
 </Steps>
-
----
 
 ## Resetting Your Password
 

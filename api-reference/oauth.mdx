@@ -1,9 +1,13 @@
 ---
 title: OAuth 2.0
-description: "Give an integration its own credential: a client ID and secret, only the scopes you grant it, and a secret you can rotate on your own."
-icon: "shield-check"
+description: "Give each integration its own credential through OAuth: a client ID and a secret, only the scopes you grant it, and a secret you can rotate on your own at any time."
+icon: "/icons/hugeicons/security-check.svg"
 iconType: "light"
 ---
+
+import { DocsCover } from "/snippets/docs-cover.jsx";
+
+<div className="nl-cover"><Frame><DocsCover badge="api" alt="NLPearl API cover" /></Frame></div>
 
 <Note>
   Looking for the simpler scheme? An **API key** is one secret with full access
@@ -21,8 +25,6 @@ NLPearl implements the **client credentials** grant: the app authenticates with 
   OAuth 2.0 apps and API keys both live on the **API Access** page of your
   workspace settings. Creating either one requires an active subscription.
 </Info>
-
----
 
 ## Creating an OAuth 2.0 App
 
@@ -71,11 +73,9 @@ NLPearl implements the **client credentials** grant: the app authenticates with 
   it or it leaks, [rotate it](#rotating-the-client-secret).
 </Warning>
 
----
-
 ## Requesting an Access Token
 
-```http
+```http lines
 POST https://api.nlpearl.ai/oauth/token
 Content-Type: application/x-www-form-urlencoded
 ```
@@ -101,7 +101,7 @@ Your credentials can be sent either in the request body or in an HTTP Basic head
 
 Also known as `client_secret_post`.
 
-```bash
+```bash lines
 curl -X POST "https://api.nlpearl.ai/oauth/token" \
      -H "Content-Type: application/x-www-form-urlencoded" \
      -d "grant_type=client_credentials" \
@@ -114,7 +114,7 @@ curl -X POST "https://api.nlpearl.ai/oauth/token" \
 
 Also known as `client_secret_basic`. The header value is `base64(client_id:client_secret)`.
 
-```bash
+```bash lines
 curl -X POST "https://api.nlpearl.ai/oauth/token" \
      -H "Content-Type: application/x-www-form-urlencoded" \
      -u "6a6c72b69b39e6add21204e7:YOUR_CLIENT_SECRET" \
@@ -132,7 +132,7 @@ curl -X POST "https://api.nlpearl.ai/oauth/token" \
 
 ### Response
 
-```json
+```json lines
 {
   "access_token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...",
   "token_type": "Bearer",
@@ -154,13 +154,11 @@ curl -X POST "https://api.nlpearl.ai/oauth/token" \
   Do not request a new one on every API call.
 </Note>
 
----
-
 ## Calling the API
 
 Send the access token as a bearer token on any `/v2` endpoint:
 
-```bash
+```bash lines
 curl -X GET "https://api.nlpearl.ai/v2/Pearl" \
      -H "Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..."
 ```
@@ -170,8 +168,6 @@ curl -X GET "https://api.nlpearl.ai/v2/Pearl" \
   scheme](/api-reference/api_secret_key) - the workspace the token belongs to is
   already part of the token.
 </Note>
-
----
 
 ## Scopes
 
@@ -231,8 +227,6 @@ Open the app with the **edit** button, tick or untick scopes, then click **Save 
 
 Scope changes apply to **newly issued tokens**. A token issued before the change keeps the scopes it was created with until it expires.
 
----
-
 ## Errors
 
 ### Token endpoint
@@ -244,10 +238,11 @@ Scope changes apply to **newly issued tokens**. A token issued before the change
 | `400`  | `invalid_scope`          | A requested `scope` is not a known scope string, or is one the app was not granted.     |
 | `401`  | `invalid_client`         | Unknown `client_id`, wrong `client_secret`, or the app was deleted.                     |
 | `405`  | -                        | The endpoint only accepts `POST`.                                                       |
+| `429`  | `too_many_requests`      | Too many failed attempts from your IP address. Try again a minute later.                |
 
 Every error comes back as JSON:
 
-```json
+```json lines
 {
   "error": "invalid_client",
   "error_description": "Client authentication failed"
@@ -260,16 +255,17 @@ Every error comes back as JSON:
 | ------ | ------------------------------------------------------------------ |
 | `401`  | The token is missing, malformed, or expired. Request a new token.  |
 | `403`  | The token is valid but **lacks the scope** this endpoint requires. |
+| `429`  | Your account is over its [rate limit](/api-reference/api_quickstart#rate-limits). |
 
 A `403` carries a challenge header and a machine-readable body:
 
-```http
+```http lines
 HTTP/1.1 403 Forbidden
 WWW-Authenticate: Bearer error="insufficient_scope",
                   error_description="The token does not carry the scope required by this endpoint"
 ```
 
-```json
+```json lines
 {
   "error": "insufficient_scope",
   "error_description": "The token does not carry the scope required by this endpoint"
@@ -281,8 +277,6 @@ WWW-Authenticate: Bearer error="insufficient_scope",
   means *this app was never granted the scope* - requesting another token will
   return the same result. Retrying a `403` in a loop will never succeed.
 </Warning>
-
----
 
 ## Rotating the Client Secret
 
@@ -309,8 +303,6 @@ Rotation replaces an app's secret without changing its Client ID, its scopes, or
 </Warning>
 
 Access tokens that were already issued stay valid until they expire - rotation blocks new tokens, it does not revoke the ones already in circulation. To cut an integration off immediately, delete the app with the **delete** button on the API Access page.
-
----
 
 ## Token Format and Discovery
 

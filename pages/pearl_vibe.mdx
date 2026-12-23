@@ -1,10 +1,9 @@
 ---
 title: PearlVibe
-icon: "diagram-subtask"
+description: "Build your Pearl's conversation flow by chatting with an AI assistant, then review it on the canvas and refine any node by hand, for voice and text agents alike."
+icon: "/icons/hugeicons/ai-magic.svg"
 iconType: "light"
 ---
-
-PearlVibe is a powerful AI-assisted flow editor that allows you to design and visualize conversation flows in a user-friendly, visual interface. Whether you're creating customer surveys, support dialogues, or interactive voice responses, PearlVibe helps you craft natural and personalized conversations.
 
 <div className="block dark:hidden">
   <Frame>
@@ -30,8 +29,6 @@ PearlVibe is a powerful AI-assisted flow editor that allows you to design and vi
   </Frame>
 </div>
 
----
-
 ## Overview
 
 ### What is PearlVibe?
@@ -47,14 +44,10 @@ PearlVibe is an AI‑assisted flow editor for building your agents - both **voic
   style={{ width: '100%', aspectRatio: '16/9', borderRadius: '0.5rem' }}
 ></iframe>
 
-<Info>
 You can work in two complementary ways:
 
-| View | Description |
-|------|-------------|
-| **Chat (default)** | You describe what you want in natural language (e.g. "Add a post‑call SMS when the booking is confirmed"). In **Build** mode, PearlVibe creates or edits the nodes and transitions for you; in **Ask** mode, it answers and advises without touching your flow. |
-| **Manual edit** | You open a node by hand to configure it and its transitions yourself, for full control. Every setting is visible and editable. |
-</Info>
+- **Chat (default):** you describe what you want in natural language (e.g. "Add a post‑call SMS when the booking is confirmed"). In **Build** mode, PearlVibe creates or edits the nodes and transitions for you; in **Ask** mode, it answers and advises without touching your flow.
+- **Manual edit:** you open a node by hand to configure it and its transitions yourself, for full control. Every setting is visible and editable.
 
 ### What can you build with PearlVibe?
 
@@ -71,14 +64,12 @@ Each of these works the same way whether your Pearl is **voice** or **text** —
 
 ### Key benefits
 
-<Check>
-- **Build in minutes instead of days** – Describe what you want in the chat, let Pearl build it for you in **Build** mode, then refine visually.
-- **Safe versioning** – Work in a separate version with autosave while your live version keeps running in production.
-- **Visual understanding of calls** – Use test calls and live node highlighting to see exactly how calls traverse your flow.
-- **Structured but flexible** – Combine high‑level "vibes" (global instructions, personality) with precise node and transition logic.
-</Check>
+PearlVibe takes you from an idea to a working flow in minutes. You describe what your agent should do, Pearl builds it, and you keep full control over every node, transition, and version:
 
----
+- **Build in minutes instead of days:** describe what you want in the chat, let Pearl build it for you in **Build** mode, then refine visually.
+- **Safe versioning:** work in a separate version with autosave while your live version keeps running in production.
+- **Visual understanding of calls:** use test calls and live node highlighting to see exactly how calls traverse your flow.
+- **Structured but flexible:** combine high‑level "vibes" (global instructions, personality) with precise node and transition logic.
 
 ## Header
 
@@ -101,7 +92,7 @@ When you open a node by hand, the top of the chat column shows that node instead
 
 <AccordionGroup>
 
-<Accordion title="Pearl Title & Menu" icon="tag">
+<Accordion title="Pearl Title & Menu" icon="/icons/hugeicons/tag-01.svg">
 The top-left corner shows the Pearl's **title** as an inline, editable field (it reads **Untitled Pearl** by default). Click it to rename your Pearl — this is the label you'll reuse across the platform and in your workspace. Just below, an autosave indicator shows the save status (**Auto Save** while it saves, then for example **Saved 2 min ago**).
 
 <div className="block dark:hidden">
@@ -156,15 +147,13 @@ The menu starts with the Pearl's name and ID, which you can copy. From there you
 
 </Accordion>
 
-<Accordion title="Versioning & Publishing" icon="code-branch">
+<Accordion title="Versioning & Publishing" icon="/icons/hugeicons/git-branch.svg">
 
 PearlVibe is built for safe iteration: you can experiment freely without breaking your live calls. Your work is organized into **versions** (v1, v2, v3…), and the one currently handling calls is the **Published** version — the live one.
 
 **Autosave**
 
 Every change you make is saved automatically. The indicator under the title reads **Auto Save** while it saves, then **Saved N min ago**, so you never lose work and can come back later.
-
----
 
 **Versions & history**
 
@@ -204,8 +193,6 @@ Click a version to switch to it. Your next changes go to that version.
 The Published version can't be deleted, and a Pearl always keeps at least two versions. A Pearl holds up to 99 versions: past that, PearlVibe asks you to delete some before creating a new one.
 </Note>
 
----
-
 **Editing the live version**
 
 You never edit the live version in place. As soon as you change something on it — by hand or through the chat — PearlVibe creates the next version for your change, and a notification confirms it (**New version created**), with a **Discard** button if you didn't mean it. The live version keeps handling calls, untouched, until you publish.
@@ -237,8 +224,6 @@ In the **Create New Version** dialog, pick the existing version to use as the ba
     <img src="/images/dark_mode/create-new-version-popup.png" alt="Create New Version dialog with a base version selector" className="rounded-[14px]" />
   </Frame>
 </div>
-
----
 
 **Copying a version to another Pearl**
 
@@ -274,11 +259,9 @@ Then open the version history of the other Pearl: a **Copied version** row appea
 You can paste only into another Pearl of the same account and of the same type (voice or text). A copy is pasted once: to reuse the same version in a third Pearl, copy it again.
 </Note>
 
-<Tip>
+<Check>
 To reuse only part of a flow, copy its nodes instead — see **Selecting, copying & pasting nodes** below.
-</Tip>
-
----
+</Check>
 
 **Publishing**
 
@@ -321,7 +304,7 @@ On a new version you haven't published yet, the arrow next to it opens the versi
 The version you are editing and the **Published** version drift apart as soon as you change anything, and they stay apart until you publish again. You don't have to keep track of that yourself: ask in the chat whether what you are editing still matches what is live, and Pearl compares the two for you (see [Chat Sidebar](#chat-sidebar)).
 </Accordion>
 
-<Accordion title="Variables & Credentials" icon="plug">
+<Accordion title="Variables & Credentials" icon="/icons/hugeicons/plug-01.svg">
 Variables and credentials are what connect your Pearl to the rest of your stack. Both live in one dialog, opened by the **Variables & credentials** (`{ }`) button in the top-right of the header, with a **Variables** and a **Credentials** section on its left.
 
 **Variables**
@@ -342,8 +325,6 @@ Create, edit, and organize the variables used in your conversation flows. Use **
 <Info>
 See the [Variables documentation](/pages/variables) for more details.
 </Info>
-
----
 
 **Credentials**
 
@@ -368,7 +349,7 @@ From here you can:
 Integration nodes use these credentials. In the **Add Node** picker, every integration of the catalog is listed, and those you already have a credential for are marked **Connected** (see [Integration Nodes](#central-canvas)).
 </Accordion>
 
-<Accordion title="Tasks & Errors" icon="circle-exclamation">
+<Accordion title="Tasks & Errors" icon="/icons/hugeicons/alert-circle.svg">
 As your flows grow, PearlVibe helps you keep them valid, connected, and fully configured.
 
 <Warning>
@@ -454,12 +435,12 @@ You can also fix an issue from the node itself: hovering a node with an issue re
   </Frame>
 </div>
 
-<Tip>
+<Check>
 You can either fix issues manually or let Pearl fix them for you in the chat.
-</Tip>
+</Check>
 </Accordion>
 
-<Accordion title="Test Calls & Debugging" icon="phone-volume">
+<Accordion title="Test Calls & Debugging" icon="/icons/hugeicons/call-internal.svg">
 Test calls are the safest way to validate your Pearl before and after publishing.
 
 <Note>
@@ -528,8 +509,6 @@ Once connected, the call continues in a small floating window that stays on scre
 Your browser asks for microphone access the first time. If no microphone is found, **Call in browser** stays disabled.
 </Note>
 
----
-
 **Live Node Tracing**
 
 During a phone test call, a **Ringing…** pill (then the call duration) appears with a **Stop Following** button, and the nodes in the canvas light up one after another as the conversation progresses, so you can visually follow the path the call is taking through your flow.
@@ -545,11 +524,9 @@ During a phone test call, a **Ringing…** pill (then the call duration) appears
   </Frame>
 </div>
 
-<Tip>
+<Check>
 This helps you understand why a certain question was asked, see which transition was taken at each step, and debug misrouted calls or unexpected behaviors.
-</Tip>
-
----
+</Check>
 
 **Past Calls**
 
@@ -566,9 +543,9 @@ The **Past Calls** tab lists your previous test calls, grouped by day (Today, Ye
   </Frame>
 </div>
 
-<Tip>
+<Check>
 Open a past call and click **PearlVibe** (*Review this call with PearlVibe*) to bring the call into the chat and ask about it (see **Investigating your flow and your calls** below).
-</Tip>
+</Check>
 
 <Info>
 To learn more about post-call actions, see the [Post-Call documentation](/pages/postcall) — or, for text Pearls, the [Post-Chat documentation](/pages/text/postchat).
@@ -577,8 +554,6 @@ To learn more about post-call actions, see the [Post-Call documentation](/pages/
 </Accordion>
 
 </AccordionGroup>
-
----
 
 ## Chat Sidebar
 
@@ -609,7 +584,7 @@ Click a node on the canvas and it joins the chat's context: what you ask next is
 </Note>
 
 <AccordionGroup>
-<Accordion title="Chat" icon="comments">
+<Accordion title="Chat" icon="/icons/hugeicons/message-multiple-01.svg">
 
 This is the default view. You describe what you want in natural language, and Pearl either answers you or builds it into your current version — depending on the mode you are in.
 
@@ -683,9 +658,9 @@ The composer includes a few helpers:
 
 Accepted formats: `.pdf`, `.docx`, `.txt`, `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.mp3`, `.m4a`, `.wav`, `.ogg`, `.webm` — up to **10 files** and 25 MB per message. A document longer than 50,000 characters is refused.
 
-<Tip>
+<Check>
 You can attach a **recording of a real conversation** (e.g. an `.mp3` or `.wav` call, up to 15 minutes) and ask PearlVibe to build the flow from it — in **Build** mode, it turns the exchange into nodes and transitions for you.
-</Tip>
+</Check>
 
 - **Enhance Prompt** — rewrite your instruction into a clearer, more structured request before it runs. It works once your instruction is at least 50 characters long.
 
@@ -827,11 +802,11 @@ Under each answer, you can **Copy** it, **Regenerate** it, rate it (**Good respo
   </Frame>
 </div>
 
-<Tip>
+<Check>
 Chat is the recommended entry point to quickly build or refactor a flow, especially for large or complex trees.
-</Tip>
+</Check>
 </Accordion>
-<Accordion title="Investigating your flow and your calls" icon="magnifying-glass">
+<Accordion title="Investigating your flow and your calls" icon="/icons/hugeicons/search-01.svg">
 
 Pearl can read your flow and your calls, not only change them. Ask it a question about either and it goes and reads the material itself. All of this works in **Ask** mode as well as in **Build**, since none of it changes your flow.
 
@@ -877,11 +852,11 @@ Pearl knows both the version you are editing and the **Published** one that is h
 
 *"Check my flow for problems"* gets you a structural review: steps that lead nowhere, steps that nothing reaches, a flow with no ending, API results that nothing uses. If your Pearl has already taken calls, it also reports which API steps behaved inconsistently across them.
 
-<Tip>
+<Check>
 This is the quickest way to use your call history: instead of opening past calls one by one, ask Pearl what happened in them.
-</Tip>
+</Check>
 </Accordion>
-<Accordion title="Manual edit" icon="sliders">
+<Accordion title="Manual edit" icon="/icons/hugeicons/preference-horizontal.svg">
 To configure a node by hand, click it on the canvas: it joins the chat as a tile in the composer. Click the pencil on that tile (**Manual edit**).
 
 <div className="block dark:hidden">
@@ -991,8 +966,6 @@ You can switch between the chat and a node opened by hand as often as you like. 
 </Accordion>
 </AccordionGroup>
 
----
-
 ## Central Canvas
 
 The central canvas displays your flow as a graph of nodes and transitions.
@@ -1053,7 +1026,7 @@ Undo and Redo apply to the changes you make by hand. To roll back what PearlVibe
 
 <AccordionGroup>
 
-<Accordion title="Node Types Overview" icon="shapes">
+<Accordion title="Node Types Overview" icon="/icons/hugeicons/shapes.svg">
 PearlVibe supports several node types:
 
 | Node Type | Description |
@@ -1084,7 +1057,7 @@ Once the call is finished, these nodes handle asynchronous tasks: writing CRM lo
 
 </Accordion>
 
-<Accordion title="Start Node" icon="play">
+<Accordion title="Start Node" icon="/icons/hugeicons/play.svg">
 Every flow begins with a Start node. It controls how the conversation is initiated.
 
 <div className="block dark:hidden">
@@ -1121,7 +1094,7 @@ The Pre Call API cannot be used to import leads into your Pearl. Its purpose is 
 </Note>
 </Accordion>
 
-<Accordion title="In‑Call Nodes" icon="phone">
+<Accordion title="In‑Call Nodes" icon="/icons/hugeicons/call-02.svg">
 In‑Call nodes represent the actions and dialogues that happen during the conversation. In the **Add Node** picker they're split into **Conversation** (Dialogue, Knowledge Base) and **Actions** (SMS, API, Email, Transfer Call, Hand-Off).
 
 <div className="block dark:hidden">
@@ -1150,7 +1123,7 @@ Integration-specific actions (e.g. Google Calendar, Salesforce) appear in a sepa
 </Note>
 </Accordion>
 
-<Accordion title="Integration Nodes" icon="plug">
+<Accordion title="Integration Nodes" icon="/icons/hugeicons/plug-01.svg">
 Integration nodes let your Pearl interact directly with external tools and services without writing any API code yourself. Technically, each one is an **API node pre-configured with an integration credential** — the credential handles authentication for you; you set the request and map the response as in any API node. They appear in the **Integrations** section of the **Add Node** picker, in every tab.
 
 <div className="block dark:hidden">
@@ -1322,7 +1295,7 @@ Integration nodes encapsulate tasks such as:
 </div>
 </Accordion>
 
-<Accordion title="End Call & Post‑Call Nodes" icon="phone-hangup">
+<Accordion title="End Call & Post‑Call Nodes" icon="/icons/hugeicons/call-end-01.svg">
 
 **End Call node**
 
@@ -1365,7 +1338,7 @@ Post‑call actions support many of the same actions as In‑Call nodes but are 
 </div>
 </Accordion>
 
-<Accordion title="Node Structure" icon="layer-group">
+<Accordion title="Node Structure" icon="/icons/hugeicons/layers-01.svg">
 Each node shares a common structure.
 
 **Header**
@@ -1462,9 +1435,9 @@ Click a node to select it: it is outlined, its incoming and outgoing transitions
   </Frame>
 </div>
 
-<Tip>
+<Check>
 Hover a transition to light up the path it takes and the node it leads to.
-</Tip>
+</Check>
 
 **Hover preview**
 
@@ -1483,7 +1456,7 @@ When you hover the header of a node, a preview card shows a short summary of wha
 
 </Accordion>
 
-<Accordion title="Selecting, copying & pasting nodes" icon="clone">
+<Accordion title="Selecting, copying & pasting nodes" icon="/icons/hugeicons/copy-01.svg">
 **Selecting several nodes**
 
 Click **Select area (V)** in the bottom toolbar and draw a rectangle around the nodes you want, or **Shift**-click or **⌘**-click to add nodes one by one. With nodes selected, the toolbar offers **Delete (⌫)** and **Clear selection (Esc)**.
@@ -1508,12 +1481,12 @@ Press **⌘C** (**Ctrl+C**) to copy the selected nodes, then **⌘V** (**Ctrl+V*
 - Credentials are matched in the Pearl you paste into; if none fits, PearlVibe asks you to choose one again on that node.
 - Start, Opening Sentence, Pre Call API, and End Call are never copied (Pre Chat API and End Chat on text Pearls). In a text Pearl, SMS and Transfer Call nodes, and post-call nodes that send an SMS, are left out; in a voice Pearl, Hand-Off nodes are. Post-call nodes are left out of a Pearl with no End Call.
 
-<Tip>
+<Check>
 To reuse a whole flow rather than a few nodes, copy a version instead (see **Versioning & Publishing** above).
-</Tip>
+</Check>
 </Accordion>
 
-<Accordion title="Studio" icon="route">
+<Accordion title="Studio" icon="/icons/hugeicons/route-01.svg">
 The **Studio** button in the right toolbar opens a view of your flow made for reading and sharing it. The navigation tabs and the toolbars step aside, and a bar with the Studio's tools appears on the canvas.
 
 <div className="block dark:hidden">
@@ -1562,7 +1535,7 @@ The **Export** menu follows the mode:
 Click **Exit Studio** to go back to the editor.
 </Accordion>
 
-<Accordion title="Bottom tools" icon="toolbox">
+<Accordion title="Bottom tools" icon="/icons/hugeicons/tools.svg">
 The toolbar at the bottom of the canvas groups four controls.
 
 <div className="block dark:hidden">
@@ -1667,8 +1640,6 @@ Search across your nodes by name, content, or transition name (**Search nodes...
 
 </AccordionGroup>
 
----
-
 ## Top Navigation tabs
 
 The top navigation switches between the main workspaces of your Pearl. **Flow Editor** is the PearlVibe editor covered on this page; the other tabs configure your Pearl's identity, knowledge, analytics, and how it handles conversations. **Inbound Settings** and **Outbound Settings** show when your Pearl takes incoming conversations or runs outbound campaigns. A tab with an issue to fix shows an error icon.
@@ -1686,20 +1657,20 @@ The top navigation switches between the main workspaces of your Pearl. **Flow Ed
 
 <br/>
 
-<CardGroup cols={2}>
-  <Card title="Pearl Settings" icon="user-gear" href="/pages/agent_customization">
+<Columns cols={2}>
+  <Card title="Pearl Settings" icon="/icons/hugeicons/user-settings-01.svg" href="/pages/agent_customization">
     Set your agent's name, language, voice, personality, and timezone.
   </Card>
-  <Card title="Knowledge Base" icon="book" href="/pages/knowledge_base">
+  <Card title="Knowledge Base" icon="/icons/hugeicons/book-03.svg" href="/pages/knowledge_base">
     Give Pearl the company context and knowledge it needs to answer accurately.
   </Card>
-  <Card title="Call Analytics" icon="chart-line" href="/pages/pearl_analytics">
+  <Card title="Call Analytics" icon="/icons/hugeicons/chart-line-data-01.svg" href="/pages/pearl_analytics">
     Define success, apply indicator tags, and track your Pearl's performance. Labeled **Chat Analytics** on text Pearls.
   </Card>
-  <Card title="Inbound Settings" icon="phone-arrow-down-left" href="/pages/inbound">
+  <Card title="Inbound Settings" icon="/icons/hugeicons/call-incoming-03.svg" href="/pages/inbound">
     Configure how your Pearl answers incoming calls or chats.
   </Card>
-  <Card title="Outbound Settings" icon="phone-arrow-up-right" href="/pages/outbound">
+  <Card title="Outbound Settings" icon="/icons/hugeicons/call-outgoing-03.svg" href="/pages/outbound">
     Configure how your Pearl runs outbound campaigns.
   </Card>
-</CardGroup>
+</Columns>

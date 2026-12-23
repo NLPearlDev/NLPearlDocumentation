@@ -1,7 +1,7 @@
 ---
 title: Outbound Calls
-description: 'Configure your Pearl to run outbound campaigns, from budget and recording to retries, scheduling, and webhooks.'
-icon: "phone-arrow-up-right"
+description: "Configure your Pearl's outbound campaigns: the phone number, budget, recording and masking, timezone, retry attempts for unanswered calls, and webhooks."
+icon: "/icons/hugeicons/call-outgoing-03.svg"
 iconType: "light"
 ---
 
@@ -29,8 +29,6 @@ iconType: "light"
   </Frame>
 </div>
 
----
-
 ## Setting Up Outbound Campaigns
 
 <a id="steps-to-create-an-outbound-campaign"></a>
@@ -42,8 +40,6 @@ Once you have created a Pearl, you can use it to run outbound campaigns. Outboun
 
 Outbound campaigns let your Pearl make outgoing calls to a list of leads, following the conversational logic you defined for consistent and effective outreach.
 </Info>
-
----
 
 ## Attach a Phone Number
 
@@ -157,6 +153,8 @@ To learn more about integrating your own VoIP service, check out [Custom VoIP In
 
 Once you have a number, attach it to your Pearl: on the Pearl's page, click **Settings**, then the number in the **Phone Number** row (**Choose a number** if none is set). The menu groups your numbers by source (**NLPearl**, **Twilio**, **SIP**), with a search field at the top; pick one and it is saved right away. **Buy or connect a number**, at the bottom of the menu, adds a number without leaving the page. You can change it later from the same place.
 
+The **API** section shown below is for inbound Pearls only.
+
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/choose-campaign-phone.png" alt="Choosing the phone number in the Pearl's Settings" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/choose-campaign-phone.png" alt="Choosing the phone number in the Pearl's Settings" className="rounded-[14px]" /></Frame></div>
 
@@ -169,8 +167,6 @@ Once you have a number, attach it to your Pearl: on the Pearl's page, click **Se
 
 **NLPearl-provided** numbers are currently **US only**. To reach other countries, connect a [Twilio](/pages/twilio_integration) or [Custom VoIP](/pages/custom_voip) number: these numbers aren't tied to a country code, so a campaign that uses one isn't limited to a single country.
 </Note>
-
----
 
 ## Outbound Settings
 
@@ -186,8 +182,6 @@ Set an optional spending cap for the campaign, in dollars. Once the budget is re
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/outbound-budget.png" alt="The Budget field" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/outbound-budget.png" alt="The Budget field" className="rounded-[14px]" /></Frame></div>
-
----
 
 ### Recording Options
 
@@ -213,8 +207,6 @@ Call recording laws vary by region and often require informing or getting consen
 See the [Transfer Call Node](/pages/transfer_call) to learn how call transfers work.
 </Note>
 
----
-
 ### Mask Sensitive Info
 
 Replace personal details with `****` in everything that is kept after the call. **Off** keeps the transcript as-is; **On** masks it and opens the masking settings below.
@@ -234,16 +226,12 @@ Replace personal details with `****` in everything that is kept after the call. 
 With **Auto** detection, if a customer says *"My credit card number is 1234-5678-9012-3456"*, the transcript stores it as *"My credit card number is \*\*\*\*"*, so you can review interactions safely without exposing sensitive data.
 </Info>
 
----
-
 ### Default Timezone
 
 Set the timezone for the campaign so that calling hours and scheduling are applied at the right local time.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/outbound-default-timezone.png" alt="The Default Timezone field" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/outbound-default-timezone.png" alt="The Default Timezone field" className="rounded-[14px]" /></Frame></div>
-
----
 
 ### Retry Call Attempts
 
@@ -270,8 +258,6 @@ Define how many times Pearl retries a lead when the initial call fails (default 
 The interval is a **minimum** — Pearl waits at least this long between attempts, respecting the lead's calling hours. Setting the right value keeps follow-ups persistent without overwhelming the lead.
 </Note>
 
----
-
 ### Call Ambience
 
 A subtle background environment (office, call center, outdoor…) played during the live conversation to make the call sound more natural and human. Defaults to **None**.
@@ -281,8 +267,6 @@ Pick an ambience from the list: the play icon next to an ambience lets you hear 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/outbound-call-ambiance.png" alt="The Call Ambience list" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/outbound-call-ambiance.png" alt="The Call Ambience list" className="rounded-[14px]" /></Frame></div>
 
----
-
 ### Ring Duration
 
 Define how long Pearl lets the phone ring before ending the call. You can choose between **10 and 60 seconds** (default **20**). If the lead doesn't answer within this time, the call is marked as **No Answer**. Shorter durations save time, longer ones increase answer rates.
@@ -290,16 +274,12 @@ Define how long Pearl lets the phone ring before ending the call. You can choose
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/outbound-ring-duration.png" alt="Ring Duration set to 20 seconds" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/outbound-ring-duration.png" alt="Ring Duration set to 20 seconds" className="rounded-[14px]" /></Frame></div>
 
----
-
 ### Call Duration Limit
 
 Set the maximum length of a call, between **1 and 120 minutes** (default **30**). If the conversation goes beyond this limit, the call is automatically disconnected.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/outbound-call-duration-limit.png" alt="Call Duration Limit set to 30 minutes" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/outbound-call-duration-limit.png" alt="Call Duration Limit set to 30 minutes" className="rounded-[14px]" /></Frame></div>
-
----
 
 ### Callback Requests
 
@@ -309,8 +289,6 @@ Under **Callback window**, choose when callbacks can be booked: **Calling hours*
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/outbound-callback-requests.png" alt="Callback Requests set to On, with the Callback window" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/outbound-callback-requests.png" alt="Callback Requests set to On, with the Callback window" className="rounded-[14px]" /></Frame></div>
-
----
 
 ### Voicemail Drop
 
@@ -328,8 +306,6 @@ Example:
 > "Hi `First Name`, this is Pearl calling on behalf of `Your Company`. I just tried reaching you but missed you this time! Feel free to call me back at `Your Callback Number`. Looking forward to speaking with you soon!"
 </Note>
 
----
-
 ### IVR Bypass
 
 Provide instructions (up to **500 characters**, variables supported) so Pearl can navigate external phone menus (IVR) using DTMF tones and reach the right person or destination automatically.
@@ -340,8 +316,6 @@ Example: *"If you hear a menu, press 2 for the sales department, then press 1 to
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/outbound-ivr-bypass.png" alt="The IVR Bypass (Optional) field" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/outbound-ivr-bypass.png" alt="The IVR Bypass (Optional) field" className="rounded-[14px]" /></Frame></div>
-
----
 
 ### Call Screening
 
@@ -360,16 +334,12 @@ A screened call is not a voicemail or an IVR menu, so [Voicemail Drop](#voicemai
 The phone's assistant speaks in the phone's own language. Pearl recognizes its prompt in **English**, **French**, **German** and **Spanish**.
 </Note>
 
----
-
 ### Calling Hours
 
 Define the working hours during which Pearl is allowed to place calls. By default, calls run **Monday to Friday, 08:00–18:00**. Calling hours respect each lead's timezone, so everyone is contacted at an appropriate local time.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/outbound-calling-hours.png" alt="Calling Hours, Monday to Friday" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/outbound-calling-hours.png" alt="Calling Hours, Monday to Friday" className="rounded-[14px]" /></Frame></div>
-
----
 
 ### Webhooks
 
@@ -391,20 +361,18 @@ Each line has:
 If your endpoint is behind a firewall, allow the NLPearl IP addresses listed in [IP Whitelisting](/pages/ip_whitelist).
 </Note>
 
-<Tip>
+<Check>
 Use Webhooks only if external tools need event notifications. For actual automations, rely on **Post-Call Actions** tied to how the call ended.
-</Tip>
+</Check>
 
 <Card
   title="Webhooks"
-  icon="webhook"
+  icon="/icons/hugeicons/webhook.svg"
   iconType="light"
   href="/pages/webhooks"
 >
   Learn how to configure webhooks, authenticate requests, and handle the events NLPearl sends.
 </Card>
-
----
 
 ## Project-Level Settings
 
@@ -422,14 +390,12 @@ Sets how many **simultaneous agents** run this campaign, i.e. how many calls can
 
 <Card
   title="Agents"
-  icon="users"
+  icon="/icons/hugeicons/user-group.svg"
   iconType="light"
   href="/pages/agents"
 >
   Learn how to manage the agents assigned to your inbound and outbound activities.
 </Card>
-
----
 
 ### Call Retention
 
@@ -438,16 +404,12 @@ Click the **Call Retention** value to open the **Call retention** window. Set th
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/outbound-call-retention-settings.png" alt="The Call retention window" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/outbound-call-retention-settings.png" alt="The Call retention window" className="rounded-[14px]" /></Frame></div>
 
----
-
 ### Lead Retention
 
 Outbound only. Click the **Lead Retention** value to open the **Lead retention** window, and set the **Retention period** in days before leads are automatically deleted (leave it empty to keep them **Forever**). This removes the entire lead. Click **Save** to apply.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/outbound-lead-retention-settings.png" alt="The Lead retention window" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/outbound-lead-retention-settings.png" alt="The Lead retention window" className="rounded-[14px]" /></Frame></div>
-
----
 
 ## Managing Leads
 
@@ -493,8 +455,6 @@ In the **Add lead** panel, switch to **Manually** and enter a lead one by one: p
 Both methods require accepting the **AI-calls compliance** checkbox. A notice also warns when a lead's country code doesn't match a country-limited NLPearl number — to reach other regions, connect a [Twilio](/pages/twilio_integration) or [Custom VoIP](/pages/custom_voip) number.
 </Note>
 
----
-
 ### Customizing the View
 
 Use the **Columns** chip to show or hide any column, including the per-variable columns (by default, only the last 3 variables are shown). Up to 50 columns can be visible at once, and your selection is saved locally in your browser.
@@ -502,16 +462,12 @@ Use the **Columns** chip to show or hide any column, including the per-variable 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/lead-customize-view.png" alt="The Columns list of the Leads table" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/lead-customize-view.png" alt="The Columns list of the Leads table" className="rounded-[14px]" /></Frame></div>
 
----
-
 ### Exporting Leads
 
 Click **Download CSV** to export your leads together with their current statuses. The export respects the filters currently applied to the table.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/lead-download-csv.png" alt="The Download CSV button" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/lead-download-csv.png" alt="The Download CSV button" className="rounded-[14px]" /></Frame></div>
-
----
 
 ### Refreshing and Deleting
 
@@ -524,16 +480,12 @@ Select one or more leads (or select all across the current filter). A bar appear
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/lead-delete-or-refresh.png" alt="Two selected leads with Reset status, Delete and Cancel" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/lead-delete-or-refresh.png" alt="Two selected leads with Reset status, Delete and Cancel" className="rounded-[14px]" /></Frame></div>
 
----
-
 ### Outside Calling Hours
 
 When a lead's local time falls outside your campaign's [calling hours](#calling-hours), a **moon icon** appears on its Time Zone column — the lead is "sleeping" and won't be called until its window opens. Hover the icon to see **Outside calling hours**, with the lead's local time and UTC offset: the lead will be called once your calling hours resume.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/lead-sleeping.png" alt="Outside calling hours on a lead's time zone" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/lead-sleeping.png" alt="Outside calling hours on a lead's time zone" className="rounded-[14px]" /></Frame></div>
-
----
 
 ### Lead Details
 
@@ -562,7 +514,7 @@ Click a lead to open its details panel. Use the arrows or **↑/↓** keys to mo
 
 <Card
   title="Post Call"
-  icon="pager"
+  icon="/icons/hugeicons/task-done-02.svg"
   iconType="light"
   href="/pages/postcall"
 >

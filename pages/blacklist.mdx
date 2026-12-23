@@ -1,7 +1,7 @@
 ---
 title: Phone Number Blacklist
-description: 'Block phone numbers or whole prefixes from calling and texting with your Pearls.'
-icon: "list"
+description: "Block phone numbers or whole prefixes from calling and texting with your Pearls, see exactly what the blacklist blocks, and manage the numbers on it."
+icon: "/icons/hugeicons/left-to-right-list-bullet.svg"
 iconType: "light"
 ---
 
@@ -29,11 +29,7 @@ iconType: "light"
   </Frame>
 </div>
 
----
-
 The **Blacklist** lets you block specific phone numbers, or entire prefixes, for every Pearl of your workspace: your Pearls never call or text them, and their calls and messages never reach your Pearls.
-
----
 
 ### Accessing the Blacklist
 
@@ -56,8 +52,6 @@ From the left menu, select **Blacklist** under the *Workspace* section. The page
   Adding or removing numbers requires the **Manage advanced settings** permission (see [Users & Workspaces](/pages/users_workspaces)) and a **paid plan**: without one, the button reads **Upgrade** and takes you to the plans.
 </Info>
 
----
-
 ### Adding Numbers to the Blacklist
 
 <Steps>
@@ -71,17 +65,15 @@ From the left menu, select **Blacklist** under the *Workspace* section. The page
     <div className="block dark:hidden"><Frame><img src="/images/light_mode/blacklist-add-dialog.png" alt="The Add numbers to the blacklist window with two numbers entered" className="rounded-[14px]" /></Frame></div>
     <div className="hidden dark:block"><Frame><img src="/images/dark_mode/blacklist-add-dialog.png" alt="The Add numbers to the blacklist window with two numbers entered" className="rounded-[14px]" /></Frame></div>
 
-    <Tip>
+    <Check>
     To add many numbers at once, paste a whole list into the field: numbers separated by commas, semicolons, spaces, or line breaks are split into separate entries.
-    </Tip>
+    </Check>
 
     <Note>
     You can also block an entire **prefix** (e.g., `+33`). Every number beginning with that prefix (`+33123456789`, `+33456789012`, etc.) is then blocked.
     </Note>
   </Step>
 </Steps>
-
----
 
 ### What the Blacklist Blocks
 
@@ -98,8 +90,6 @@ A blacklisted number is blocked across all the Pearls of your workspace:
 <Warning>
   A blacklisted number can't be used inside a Pearl either. Saving a Pearl is refused if one of its **transfer** destinations or **SMS** recipients is on the blacklist: remove it from the flow, or from the blacklist, first.
 </Warning>
-
----
 
 ### Managing Blacklisted Numbers
 

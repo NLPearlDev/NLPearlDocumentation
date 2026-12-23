@@ -1,7 +1,7 @@
 ---
 title: "SMS"
-description: "Connect your Pearl Text agent to SMS through Twilio to send and receive text messages with your customers."
-icon: "comment-sms"
+description: "Connect your Pearl Text agent to SMS through Twilio: buy a number that supports SMS in your Twilio account, import it into NLPearl, and assign it to your Pearl."
+icon: "/icons/hugeicons/message-02.svg"
 iconType: "light"
 ---
 
@@ -29,8 +29,6 @@ iconType: "light"
   </Frame>
 </div>
 
----
-
 ## SMS Channel
 
 Connect your Pearl Text agent to **SMS** to handle conversations over standard text messaging. SMS runs through **Twilio**: you connect your Twilio account to NLPearl, import a Twilio number that can send SMS, and pick that number as your Pearl's channel. Messages are billed by Twilio, on your Twilio account.
@@ -38,8 +36,6 @@ Connect your Pearl Text agent to **SMS** to handle conversations over standard t
 <Info>
 SMS works for both [inbound](/pages/text/inbound) conversations, where the customer messages you first, and [outbound](/pages/text/outbound) campaigns, where Pearl reaches out proactively.
 </Info>
-
----
 
 ### Step 1 - Buy a phone number for SMS
 
@@ -66,8 +62,6 @@ You need a Twilio number with the **SMS** capability. If you already have one, s
   </Step>
 </Steps>
 
----
-
 ### Step 2 - Connect Twilio and import the number
 
 In NLPearl, open **Settings → Text Channels**, click **Connect Channel**, and choose **SMS**.
@@ -80,15 +74,13 @@ This opens the same **Connect your Twilio account** window as the [Twilio Integr
 - If your Twilio account isn't connected yet, enter your Twilio credentials, as described in the Twilio Integration guide.
 - Then click **Add to account** next to your SMS number to import it into NLPearl.
 
-<Card title="Twilio Integration" icon="object-intersect" iconType="light" href="/pages/twilio_integration">
+<Card title="Twilio Integration" icon="/icons/hugeicons/connect.svg" iconType="light" href="/pages/twilio_integration">
   Connect your Twilio account and import your Twilio numbers into NLPearl.
 </Card>
 
 <Note>
 Every imported number that has the SMS capability becomes an SMS channel, shown by its name or its number. A number without SMS can't be used as a text channel.
 </Note>
-
----
 
 ### Step 3 - Assign the number to your Pearl
 
@@ -98,11 +90,11 @@ Open your text Pearl's page, click **Settings**, and pick the number in **Text C
 A number can serve **one active Pearl** at a time. If it is already used by another active Pearl, NLPearl asks you to choose another number.
 </Warning>
 
-<CardGroup cols={2}>
-  <Card title="Inbound" icon="inbox-in" iconType="light" href="/pages/text/inbound#connect-a-channel">
+<Columns cols={2}>
+  <Card title="Inbound" icon="/icons/hugeicons/call-incoming-03.svg" iconType="light" href="/pages/text/inbound#connect-a-channel">
     Deploy your agent on inbound channels to answer incoming SMS instantly.
   </Card>
-  <Card title="Outbound" icon="paper-plane" iconType="light" href="/pages/text/outbound#connect-a-channel">
+  <Card title="Outbound" icon="/icons/hugeicons/sent.svg" iconType="light" href="/pages/text/outbound#connect-a-channel">
     Launch outbound SMS campaigns to reach customers proactively.
   </Card>
-</CardGroup>
+</Columns>

@@ -1,19 +1,19 @@
 ---
 title: "Pearl Voice"
 sidebarTitle: "Overview"
-description: "Build AI voice agents that handle real, natural conversations - inbound, outbound, or streamed from your own app - in 20+ languages."
-icon: "phone-volume"
+description: "Build AI voice agents that hold real, natural conversations on the phone, for inbound and outbound calls or streamed from your own app, in more than 20 languages."
+icon: "/icons/hugeicons/call-internal.svg"
 iconType: "light"
 ---
 
-<iframe
+<div className="nl-cover"><iframe
   src="https://www.youtube.com/embed/2TILzwl3-Ns"
   title="Meet NLPearl: The New Standard for AI Customer Experience"
   frameBorder="0"
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   allowFullScreen
   style={{ width: '100%', aspectRatio: '16/9', borderRadius: '0.5rem' }}
-></iframe>
+></iframe></div>
 
 ## What is Pearl Voice?
 
@@ -32,23 +32,19 @@ Pearl Voice lets you create AI voice agents that handle real phone conversations
 New to NLPearl? The [Quick Start](/pages/getting_started) walks you from sign-up to your first live call in minutes - with complimentary minutes to test, no subscription required.
 </Note>
 
----
-
 ## How it works
 
 <Steps>
-  <Step title="Build your agent" icon="wand-magic-sparkles">
+  <Step title="Build your agent" icon="/icons/hugeicons/ai-magic.svg">
     Use [PearlVibe](/pages/pearl_vibe) to define your agent's personality, knowledge base, conversation logic, and connected actions - all through a single prompt-driven interface.
   </Step>
-  <Step title="Deploy on a phone line" icon="phone">
+  <Step title="Deploy on a phone line" icon="/icons/hugeicons/call-02.svg">
     Assign an [NLPearl number](/pages/nlpearl_phones), or connect [Twilio](/pages/twilio_integration) or your own [SIP-compatible VoIP](/pages/custom_voip) provider to launch inbound lines or outbound campaigns. Your agent starts handling real calls immediately.
   </Step>
-  <Step title="Monitor and optimize" icon="chart-mixed">
+  <Step title="Monitor and optimize" icon="/icons/hugeicons/chart-ring.svg">
     Track performance with real-time [analytics](/pages/analytics), review [post-call](/pages/postcall) transcripts and summaries, and iterate on your agent's behavior.
   </Step>
 </Steps>
-
----
 
 ## Use cases
 
@@ -77,11 +73,9 @@ Pearl Voice fits a wide range of scenarios across both inbound lines and outboun
   </Tab>
 </Tabs>
 
-<Tip>
+<Check>
 Want ready-to-use prompts for your industry - hospitality, healthcare, e-commerce, legal, insurance, and more? Browse the examples in the [Quick Start](/pages/getting_started).
-</Tip>
-
----
+</Check>
 
 ## Models
 
@@ -99,9 +93,9 @@ Pricing is relative to the **Standard Rate** (Pearl Trident). Credit adjustments
 | **Pearl Trident** | Our standard model, reliable for most everyday conversations. | Medium | Standard (~1,250 ms) | Standard Rate |
 | **Pearl Oyster** | Our most cost-effective model, for simple use cases where reducing cost matters more than reasoning or speed. | Low | Higher latency (~1,400 ms) | -2 credits/min |
 
-<Tip>
+<Check>
 Not sure where to start? **Pearl Flame** is the recommended default for most agents. Move up to **Hydra** when you need stronger reasoning, or drop to **Oyster** to cut costs on simple flows.
-</Tip>
+</Check>
 
 <Warning>
 **Latency may vary depending on the language used and peak usage times on the platform.**
@@ -113,84 +107,78 @@ Pearl Voice response time can vary based on the selected language, conversation 
 **Good to know:** the more your Pearl runs in production on your specific use case, the better it adapts and the faster it can generate responses over time.
 </Note>
 
----
-
 ## Get Started
 
-<CardGroup cols={2}>
+<Columns cols={2}>
 
-<Card title="Agents" icon="users" iconType="light" href="/pages/agents">
+<Card title="Agents" icon="/icons/hugeicons/user-group.svg" iconType="light" href="/pages/agents">
   Your capacity to handle simultaneous calls. Each agent runs one call at a time - add more agents to scale up your concurrency.
 </Card>
 
-<Card title="Voices & Languages" icon="language" iconType="light" href="/pages/languages">
+<Card title="Voices & Languages" icon="/icons/hugeicons/translate.svg" iconType="light" href="/pages/languages">
   Configure your agent's name, language, and voice. Choose from 20+ languages and a wide range of natural-sounding accents.
 </Card>
 
-<Card title="Post-Call" icon="clipboard-check" iconType="light" href="/pages/postcall">
+<Card title="Post-Call" icon="/icons/hugeicons/task-done-01.svg" iconType="light" href="/pages/postcall">
   Access structured summaries, transcripts, recordings, and extracted variables for every call.
 </Card>
 
-<Card title="Inbound" icon="phone-arrow-down-left" iconType="light" href="/pages/inbound">
+<Card title="Inbound" icon="/icons/hugeicons/call-incoming-03.svg" iconType="light" href="/pages/inbound">
   Deploy agents on inbound lines to answer calls, resolve questions, and route to the right team - 24/7.
 </Card>
 
-<Card title="Outbound" icon="phone-arrow-up-right" iconType="light" href="/pages/outbound">
+<Card title="Outbound" icon="/icons/hugeicons/call-outgoing-03.svg" iconType="light" href="/pages/outbound">
   Launch outbound campaigns to reach leads, qualify prospects, send reminders, and follow up at scale.
 </Card>
 
-</CardGroup>
-
----
+</Columns>
 
 ## Connect your Pearl
 
 A Pearl is your agent, and each conversation with it is a call. A call reaches your Pearl in one of two ways: through a phone number, or through the **Realtime API**, where your own app starts the call and streams its audio, with no number. Either way, it runs the same Pearl.
 
-<CardGroup cols={2}>
+<Columns cols={2}>
 
-<Card title="Phone Numbers Overview" icon="hashtag" iconType="light" href="/pages/phone_overview">
+<Card title="Phone Numbers Overview" icon="/icons/hugeicons/hashtag.svg" iconType="light" href="/pages/phone_overview">
   Understand why phone numbers are essential for your activities and which options are available to purchase or integrate them.
 </Card>
 
-<Card title="NLPearl Phone Numbers" icon="mobile" iconType="light" href="/pages/nlpearl_phones">
+<Card title="NLPearl Phone Numbers" icon="/icons/hugeicons/smart-phone-01.svg" iconType="light" href="/pages/nlpearl_phones">
   Purchase phone numbers directly from the NLPearl platform and assign them to your inbound and outbound activities.
 </Card>
 
-<Card title="Twilio Integration" icon="object-intersect" iconType="light" href="/pages/twilio_integration">
+<Card title="Twilio Integration" icon="/icons/hugeicons/connect.svg" iconType="light" href="/pages/twilio_integration">
   Connect your Twilio account to use your existing Twilio phone numbers with your Pearls.
 </Card>
 
-<Card title="Custom VoIP" icon="code-branch" iconType="light" href="/pages/custom_voip">
+<Card title="Custom VoIP" icon="/icons/hugeicons/git-branch.svg" iconType="light" href="/pages/custom_voip">
   Integrate your own SIP-compatible VoIP provider to route calls through your existing telephony infrastructure.
 </Card>
 
-<Card title="Realtime API" icon="waveform-lines" iconType="light" href="/pages/realtime/overview">
+<Card title="Realtime API" icon="/icons/hugeicons/ai-voice.svg" iconType="light" href="/pages/realtime/overview">
   Talk to your Pearl in real time from your own app, website or phone system.
 </Card>
 
-</CardGroup>
-
----
+</Columns>
 
 ## Next steps
 
-<CardGroup cols={2}>
+<Columns cols={2}>
 
-<Card title="Quick Start" icon="rocket" iconType="light" href="/pages/getting_started">
+<Card title="Quick Start" icon="/icons/hugeicons/rocket-01.svg" iconType="light" href="/pages/getting_started">
   Go from sign-up to your first live AI voice agent in minutes.
 </Card>
 
-<Card title="PearlVibe" icon="wand-magic-sparkles" iconType="light" href="/pages/pearl_vibe">
+<Card title="PearlVibe" icon="/icons/hugeicons/ai-magic.svg" iconType="light" href="/pages/pearl_vibe">
   Build and customize your agent's logic, knowledge, and actions from a single prompt.
 </Card>
 
-<Card title="Variables" icon="brackets-curly" iconType="light" href="/pages/variables">
+<Card title="Variables" icon="/icons/hugeicons/2nd-bracket.svg" iconType="light" href="/pages/variables">
   Collect, store, and reuse data during conversations - from user inputs to CRM lookups.
 </Card>
 
-<Card title="API Quick Start" icon="code" iconType="light" href="/api-reference/api_quickstart">
+<Card title="API Quick Start" icon="/icons/hugeicons/source-code.svg" iconType="light" href="/api-reference/api_quickstart">
   Integrate Pearl Voice programmatically via the REST API.
 </Card>
 
-</CardGroup>
+</Columns>

@@ -1,11 +1,12 @@
 ---
 title: "Hand-Off Node"
+description: "Pass the conversation from Pearl to one of your human agents: Pearl stops replying, and your team picks up the chat right where it left off, from the platform."
 sidebarTitle: "Hand-Off Node"
-icon: "headset"
+icon: "/icons/hugeicons/customer-support.svg"
 iconType: "light"
 ---
 
-<Callout icon="comments" color="#9333EA" iconType="regular">Available on **text Pearls** only. Voice Pearls use the [**Transfer Call**](/pages/transfer_call) node.</Callout>
+<div className="nl-only" data-only="text">Text Pearls only</div>
 
 <div className="block dark:hidden">
   <Frame>
@@ -31,7 +32,7 @@ iconType: "light"
   </Frame>
 </div>
 
-The **Hand-Off** node passes the conversation from Pearl to one of your human agents. When it triggers, Pearl stops replying in the chat, your team is notified, and the conversation waits for a human to pick it up from the NLPearl platform.
+The **Hand-Off** node passes the conversation from Pearl to one of your human agents. When it triggers, Pearl stops replying in the chat, your team is notified, and the conversation waits for a human to pick it up from the NLPearl platform. On voice Pearls, use the [**Transfer Call**](/pages/transfer_call) node instead.
 
 ## What it does
 
@@ -54,8 +55,6 @@ In the [PearlVibe editor](/pages/pearl_vibe), click **Add Node** and pick **Hand
 
 To configure the node by hand, click it on the canvas and open it with the pencil of its tile in the chat (**Manual edit**), or hover it and click **Edit Manually**. Your changes are kept once you click **Save Changes**.
 
----
-
 ## When it triggers
 
 There are two ways to reach a Hand-Off node:
@@ -65,14 +64,12 @@ There are two ways to reach a Hand-Off node:
 | **From a previous node** | Connect a transition from any node to the Hand-Off node. The hand-off runs when the flow follows that transition. | A fixed step in your flow, e.g. right after a "Talk to sales" choice. |
 | **With a condition** | Leave the node with **no** incoming transition: a **When to trigger** field appears. Describe in plain language when Pearl should hand off (e.g. *"If the client asks to speak to a human."*). Pearl evaluates it throughout the conversation. Up to 250 characters, required. | Catching intent that can come up at any point. |
 
-<Tip>
+<Check>
   **When to trigger** only appears on a node with no incoming transition. To combine both, use two Hand-Off nodes: one reached by a transition for the obvious path, and a floating one with a condition to catch everything else.
-</Tip>
+</Check>
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/handoff-canvas.png" alt="Hand-Off node on the canvas" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/handoff-canvas.png" alt="Hand-Off node on the canvas" className="rounded-[14px]" /></Frame></div>
-
----
 
 ## How to configure
 
@@ -90,17 +87,19 @@ There are two ways to reach a Hand-Off node:
     <div className="hidden dark:block"><Frame><img src="/images/dark_mode/handoff-trigger.png" alt="When to trigger field of a floating Hand-Off node" className="rounded-[14px]" /></Frame></div>
   </Step>
   <Step title="Notify your team">
-    In **Notify when triggered**, alert your team so someone picks the conversation up quickly. **At least one channel is required.** Pick **SMS**, **Email**, or **API**, then add up to **3 notifications of each**, and mix them freely: **New SMS Notification** (and its email and API equivalents) adds another one.
+    In **Notify when triggered**, alert your team so someone picks the conversation up quickly. **At least one notification is required.** Click **Add notification** and choose **SMS**, **Email**, or **API**. Your notifications stay in one list, in the order you added them, and you can mix the three channels freely, up to **3 of each**.
 
-    <div className="block dark:hidden"><Frame><img src="/images/light_mode/handoff-notify.png" alt="Notify when triggered section with the SMS, Email and API channels and one SMS notification" className="rounded-[14px]" /></Frame></div>
-    <div className="hidden dark:block"><Frame><img src="/images/dark_mode/handoff-notify.png" alt="Notify when triggered section with the SMS, Email and API channels and one SMS notification" className="rounded-[14px]" /></Frame></div>
+    Each line shows the channel and who it notifies. Click a line to open its settings, or hover it and click the bin to delete it.
+
+    <div className="block dark:hidden"><Frame><img src="/images/light_mode/handoff-notify.png" alt="Notify when triggered section with a list of notifications and Add notification" className="rounded-[14px]" /></Frame></div>
+    <div className="hidden dark:block"><Frame><img src="/images/dark_mode/handoff-notify.png" alt="Notify when triggered section with a list of notifications and Add notification" className="rounded-[14px]" /></Frame></div>
 
     <Card title="Notification channels">
       <Tabs>
         <Tab title="SMS">
           | Field | Description |
           | --- | --- |
-          | **To** | One or more phone numbers to text, in international format (`+` followed by the digits). |
+          | **To** | Up to 3 phone numbers to text, in international format (`+` followed by the digits). |
           | **Content** | The message to send. Up to 1,000 characters; supports variables. |
         </Tab>
         <Tab title="Email">
@@ -127,16 +126,14 @@ There are two ways to reach a Hand-Off node:
     </Card>
 
     <Note>
-      Up to **3 notifications per channel**, so up to 3 SMS, 3 emails, and 3 API calls. Validation flags *"Select at least one notification channel"* when none is set.
+      Up to **3 notifications per channel**, so up to 3 SMS, 3 emails, and 3 API calls. A channel that already has its 3 is greyed out in the **Add notification** menu. Without any notification, the section shows *"At least one notification is required"*.
     </Note>
   </Step>
 </Steps>
 
-<Tip>
+<Check>
   Most fields accept variables through the **Variable** button: the farewell message, SMS and email content, even the API URL, so you can drop in details like the customer's name or the conversation reference.
-</Tip>
-
----
+</Check>
 
 ## Take over the conversation
 
@@ -144,6 +141,6 @@ After a hand-off, pick the conversation up yourself from the NLPearl platform: o
 
 You can also step in before any hand-off: while Pearl is handling a chat, click **Take over** to take control and reply instead of Pearl.
 
-<Card title="Human Takeover" icon="user-headset" iconType="light" href="/pages/text/postchat#human-takeover">
+<Card title="Human Takeover" icon="/icons/hugeicons/customer-service-01.svg" iconType="light" href="/pages/text/postchat#human-takeover">
   See how to take over a conversation, reply as an agent, and hand it back to Pearl from the post-chat view.
 </Card>

@@ -1,18 +1,18 @@
 ---
 title: "Voice Studio"
-description: "Generate speech from text to hear how a voice sounds, save the voices you like with your own settings, and clone a voice of your own from a short recording."
-icon: "microphone-lines"
+description: "Generate speech from any text, save the voices you like along with your own settings, and clone your own voice from a short recording, all in one place in Pearl TTS."
+icon: "/icons/hugeicons/mic-01.svg"
 iconType: "light"
 ---
 
-<iframe
+<div className="nl-cover"><iframe
   src="https://www.youtube.com/embed/a8ffNsXDqR4"
   title="NLPearl - Voice Studio"
   frameBorder="0"
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   allowFullScreen
   style={{ width: '100%', aspectRatio: '16/9', borderRadius: '0.5rem' }}
-></iframe>
+></iframe></div>
 
 Voice Studio is where you work with voices. Write a line, choose who says it, and hear it — then save the voices you like with your own settings, or clone one of your own from a short recording and use it across your Pearls.
 
@@ -29,8 +29,6 @@ A voice **is** a speaker in a language, so choosing a voice already chooses the 
 Voice Studio requires the **TTS** permission (*Access Voice Studio - clone voices and generate speech*). See [Users & Workspaces](/pages/users_workspaces) to manage permissions.
 </Info>
 
----
-
 ### Generating speech
 
 <Steps>
@@ -45,9 +43,9 @@ On an empty draft, **Start with one of these** offers a few ready-made lines: cl
 
 Type `@` anywhere in your text to insert a **speech marker** — a short tag the model reads as an instruction rather than as words. See [Speech markers](#speech-markers) below.
 
-<Tip>
+<Check>
 Clean sentences sound the same in every voice and tell you very little about the one you picked. The example lines are written to bring out what makes a voice different.
-</Tip>
+</Check>
   </Step>
 
   <Step title="Generate and listen">
@@ -62,8 +60,6 @@ Each take is added to the **generations** under the draft, newest first. For eac
 Voice Studio keeps your last **20 takes**.
   </Step>
 </Steps>
-
----
 
 ### Adjusting a voice
 
@@ -91,8 +87,6 @@ A setting you change shapes the takes you generate right away. To keep it, save 
 Your agents use the voices of **My voices** with the speed saved on them. See [Using your voices in a Pearl](#using-your-voices-in-a-pearl).
 </Note>
 
----
-
 ### Speech markers
 
 Markers are tags the speech model reads as **instructions**, not as words. Type `@` in your draft to open the marker menu at your cursor, then pick one.
@@ -109,20 +103,18 @@ Markers are tags the speech model reads as **instructions**, not as words. Type 
 Only the markers listed above are recognised. Any other bracketed tag you type — including one that looks like it should work — is **read out loud, brackets and all**. For a beat in the middle of a sentence, use punctuation, or a `[breath]` mid-clause.
 </Warning>
 
----
-
 ### The voice library
 
 Click the current voice at the top of the settings to open the voice library. It has two tabs:
 
-<CardGroup cols={2}>
-  <Card title="Explore" icon="compass" iconType="light">
+<Columns cols={2}>
+  <Card title="Explore" icon="/icons/hugeicons/compass-01.svg" iconType="light">
     Every voice available to you, for **choosing**: the NLPearl voices, and the voices other accounts have published.
   </Card>
-  <Card title="My voices" icon="star" iconType="light">
+  <Card title="My voices" icon="/icons/hugeicons/star.svg" iconType="light">
     Your account's own list, for **managing**: the voices you saved, added or cloned. Your Pearls can be set to these voices.
   </Card>
-</CardGroup>
+</Columns>
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/voice-studio-voice-picker.png" alt="The voice library on the Explore tab, with search, filters, and a voice card hovered" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/voice-studio-voice-picker.png" alt="The voice library on the Explore tab, with search, filters, and a voice card hovered" className="rounded-[14px]" /></Frame></div>
@@ -168,8 +160,6 @@ The **⋯** menu of a card offers actions that depend on the tab and on whose vo
 <Warning>
 **Remove from my voices** and **Delete voice** both take the voice away from **any agent already using it**: those agents lose their voice. **Delete voice** cannot be undone — the voice and its recording are gone for good.
 </Warning>
-
----
 
 ### Cloning a voice
 
@@ -239,8 +229,6 @@ Click **Save to my voices**. The voice is added to **My voices** and becomes the
 If a recording can't be read, try another file or record it again. After many attempts in a short time, cloning pauses for a little while.
 </Note>
 
----
-
 ### Publishing a voice
 
 Publishing puts one of your cloned voices into the **shared library**, where every account on the platform can use it.
@@ -250,8 +238,6 @@ Publishing puts one of your cloned voices into the **shared library**, where eve
 </Warning>
 
 Publishing is offered from the voice's **⋯** menu on the **My voices** tab, and only while the voice is still private. A confirmation asks you to approve it. Once published, the option is gone and the card reads **Published in Explore**.
-
----
 
 ### Using your voices in a Pearl
 
@@ -278,8 +264,6 @@ The agent uses the **speed** saved on that voice in My voices. Change it from th
 
 See [Voices and Languages](/pages/languages) for how agents, languages and voices work together in a Pearl.
 
----
-
 ### Supported languages
 
 Voice Studio generates speech in the following languages:
@@ -300,12 +284,10 @@ This is the list of languages the speech model currently serves, which is narrow
 Your **My voices** list is empty until you save, add, or clone a voice.
 </Info>
 
----
-
-<CardGroup cols={2}>
+<Columns cols={2}>
   <Card
     title="Voices and Languages"
-    icon="language"
+    icon="/icons/hugeicons/translate.svg"
     iconType="light"
     href="/pages/languages"
   >
@@ -313,10 +295,10 @@ Your **My voices** list is empty until you save, add, or clone a voice.
   </Card>
   <Card
     title="Pearl Settings"
-    icon="user-gear"
+    icon="/icons/hugeicons/user-settings-01.svg"
     iconType="light"
     href="/pages/agent_customization"
   >
     Everything you can configure on a Pearl, including its agents.
   </Card>
-</CardGroup>
+</Columns>

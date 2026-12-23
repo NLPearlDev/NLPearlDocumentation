@@ -1,8 +1,8 @@
 ---
 title: "Users & Workspaces"
 sidebarTitle: "Users & Workspaces"
-description: "Invite users, assign roles, manage permissions, and switch between workspaces."
-icon: "users-gear"
+description: "Invite users to your account, assign their roles and permissions, create workspaces and switch between them, or move a Pearl from one workspace to another."
+icon: "/icons/hugeicons/user-multiple-02.svg"
 iconType: "light"
 ---
 
@@ -30,26 +30,22 @@ iconType: "light"
   </Frame>
 </div>
 
----
-
 Use **Users & Workspaces** settings to control who can access your workspace, what each person is allowed to manage, and which workspace you are currently working in.
 
-<CardGroup cols={2}>
-  <Card title="Users" icon="user-plus">
+<Columns cols={2}>
+  <Card title="Users" icon="/icons/hugeicons/user-add-01.svg">
     Invite team members and assign them the right access level.
   </Card>
-  <Card title="Roles" icon="shield-check">
+  <Card title="Roles" icon="/icons/hugeicons/security-check.svg">
     Create reusable permission sets for different responsibilities.
   </Card>
-  <Card title="Workspaces" icon="building">
+  <Card title="Workspaces" icon="/icons/hugeicons/building-03.svg">
     Switch between workspaces or create a new one.
   </Card>
-  <Card title="Access control" icon="lock">
+  <Card title="Access control" icon="/icons/hugeicons/square-lock-02.svg">
     Limit access to Pearls, billing, phone numbers, API keys, users, and audit logs.
   </Card>
-</CardGroup>
-
----
+</Columns>
 
 # Users & Roles
 
@@ -84,8 +80,6 @@ Open **Settings** from the profile menu at the bottom of the sidebar, then **Use
 <Note>
   Give users the minimum access they need for their work. You can always update their role later as responsibilities change. Both lists have a search field.
 </Note>
-
----
 
 ## Managing Roles
 
@@ -133,11 +127,9 @@ The permissions are grouped as follows:
 | **Billing** | Manage account billing. |
 | | View usage: credits and minutes consumption. |
 
-<Tip>
+<Check>
   Create role names that match real responsibilities, such as `Support`, `Operations`, `Billing`, or `Admin`.
-</Tip>
-
----
+</Check>
 
 # Workspaces
 
@@ -154,8 +146,6 @@ The **Settings** window groups its pages as follows:
 <Note>
   When you switch workspaces, every workspace setting changes to reflect the selected workspace. Your **Account** settings stay the same.
 </Note>
-
----
 
 ## General Settings
 
@@ -182,8 +172,6 @@ The **General Settings** page manages your workspace identity, notifications, an
   The newsletter subscription is no longer here: manage it from your **Profile**.
 </Note>
 
----
-
 ## Creating a New Workspace
 
 You can create a separate workspace when you need to isolate teams, customers, projects, or billing.
@@ -204,8 +192,6 @@ You can create a separate workspace when you need to isolate teams, customers, p
   A new workspace has its own subscription and is billed separately. To create one, you need to own a workspace with a paid plan (or own none yet).
 </Warning>
 
----
-
 ## Switching Workspaces
 
 If your account belongs to multiple workspaces, use the workspace switcher to move between them. The selected workspace controls which Pearls, activities, settings, billing, users, and logs you are viewing.
@@ -223,8 +209,6 @@ If your account belongs to multiple workspaces, use the workspace switcher to mo
 </Steps>
 
 The same menu lists the invitations you received, to accept or decline, and offers **Invite members** and **New workspace**. You can also switch workspace from the search, in its **Switch account** group.
-
----
 
 ## Transferring a Pearl to Another Workspace
 
@@ -256,11 +240,11 @@ The Pearl is **copied, not moved**: the original stays in the current workspace,
   Phone numbers and text channels are not transferred. Before going live, assign the copy a phone number or text channel that belongs to the destination workspace.
 </Warning>
 
-<CardGroup cols={2}>
-  <Card title="Account Security Settings" icon="lock" href="/pages/security">
+<Columns cols={2}>
+  <Card title="Account Security Settings" icon="/icons/hugeicons/square-lock-02.svg" href="/pages/security">
     Configure session timeout, audit logs, 2FA, and enterprise SSO.
   </Card>
-  <Card title="Billing" icon="wallet" href="/pages/billing">
+  <Card title="Billing" icon="/icons/hugeicons/wallet-01.svg" href="/pages/billing">
     Manage subscriptions, payment methods, invoices, and auto-recharge.
   </Card>
-</CardGroup>
+</Columns>

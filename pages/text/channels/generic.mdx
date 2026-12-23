@@ -1,7 +1,7 @@
 ---
 title: "Generic"
-description: "Connect your own messaging system to a Pearl Text agent using asynchronous inbound and outbound webhooks."
-icon: "webhook"
+description: "Connect your own messaging system to a Pearl Text agent with webhooks: send it your users' messages, let your team take over chats, and receive all of its events."
+icon: "/icons/hugeicons/webhook.svg"
 iconType: "light"
 ---
 
@@ -29,8 +29,6 @@ iconType: "light"
   </Frame>
 </div>
 
----
-
 ## Generic Channel
 
 The **Generic** channel connects your own messaging system to a Pearl Text agent. Use it with your own web chat, mobile app, CRM inbox, or any custom platform instead of one of NLPearl's built-in integrations. For a ready-made chat widget on your website, use the [Web](/pages/text/channels/web) channel.
@@ -43,8 +41,6 @@ Your system  ◀──POST──  Your outbound URL        (Pearl replies and ev
 ```
 
 The exchange is asynchronous. When you send a user message, NLPearl immediately returns `202 Accepted`. Pearl's reply is delivered shortly afterward as a separate `POST` request to your outbound URL.
-
----
 
 ## Set Up the Channel
 
@@ -110,13 +106,11 @@ Your inbound base URL is:
 https://text.inbound.platform.nlpearl.ai:8443/Generic/{channelId}
 ```
 
----
-
 ## Send Requests to NLPearl
 
 Send every request as JSON and include the channel secret:
 
-```http
+```http lines
 Content-Type: application/json
 X-Pearl-Secret: <your-channel-secret>
 ```
@@ -129,7 +123,7 @@ Send a user message to:
 POST {baseUrl}/Message
 ```
 
-```json
+```json lines
 {
   "messageId": "m-12345",
   "chatId": "+1234567890",
@@ -186,7 +180,7 @@ After a human handoff, return the conversation to Pearl:
 POST {baseUrl}/HandoffToPearl
 ```
 
-```json
+```json lines
 {
   "chatId": "+1234567890"
 }
@@ -200,7 +194,7 @@ Close a conversation:
 POST {baseUrl}/EndConversation
 ```
 
-```json
+```json lines
 {
   "chatId": "+1234567890"
 }
@@ -214,7 +208,7 @@ Let a human agent take control at any time, without waiting for Pearl to hand of
 POST {baseUrl}/TakeOver
 ```
 
-```json
+```json lines
 {
   "chatId": "+1234567890"
 }
@@ -230,7 +224,7 @@ Add a reply your human agent sent from your own system to the NLPearl transcript
 POST {baseUrl}/ManualMessage
 ```
 
-```json
+```json lines
 {
   "chatId": "+1234567890",
   "text": "Sure, I can help you with that."
@@ -245,13 +239,11 @@ NLPearl records the message but does **not** deliver it, since your platform alr
 
 These control actions return `200` when successful, `400` when `chatId` is missing, or `404` when no active conversation exists for the supplied `chatId`.
 
----
-
 ## Receive Events from NLPearl
 
 NLPearl sends each event to your outbound URL as a `POST` request with this envelope:
 
-```json
+```json lines
 {
   "type": "message",
   "channelId": "6a59f7e02254e81f5533f11d",
@@ -288,13 +280,11 @@ Your HTTP response controls delivery retries for `message` events:
 
 Other event types, including `typing` and `handoff`, are best-effort notifications and are not retried.
 
----
-
 ## Verify Webhook Signatures
 
 NLPearl includes these headers in every request to your outbound URL:
 
-```http
+```http lines
 X-Pearl-Timestamp: 1784281802
 X-Pearl-Signature: 3f1a9c...
 ```
@@ -307,7 +297,7 @@ HMAC-SHA256(secret, "{timestamp}.{rawBody}")
 
 Verify the signature and reject old timestamps to protect your endpoint against forged requests and replay attacks:
 
-```js
+```js lines
 const crypto = require("crypto");
 
 function verifyPearlWebhook(req, rawBody, secret) {
@@ -340,8 +330,6 @@ Compute the HMAC over the raw request body bytes before parsing the JSON. Re-ser
 
 If you configured a custom authentication header, NLPearl includes it alongside the signature headers.
 
----
-
 ## Handle Human Handoffs
 
 A handoff can start in two ways: Pearl steps aside on its own and sends a `handoff` event, or your agent takes control directly with `/TakeOver`. Either way, Pearl stays silent until the conversation is returned to it.
@@ -358,8 +346,6 @@ A handoff can start in two ways: Pearl steps aside on its own and sends a `hando
   </Step>
 </Steps>
 
----
-
 ## Rotate the Secret
 
 Open the Generic channel window (**⋯** → **Manage** in **Text Channels**) and click **Rotate** beside the **Signing secret**. Confirm with **Rotate secret** to generate a new one.
@@ -370,8 +356,6 @@ Open the Generic channel window (**⋯** → **Manage** in **Text Channels**) an
 The previous secret becomes invalid immediately.
 
 Update the secret used for both the `X-Pearl-Secret` request header and webhook signature verification at the same time. Otherwise, your inbound requests and outbound webhook verification will fail until both sides use the new value.
-
----
 
 ## Limits
 
@@ -388,8 +372,6 @@ Update the secret used for both the `X-Pearl-Secret` request header and webhook 
 The channel must be assigned to a running Pearl. If the Pearl is stopped or no Pearl is connected, inbound calls return `400` with `"This channel is not connected to a Pearl."`.
 </Warning>
 
----
-
-<Card title="Inbound" icon="inbox-in" iconType="light" href="/pages/text/inbound">
+<Card title="Inbound" icon="/icons/hugeicons/call-incoming-03.svg" iconType="light" href="/pages/text/inbound">
   Configure how your Pearl handles incoming conversations, inactivity, transcripts, and webhooks.
 </Card>

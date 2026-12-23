@@ -1,6 +1,7 @@
 ---
 title: "Knowledge Base"
-icon: "book"
+description: "Give your Pearl the background it needs to answer accurately: your company description, the files it can search at any point of the chat, and its memory."
+icon: "/icons/hugeicons/book-03.svg"
 iconType: "light"
 ---
 
@@ -30,8 +31,6 @@ iconType: "light"
 
 Before your Pearl can answer questions accurately, it needs context. This step helps define the essential background information your agent will rely on during conversations.
 
----
-
 ## Company Name
 
 These settings live in the **Knowledge Base** tab of your Pearl's editor (**Edit Pearl** in the **Settings** of the Pearl's page). Changes are saved automatically in your Pearl's draft: publish the Pearl to use them in live conversations.
@@ -41,16 +40,12 @@ Give your Pearl the name of the company it represents. This name may be used whe
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/text-knowledge-base-company-name.png" alt="The Company Name field in the Knowledge Base tab of a text Pearl" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/text-knowledge-base-company-name.png" alt="The Company Name field in the Knowledge Base tab of a text Pearl" className="rounded-[14px]" /></Frame></div>
 
----
-
 ## Company Description
 
 Add a brief company description including your industry, mission, or key services. This allows Pearl to answer questions with more contextual relevance. It's **required**, up to **500 characters**: a few sentences are enough.
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/text-knowledge-base-company-description.png" alt="The Company Description field in the Knowledge Base tab" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/text-knowledge-base-company-description.png" alt="The Company Description field in the Knowledge Base tab" className="rounded-[14px]" /></Frame></div>
-
----
 
 ## Pearl Knowledge Base
 
@@ -94,9 +89,9 @@ There is no page limit and no character cap on an individual document, only the 
 Text Pearls get twice the file budget of voice Pearls, which are capped at 1,000,000 characters.
 </Note>
 
-<Tip>
+<Check>
 Once the text extracted from your files passes **100,000 characters**, a usage gauge appears next to your files (e.g. *4% of 2M characters*). It turns red if you go over the limit.
-</Tip>
+</Check>
 
 <Warning>
 Pearl uses the **text extracted** from your `.pdf`, `.docx`, and `.txt` files. Standalone image files can't be uploaded here, so make sure anything Pearl needs to answer with exists as text in the document.
@@ -114,8 +109,6 @@ You can also add, download, and remove the files of a published Pearl with the A
 If you publish a draft from the editor after adding files through the API, the draft's file list replaces them: the files added through the API are removed.
 </Warning>
 
----
-
 ## Memory
 
 When enabled, Pearl remembers the user or lead, allowing it to seamlessly continue conversations from where they left off. Choose **On** or **Off** (off by default).
@@ -129,12 +122,12 @@ How it works:
 - Pearls in a [group](/pages/pearl_groups) with **Shared Memory** turned on share the same profiles.
 - A conversation with no way to identify the contact is neither remembered nor recognized.
 
-<Tip>
+<Check>
 This feature is particularly useful for:
 - Multi-step processes  
 - Follow-ups  
 - Any scenario where continuity matters
-</Tip>
+</Check>
 
 <Card>
 ### Example use case: Hospitality

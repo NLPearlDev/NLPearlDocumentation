@@ -2,7 +2,7 @@
 title: API Authorization
 sidebarTitle: Overview
 description: "Every API request carries an Authorization header. Choose the credential that matches who is making the calls."
-icon: "key"
+icon: "/icons/hugeicons/key-01.svg"
 iconType: "light"
 ---
 
@@ -10,10 +10,10 @@ iconType: "light"
 
 Every request to the NLPearl API must carry an `Authorization` header. There are two kinds of credential behind it, and both are accepted on every `/v2` endpoint - so an integration built against one works against the other without changing a single call.
 
-<CardGroup cols={2}>
+<Columns cols={2}>
   <Card
     title="API Secret Key"
-    icon="key"
+    icon="/icons/hugeicons/key-01.svg"
     iconType="light"
     href="/api-reference/api_secret_key"
   >
@@ -22,14 +22,14 @@ Every request to the NLPearl API must carry an `Authorization` header. There are
   </Card>
   <Card
     title="OAuth 2.0"
-    icon="shield-check"
+    icon="/icons/hugeicons/security-check.svg"
     iconType="light"
     href="/api-reference/oauth"
   >
     An app with its own client ID and secret, limited to the **scopes** you
     grant and rotatable on its own. Best for a **third-party** integration.
   </Card>
-</CardGroup>
+</Columns>
 
 ---
 
@@ -49,13 +49,13 @@ Both are created on the **API Access** page of your workspace settings, and crea
 
 ## Next Steps
 
-<CardGroup cols={1}>
+<Columns cols={1}>
   <Card
     title="Quick Start"
-    icon="rocket"
+    icon="/icons/hugeicons/rocket-01.svg"
     iconType="light"
     href="/api-reference/api_quickstart"
   >
     Set up your account and make your first API call.
   </Card>
-</CardGroup>
+</Columns>

@@ -1,19 +1,19 @@
 ---
 title: "Realtime API"
 sidebarTitle: "Overview"
-description: "Talk to your Pearl in real time from your own app or website."
-icon: "waveform-lines"
+description: "Talk to your Pearl in real time from your own app or website: open a connection, stream audio in both directions, and handle the events Pearl sends you along the way."
+icon: "/icons/hugeicons/ai-voice.svg"
 iconType: "light"
 ---
 
-<iframe
+<div className="nl-cover"><iframe
   src="https://www.youtube.com/embed/t8Cdz684hio"
   title="NLPearl - Speech-to-Speech v2.5"
   frameBorder="0"
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   allowFullScreen
   style={{ width: '100%', aspectRatio: '16/9', borderRadius: '0.5rem' }}
-></iframe>
+></iframe></div>
 
 The Realtime API gives your app a live, speech-to-speech conversation with your Pearl: you stream the end user's voice in and play Pearl's voice back as it speaks. It is the same Pearl you integrate with your phone numbers, with the same flow, call history, webhooks, recordings and billing. Only the connection differs: your app starts the call through the API, then connects to Pearl over a WebSocket, with no phone line involved.
 
@@ -21,7 +21,7 @@ The Realtime API gives your app a live, speech-to-speech conversation with your 
 
 To make your first Realtime API call, you need:
 
-- A [voice Pearl](/pages/getting_started#2-create-your-agent-with-pearlvibe) that is **active**. The call runs its [published](/pages/getting_started#5-publish-your-agent) version.
+- A [voice Pearl](/pages/getting_started#2-build-your-agent) that is **active**. The call runs its [published](/pages/getting_started#4-publish-your-agent) version. An inbound Pearl doesn't need a phone number for this: choose **Stream** in its **Phone Number** menu to put it live (see [Go live without a phone number](/pages/inbound#go-live-without-a-phone-number)).
 - Its **Pearl ID**: on your Pearl's overview page, in the **Settings** popover. Hover it to see the full ID, and click it to copy it.
 
   <div className="block dark:hidden"><Frame><img src="/images/light_mode/realtime-pearl-id.png" alt="The Pearl ID in the Settings popover of a Pearl's page" className="rounded-[14px]" /></Frame></div>
@@ -39,9 +39,9 @@ To make your first Realtime API call, you need:
 | `ulaw_8000` (default) | 8 kHz μ-law | Phone quality. The format of Twilio and most phone systems |
 | `pcm_24000` | 24 kHz 16-bit PCM | HD with no codec, at the highest bandwidth |
 
-<Tip>
+<Check>
 **We recommend Opus.** It sounds nearly the same for a fraction of the bandwidth, so calls hold up better on mobile and slow networks.
-</Tip>
+</Check>
 
 ## Connect
 
@@ -49,7 +49,7 @@ To make your first Realtime API call, you need:
   <Step title="Create the token">
     From your backend, call [Create Stream Token](/api-reference/v2/stream/create-token). It creates the call and returns the `url` to open and a `token` valid for 60 seconds.
 
-    ```bash
+    ```bash lines
     curl -X POST "https://api.nlpearl.ai/v2/Pearl/<pearlId>/Stream/Token" \
       -H "Authorization: Bearer <AccountId>:<SecretKey>" \
       -H "Content-Type: application/json" \
@@ -61,7 +61,7 @@ To make your first Realtime API call, you need:
   <Step title="Open the WebSocket">
     Open the `url` with the token, within 60 seconds. Pearl sends `ready`, then you stream.
 
-    ```javascript
+    ```javascript lines
     // call: the Create Stream Token response, handed over by your backend
     const ws = new WebSocket(`${call.url}?token=${call.token}`);
     ```
@@ -109,14 +109,14 @@ The cases you are most likely to meet. [Stream WebSocket](/api-reference/v2/stre
 
 ## Examples
 
-<CardGroup cols={2}>
+<Columns cols={2}>
 
-<Card title="Quickstart" icon="rocket" iconType="light" href="/pages/realtime/quickstart">
+<Card title="Quickstart" icon="/icons/hugeicons/rocket-01.svg" iconType="light" href="/pages/realtime/quickstart">
   Talk to your Pearl from your terminal, with your microphone.
 </Card>
 
-<Card title="Browser App" icon="browser" iconType="light" href="/pages/realtime/browser">
+<Card title="Browser App" icon="/icons/hugeicons/browser.svg" iconType="light" href="/pages/realtime/browser">
   A web page with the microphone and Pearl's voice.
 </Card>
 
-</CardGroup>
+</Columns>

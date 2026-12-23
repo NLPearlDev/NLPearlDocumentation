@@ -1,39 +1,37 @@
 ---
 title: "Getting Started"
 sidebarTitle: "Quick Start"
-description: "Sign up, then build your first voice or text agent, or generate your first speech with Pearl TTS."
-icon: "rocket"
+description: "Sign up, then build, test, and publish your first voice or text agent and take it live. Or start with Pearl TTS instead, and generate your very first speech from text."
+icon: "/icons/hugeicons/rocket-01.svg"
 iconType: "light"
 ---
 
-<iframe
+<div className="nl-cover"><iframe
   src="https://www.youtube.com/embed/NKkLXcdde1I"
   title="NLPearl - Getting Started"
   frameBorder="0"
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   allowFullScreen
   style={{ width: '100%', aspectRatio: '16/9', borderRadius: '0.5rem' }}
-></iframe>
+></iframe></div>
 
 NLPearl brings three products together on one platform and one account. Pick what you want to build. Every path starts with your account.
 
-<CardGroup cols={3}>
+<Columns cols={3}>
 
-<Card title="Pearl Voice" icon="phone-volume" href="#2-build-your-agent">
+<Card title="Pearl Voice" icon="/icons/hugeicons/call-02.svg" href="#2-build-your-agent">
   AI voice agents that answer and place phone calls. Follow steps 1 to 5.
 </Card>
 
-<Card title="Pearl Text" icon="messages" href="#2-build-your-agent">
+<Card title="Pearl Text" icon="/icons/hugeicons/message-multiple-01.svg" href="#2-build-your-agent">
   AI text agents on SMS, WhatsApp, Telegram, your website, or your own system. Follow steps 1 to 5.
 </Card>
 
-<Card title="Pearl TTS" icon="microphone-lines" href="#generate-speech-with-pearl-tts">
+<Card title="Pearl TTS" icon="/icons/hugeicons/mic-01.svg" href="#generate-speech-with-pearl-tts">
   Lifelike speech from text, and voices cloned from a short recording. Sign up, then jump to Pearl TTS.
 </Card>
 
-</CardGroup>
-
----
+</Columns>
 
 ## 1. Sign Up
 
@@ -49,8 +47,6 @@ Create your free account at [platform.nlpearl.ai](https://platform.nlpearl.ai) w
 <Info>
 Your free credits let you build agents and run test calls and test chats. To put a Pearl live, connect a text channel, or buy an NLPearl number, [subscribe to a plan](https://nlpearl.ai/pricing).
 </Info>
-
----
 
 ## 2. Build Your Agent
 
@@ -81,7 +77,7 @@ Voice and text agents are both built with PearlVibe, your AI agent engineer. Des
 
 <AccordionGroup>
 
-<Accordion title="Hospitality - Hotel Concierge" icon="hotel">
+<Accordion title="Hospitality - Hotel Concierge" icon="/icons/hugeicons/hotel-01.svg">
 ```text
 Create an inbound AI voice agent for a luxury hotel.
 The agent should answer guest calls 24/7, handle room reservations,
@@ -94,7 +90,7 @@ Support English, French, and Spanish.
 ```
 </Accordion>
 
-<Accordion title="Healthcare - Appointment Scheduling" icon="stethoscope">
+<Accordion title="Healthcare - Appointment Scheduling" icon="/icons/hugeicons/stethoscope.svg">
 ```text
 Create an inbound AI voice agent for a medical clinic.
 The agent should schedule, confirm, and reschedule patient appointments.
@@ -106,7 +102,7 @@ empathetic, and reassuring. Support English and Spanish.
 ```
 </Accordion>
 
-<Accordion title="E-commerce & Retail - Cart Recovery & Support" icon="cart-shopping">
+<Accordion title="E-commerce & Retail - Cart Recovery & Support" icon="/icons/hugeicons/shopping-cart-01.svg">
 ```text
 Create an outbound AI voice agent for an online store.
 The agent should call customers who abandoned their cart in the
@@ -118,7 +114,7 @@ support team. Tone should be friendly and helpful, not pushy.
 ```
 </Accordion>
 
-<Accordion title="Legal - Client Intake & Consultation" icon="scale-balanced">
+<Accordion title="Legal - Client Intake & Consultation" icon="/icons/hugeicons/justice-scale-01.svg">
 ```text
 Create an inbound AI voice agent for a law firm.
 The agent should handle new client intake calls by collecting
@@ -132,7 +128,7 @@ Tone should be professional, confidential, and reassuring.
 ```
 </Accordion>
 
-<Accordion title="Utilities - Service & Outage Support" icon="bolt">
+<Accordion title="Utilities - Service & Outage Support" icon="/icons/hugeicons/flash.svg">
 ```text
 Create an inbound AI voice agent for a utility company.
 The agent should handle outage reports, billing inquiries,
@@ -146,7 +142,7 @@ helpful, and efficient.
 ```
 </Accordion>
 
-<Accordion title="Education - Admissions & Enrollment" icon="graduation-cap">
+<Accordion title="Education - Admissions & Enrollment" icon="/icons/hugeicons/mortarboard-01.svg">
 ```text
 Create an inbound AI voice agent for a university admissions office.
 The agent should answer prospective student inquiries about programs,
@@ -160,7 +156,7 @@ Support English and Spanish.
 ```
 </Accordion>
 
-<Accordion title="Telecommunications - Tech Support & Billing" icon="tower-cell">
+<Accordion title="Telecommunications - Tech Support & Billing" icon="/icons/hugeicons/signal-full-02.svg">
 ```text
 Create an inbound AI voice agent for a telecom provider.
 The agent should handle billing inquiries, plan changes,
@@ -174,7 +170,7 @@ Professional and patient tone.
 ```
 </Accordion>
 
-<Accordion title="Call Center - Multi-Purpose Support" icon="headset">
+<Accordion title="Call Center - Multi-Purpose Support" icon="/icons/hugeicons/customer-support.svg">
 ```text
 Create an inbound AI voice agent for a BPO call center.
 The agent should handle first-level support across multiple clients:
@@ -187,7 +183,7 @@ Neutral, professional tone. Support English, Spanish, and French.
 ```
 </Accordion>
 
-<Accordion title="Insurance - Claims Intake" icon="shield-halved">
+<Accordion title="Insurance - Claims Intake" icon="/icons/hugeicons/shield-02.svg">
 ```text
 Create an inbound AI voice agent for an insurance company.
 The agent should handle first notice of loss calls by collecting
@@ -200,7 +196,7 @@ calm, professional, and supportive.
 ```
 </Accordion>
 
-<Accordion title="Debt Management - Payment Recovery" icon="money-bill-wave">
+<Accordion title="Debt Management - Payment Recovery" icon="/icons/hugeicons/money-03.svg">
 ```text
 Create an outbound AI voice agent for a debt recovery agency.
 The agent should contact customers with overdue balances,
@@ -212,7 +208,7 @@ Always remain compliant, respectful, and non-aggressive.
 ```
 </Accordion>
 
-<Accordion title="Real Estate - Lead Qualification" icon="building">
+<Accordion title="Real Estate - Lead Qualification" icon="/icons/hugeicons/building-03.svg">
 ```text
 Create an outbound AI voice agent for a real estate agency.
 The agent should call new leads, qualify them by asking about budget,
@@ -224,7 +220,7 @@ matching their criteria. Professional and knowledgeable tone.
 ```
 </Accordion>
 
-<Accordion title="Government - Citizen Services" icon="landmark">
+<Accordion title="Government - Citizen Services" icon="/icons/hugeicons/bank.svg">
 ```text
 Create an inbound AI voice agent for a government public service office.
 The agent should answer citizen inquiries about permits, document
@@ -238,7 +234,7 @@ Support English and Spanish.
 ```
 </Accordion>
 
-<Accordion title="Airlines - Passenger Support" icon="plane">
+<Accordion title="Airlines - Passenger Support" icon="/icons/hugeicons/airplane-01.svg">
 ```text
 Create an inbound AI voice agent for an airline.
 The agent should handle booking changes, flight status inquiries,
@@ -252,7 +248,7 @@ Support English, French, Spanish, and German.
 ```
 </Accordion>
 
-<Accordion title="Survey & Polling - Automated Research" icon="square-poll-vertical">
+<Accordion title="Survey & Polling - Automated Research" icon="/icons/hugeicons/chart-histogram.svg">
 ```text
 Create an outbound AI voice agent for a market research firm.
 The agent should call respondents, introduce the survey purpose,
@@ -273,7 +269,7 @@ to avoid interviewer bias. Support English and Spanish.
 
 <AccordionGroup>
 
-<Accordion title="E-commerce - Customer Support" icon="bag-shopping">
+<Accordion title="E-commerce - Customer Support" icon="/icons/hugeicons/shopping-bag-01.svg">
 ```text
 Create an inbound AI text agent for an online fashion store.
 The agent should answer customers on WhatsApp and on the chat
@@ -286,7 +282,7 @@ Friendly, concise tone. Reply in the customer's language.
 ```
 </Accordion>
 
-<Accordion title="Restaurants - Table Reservations" icon="utensils">
+<Accordion title="Restaurants - Table Reservations" icon="/icons/hugeicons/restaurant-01.svg">
 ```text
 Create an inbound AI text agent for a restaurant.
 The agent should take table reservations on WhatsApp:
@@ -298,7 +294,7 @@ email after every booking. Warm and welcoming tone.
 ```
 </Accordion>
 
-<Accordion title="Healthcare - Appointment Reminders" icon="calendar-check">
+<Accordion title="Healthcare - Appointment Reminders" icon="/icons/hugeicons/calendar-check-in-01.svg">
 ```text
 Create an outbound AI text agent for a dental clinic.
 The agent should message patients by SMS the day before their
@@ -310,7 +306,7 @@ Polite, short messages.
 ```
 </Accordion>
 
-<Accordion title="Real Estate - Website Lead Qualification" icon="building">
+<Accordion title="Real Estate - Website Lead Qualification" icon="/icons/hugeicons/building-03.svg">
 ```text
 Create an inbound AI text agent for a real estate agency's website.
 The agent should chat with visitors, find out whether they want
@@ -321,7 +317,7 @@ the conversation off to an agent. Professional, helpful tone.
 ```
 </Accordion>
 
-<Accordion title="Software - Technical Support" icon="laptop-code">
+<Accordion title="Software - Technical Support" icon="/icons/hugeicons/laptop-programming.svg">
 ```text
 Create an inbound AI text agent for a software company.
 The agent should answer customers on the chat widget of our
@@ -334,7 +330,7 @@ Clear, patient tone.
 ```
 </Accordion>
 
-<Accordion title="Utilities - Payment Reminders" icon="money-bill-wave">
+<Accordion title="Utilities - Payment Reminders" icon="/icons/hugeicons/money-03.svg">
 ```text
 Create an outbound AI text agent for a utility company.
 The agent should message customers with an overdue bill on
@@ -351,11 +347,9 @@ to the billing team. Respectful, never pushy.
 
 </Tabs>
 
-<Card title="PearlVibe Documentation" icon="wand-magic-sparkles" href="/pages/pearl_vibe">
+<Card title="PearlVibe Documentation" icon="/icons/hugeicons/ai-magic.svg" href="/pages/pearl_vibe">
   Full guide on creating and customizing agents with PearlVibe.
 </Card>
-
----
 
 ## 3. Test Your Agent
 
@@ -373,19 +367,15 @@ Then refine what your tests reveal:
 - **Configure variables** - make sure data collection (names, emails, IDs) works as expected. See [Variables](/pages/variables).
 - **Set up actions** - connect API calls, emails, SMS, call transfers, or hand-offs to a human. See [API Node](/pages/api_action) and [Hand-Off Node](/pages/text/handoff_action).
 
-<Tip>
+<Check>
 Test calls and test chats use your credits, starting with your free ones. Iterate on the prompt, variables, and actions until the agent handles your scenarios cleanly.
-</Tip>
-
----
+</Check>
 
 ## 4. Publish Your Agent
 
 When you're satisfied, click **Publish** at the top right of the editor (it names the version, for example **Publish v1**) and confirm. If it reads **Errors & Tasks** instead, fix the items it lists first.
 
 Live conversations use the published version: the changes you make afterwards stay in a new draft version until you publish it. See [PearlVibe](/pages/pearl_vibe).
-
----
 
 ## 5. Go Live
 
@@ -441,13 +431,11 @@ A published Pearl goes live once it has a way to reach your customers: a **phone
 
 </Tabs>
 
-<Tip>
+<Check>
 If you switch a Pearl to **Live** before it has a number or a channel, NLPearl asks you to pick one.
-</Tip>
+</Check>
 
 Follow every conversation from your Pearl's page: the **Calls** tab (**Chats** for a text agent) holds each conversation's transcript, summary, and collected data, and **Analytics** tracks your agent's performance. See [Post-Call](/pages/postcall), [Post-Chat](/pages/text/postchat), and [Call Analytics](/pages/analytics).
-
----
 
 ## Generate Speech with Pearl TTS
 
@@ -484,23 +472,21 @@ Voice Studio requires the **TTS** permission (*Access Voice Studio - clone voice
 
 To generate speech from your own application, use the Speech API with your API key and the **Voice ID** shown in Voice Studio's settings:
 
-<CardGroup cols={3}>
+<Columns cols={3}>
 
-<Card title="Text to Speech" icon="waveform" href="/api-reference/v2/speech/text-to-speech">
+<Card title="Text to Speech" icon="/icons/hugeicons/audio-wave-01.svg" href="/api-reference/v2/speech/text-to-speech">
   Get the whole audio clip in one response.
 </Card>
 
-<Card title="Streaming" icon="wave-pulse" href="/api-reference/v2/speech/text-to-speech-stream">
+<Card title="Streaming" icon="/icons/hugeicons/pulse-01.svg" href="/api-reference/v2/speech/text-to-speech-stream">
   Stream the audio as it is generated.
 </Card>
 
-<Card title="Clone a Voice" icon="clone" href="/api-reference/v2/speech/clone-voice">
+<Card title="Clone a Voice" icon="/icons/hugeicons/copy-01.svg" href="/api-reference/v2/speech/clone-voice">
   Create a private voice from a recording.
 </Card>
 
-</CardGroup>
-
----
+</Columns>
 
 ## Billing & Credits
 
@@ -525,34 +511,32 @@ Each plan card in **Settings → Subscriptions & Payments** shows its rates. To 
 **Credit limits** - When your credits run out, your activities can first be limited, then paused until you recharge, depending on your plan. See [Billing & Credits](/pages/billing) for the details.
 </Warning>
 
----
-
 ## What's Next
 
-<CardGroup cols={2}>
+<Columns cols={2}>
 
-<Card title="Pearl Voice" icon="phone-volume" href="/pages/pearl_voice">
+<Card title="Pearl Voice" icon="/icons/hugeicons/call-internal.svg" href="/pages/pearl_voice">
   Everything about voice agents: phone numbers, languages, and campaigns.
 </Card>
 
-<Card title="Pearl Text" icon="messages" href="/pages/text/pearl_text">
+<Card title="Pearl Text" icon="/icons/hugeicons/message-multiple-01.svg" href="/pages/text/pearl_text">
   Everything about text agents: channels, models, and attachments.
 </Card>
 
-<Card title="Voice Studio" icon="microphone-lines" href="/pages/voice_studio">
+<Card title="Voice Studio" icon="/icons/hugeicons/mic-01.svg" href="/pages/voice_studio">
   Generate speech, manage your voices, and clone new ones.
 </Card>
 
-<Card title="PearlVibe" icon="wand-magic-sparkles" href="/pages/pearl_vibe">
+<Card title="PearlVibe" icon="/icons/hugeicons/ai-magic.svg" href="/pages/pearl_vibe">
   Deep dive into agent creation and customization.
 </Card>
 
-<Card title="Billing & Credits" icon="credit-card" href="/pages/billing">
+<Card title="Billing & Credits" icon="/icons/hugeicons/credit-card.svg" href="/pages/billing">
   Manage your subscription, credits, and auto-recharge.
 </Card>
 
-<Card title="API Quick Start" icon="code" href="/api-reference/api_quickstart">
+<Card title="API Quick Start" icon="/icons/hugeicons/source-code.svg" href="/api-reference/api_quickstart">
   Integrate NLPearl programmatically via the REST API.
 </Card>
 
-</CardGroup>
+</Columns>
