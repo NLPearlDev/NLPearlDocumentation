@@ -495,7 +495,7 @@
                                         "$ref": "#/components/schemas/AddRemoveNumbersToBlacklistRequest"
                                     }
                                 ],
-                                "description": "Request to add or remove phone numbers or prefixes from the blacklist.\r\n            \r\nPhoneNumbers:\r\n- Can contain full phone numbers (e.g. +1234567890).\r\n- Can also contain prefixes to block a range of numbers (e.g. +41 for Switzerland or +41837 for a specific range).\r\n- Maximum length per entry: 25 characters.\r\n- Duplicates in the list are not allowed."
+                                "description": "Request to add or remove phone numbers or prefixes from the blacklist.\r\n            \r\nPhoneNumbers:\r\n- Can contain full phone numbers (e.g. +1234567890).\r\n- Can also contain prefixes to block a range of numbers (e.g. +41 for Switzerland or +41837 for a specific range).\r\n- Each entry has 1 to 16 digits, with an optional leading `+`.\r\n- Duplicates are ignored."
                             }
                         },
                         "text/json": {
@@ -505,7 +505,7 @@
                                         "$ref": "#/components/schemas/AddRemoveNumbersToBlacklistRequest"
                                     }
                                 ],
-                                "description": "Request to add or remove phone numbers or prefixes from the blacklist.\r\n            \r\nPhoneNumbers:\r\n- Can contain full phone numbers (e.g. +1234567890).\r\n- Can also contain prefixes to block a range of numbers (e.g. +41 for Switzerland or +41837 for a specific range).\r\n- Maximum length per entry: 25 characters.\r\n- Duplicates in the list are not allowed."
+                                "description": "Request to add or remove phone numbers or prefixes from the blacklist.\r\n            \r\nPhoneNumbers:\r\n- Can contain full phone numbers (e.g. +1234567890).\r\n- Can also contain prefixes to block a range of numbers (e.g. +41 for Switzerland or +41837 for a specific range).\r\n- Each entry has 1 to 16 digits, with an optional leading `+`.\r\n- Duplicates are ignored."
                             }
                         },
                         "application/*+json": {
@@ -515,7 +515,7 @@
                                         "$ref": "#/components/schemas/AddRemoveNumbersToBlacklistRequest"
                                     }
                                 ],
-                                "description": "Request to add or remove phone numbers or prefixes from the blacklist.\r\n            \r\nPhoneNumbers:\r\n- Can contain full phone numbers (e.g. +1234567890).\r\n- Can also contain prefixes to block a range of numbers (e.g. +41 for Switzerland or +41837 for a specific range).\r\n- Maximum length per entry: 25 characters.\r\n- Duplicates in the list are not allowed."
+                                "description": "Request to add or remove phone numbers or prefixes from the blacklist.\r\n            \r\nPhoneNumbers:\r\n- Can contain full phone numbers (e.g. +1234567890).\r\n- Can also contain prefixes to block a range of numbers (e.g. +41 for Switzerland or +41837 for a specific range).\r\n- Each entry has 1 to 16 digits, with an optional leading `+`.\r\n- Duplicates are ignored."
                             }
                         }
                     }
@@ -580,7 +580,7 @@
                                         "$ref": "#/components/schemas/AddRemoveNumbersToBlacklistRequest"
                                     }
                                 ],
-                                "description": "Request to add or remove phone numbers or prefixes from the blacklist.\r\n            \r\nPhoneNumbers:\r\n- Can contain full phone numbers (e.g. +1234567890).\r\n- Can also contain prefixes to block a range of numbers (e.g. +41 for Switzerland or +41837 for a specific range).\r\n- Maximum length per entry: 25 characters.\r\n- Duplicates in the list are not allowed."
+                                "description": "Request to add or remove phone numbers or prefixes from the blacklist.\r\n            \r\nPhoneNumbers:\r\n- Can contain full phone numbers (e.g. +1234567890).\r\n- Can also contain prefixes to block a range of numbers (e.g. +41 for Switzerland or +41837 for a specific range).\r\n- Each entry has 1 to 16 digits, with an optional leading `+`.\r\n- Duplicates are ignored."
                             }
                         },
                         "text/json": {
@@ -590,7 +590,7 @@
                                         "$ref": "#/components/schemas/AddRemoveNumbersToBlacklistRequest"
                                     }
                                 ],
-                                "description": "Request to add or remove phone numbers or prefixes from the blacklist.\r\n            \r\nPhoneNumbers:\r\n- Can contain full phone numbers (e.g. +1234567890).\r\n- Can also contain prefixes to block a range of numbers (e.g. +41 for Switzerland or +41837 for a specific range).\r\n- Maximum length per entry: 25 characters.\r\n- Duplicates in the list are not allowed."
+                                "description": "Request to add or remove phone numbers or prefixes from the blacklist.\r\n            \r\nPhoneNumbers:\r\n- Can contain full phone numbers (e.g. +1234567890).\r\n- Can also contain prefixes to block a range of numbers (e.g. +41 for Switzerland or +41837 for a specific range).\r\n- Each entry has 1 to 16 digits, with an optional leading `+`.\r\n- Duplicates are ignored."
                             }
                         },
                         "application/*+json": {
@@ -600,7 +600,7 @@
                                         "$ref": "#/components/schemas/AddRemoveNumbersToBlacklistRequest"
                                     }
                                 ],
-                                "description": "Request to add or remove phone numbers or prefixes from the blacklist.\r\n            \r\nPhoneNumbers:\r\n- Can contain full phone numbers (e.g. +1234567890).\r\n- Can also contain prefixes to block a range of numbers (e.g. +41 for Switzerland or +41837 for a specific range).\r\n- Maximum length per entry: 25 characters.\r\n- Duplicates in the list are not allowed."
+                                "description": "Request to add or remove phone numbers or prefixes from the blacklist.\r\n            \r\nPhoneNumbers:\r\n- Can contain full phone numbers (e.g. +1234567890).\r\n- Can also contain prefixes to block a range of numbers (e.g. +41 for Switzerland or +41837 for a specific range).\r\n- Each entry has 1 to 16 digits, with an optional leading `+`.\r\n- Duplicates are ignored."
                             }
                         }
                     }
@@ -660,6 +660,7 @@
                     {
                         "name": "callId",
                         "in": "path",
+                        "description": "The unique identifier of the call.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -857,6 +858,72 @@
                 }
             }
         },
+        "/v2/File/{pearlId}/{callId}/{fileId}": {
+            "get": {
+                "tags": [
+                    "File"
+                ],
+                "summary": "Get Conversation File",
+                "description": "Downloads a file a user sent to a text Pearl during a conversation. The links in a call's files list, in the call webhooks, and in what an API action is sent for a File variable point here. The link does not expire, and the file is served to the account's own API key only.",
+                "parameters": [
+                    {
+                        "name": "pearlId",
+                        "in": "path",
+                        "description": "The unique identifier of the text Pearl.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "callId",
+                        "in": "path",
+                        "description": "The unique identifier of the conversation.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "fileId",
+                        "in": "path",
+                        "description": "The identifier of the file, as listed in `files` of Get Call and of the call webhooks.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The file, with the media type of its kind.",
+                        "content": {
+                            "text/plain": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No such file in this account."
+                    }
+                }
+            }
+        },
         "/v2/Outbound/{pearlId}/Lead": {
             "post": {
                 "tags": [
@@ -868,6 +935,7 @@
                     {
                         "name": "pearlId",
                         "in": "path",
+                        "description": "The unique identifier of the Pearl.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -960,6 +1028,7 @@
                     {
                         "name": "pearlId",
                         "in": "path",
+                        "description": "The unique identifier of the Pearl.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -1052,6 +1121,7 @@
                     {
                         "name": "pearlId",
                         "in": "path",
+                        "description": "The unique identifier of the Pearl.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -1060,6 +1130,7 @@
                     {
                         "name": "leadId",
                         "in": "path",
+                        "description": "The unique identifier of the lead.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -1153,6 +1224,7 @@
                     {
                         "name": "pearlId",
                         "in": "path",
+                        "description": "The unique identifier of the Pearl.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -1161,6 +1233,7 @@
                     {
                         "name": "leadId",
                         "in": "path",
+                        "description": "The unique identifier of the lead.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -1222,6 +1295,7 @@
                     {
                         "name": "pearlId",
                         "in": "path",
+                        "description": "The unique identifier of the Pearl.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -1315,6 +1389,7 @@
                     {
                         "name": "pearlId",
                         "in": "path",
+                        "description": "The unique identifier of the Pearl.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -1410,6 +1485,7 @@
                     {
                         "name": "pearlId",
                         "in": "path",
+                        "description": "The unique identifier of the Pearl.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -1418,6 +1494,7 @@
                     {
                         "name": "externalId",
                         "in": "path",
+                        "description": "The identifier for the lead from an external system, such as a CRM.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -1479,6 +1556,7 @@
                     {
                         "name": "pearlId",
                         "in": "path",
+                        "description": "The unique identifier of the Pearl.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -1487,6 +1565,7 @@
                     {
                         "name": "phoneNumber",
                         "in": "path",
+                        "description": "The phone number of the lead, with its country code (e.g. `+14155552671`).",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -1548,6 +1627,7 @@
                     {
                         "name": "pearlId",
                         "in": "path",
+                        "description": "The unique identifier of the Pearl.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -1981,6 +2061,7 @@
                     {
                         "name": "pearlId",
                         "in": "path",
+                        "description": "The unique identifier of the Pearl.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -2134,6 +2215,7 @@
                     {
                         "name": "pearlId",
                         "in": "path",
+                        "description": "The unique identifier of the Pearl.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -2229,6 +2311,7 @@
                     {
                         "name": "pearlId",
                         "in": "path",
+                        "description": "The unique identifier of the Pearl.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -2321,6 +2404,7 @@
                     {
                         "name": "pearlId",
                         "in": "path",
+                        "description": "The unique identifier of the Pearl.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -2413,6 +2497,7 @@
                     {
                         "name": "pearlId",
                         "in": "path",
+                        "description": "The unique identifier of the Pearl.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -2474,6 +2559,7 @@
                     {
                         "name": "pearlId",
                         "in": "path",
+                        "description": "The unique identifier of the Pearl.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -2569,6 +2655,7 @@
                     {
                         "name": "pearlId",
                         "in": "path",
+                        "description": "The unique identifier of the Pearl.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -3217,6 +3304,7 @@
                     {
                         "name": "pearlId",
                         "in": "path",
+                        "description": "The unique identifier of the Pearl.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -3309,6 +3397,7 @@
                     {
                         "name": "pearlId",
                         "in": "path",
+                        "description": "The unique identifier of the Pearl.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -3680,6 +3769,7 @@
                     {
                         "name": "phoneNumberId",
                         "in": "path",
+                        "description": "The unique identifier of the phone number.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -3775,6 +3865,7 @@
                     {
                         "name": "phoneNumberId",
                         "in": "path",
+                        "description": "The unique identifier of the phone number.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -4015,6 +4106,7 @@
                     {
                         "name": "clientId",
                         "in": "path",
+                        "description": "The unique identifier of the account the call belongs to.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -4023,6 +4115,7 @@
                     {
                         "name": "pearlId",
                         "in": "path",
+                        "description": "The unique identifier of the Pearl.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -4031,6 +4124,7 @@
                     {
                         "name": "callId",
                         "in": "path",
+                        "description": "The unique identifier of the call.",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -4039,6 +4133,7 @@
                     {
                         "name": "codec",
                         "in": "query",
+                        "description": "The audio format of the recording: `mp3` (default) or `ogg` (Ogg Opus).",
                         "schema": {
                             "type": "string"
                         }
@@ -4046,6 +4141,7 @@
                     {
                         "name": "dualChannel",
                         "in": "query",
+                        "description": "`true` keeps the caller and the Pearl on two separate channels. Defaults to `false`: both are mixed into one.",
                         "schema": {
                             "type": "boolean",
                             "default": false
@@ -4678,7 +4774,7 @@
                                 "$ref": "#/components/schemas/eStateDataType"
                             }
                         ],
-                        "description": "The data type of the value.\n\n`1 - String`\n\n`2 - Long`\n\n`3 - Double`\n\n`4 - Boolean`\n\n`5 - DateOnly`\n\n`6 - TimeOnly`\n\n`7 - DateTime`\n\n",
+                        "description": "The data type of the value.\n\n`File` is an image or a document the customer sent in the conversation. It is for text Pearls only, on in-call variables. See [File variables](/pages/variables#file-variables).\n\n`1 - String`\n\n`2 - Long`\n\n`3 - Double`\n\n`4 - Boolean`\n\n`5 - DateOnly`\n\n`6 - TimeOnly`\n\n`7 - DateTime`\n\n`8 - File`\n\n",
                         "nullable": true
                     },
                     "value": {
@@ -4908,11 +5004,12 @@
                         "items": {
                             "type": "string"
                         },
+                        "description": "The phone numbers (e.g. `+1234567890`) or prefixes (e.g. `+41`) to add or remove.",
                         "nullable": true
                     }
                 },
                 "additionalProperties": false,
-                "description": "Request to add or remove phone numbers or prefixes from the blacklist.\r\n            \r\nPhoneNumbers:\r\n- Can contain full phone numbers (e.g. +1234567890).\r\n- Can also contain prefixes to block a range of numbers (e.g. +41 for Switzerland or +41837 for a specific range).\r\n- Maximum length per entry: 25 characters.\r\n- Duplicates in the list are not allowed."
+                "description": "Request to add or remove phone numbers or prefixes from the blacklist.\r\n            \r\nPhoneNumbers:\r\n- Can contain full phone numbers (e.g. +1234567890).\r\n- Can also contain prefixes to block a range of numbers (e.g. +41 for Switzerland or +41837 for a specific range).\r\n- Each entry has 1 to 16 digits, with an optional leading `+`.\r\n- Duplicates are ignored."
             },
             "AdvancedTextPearlApi": {
                 "type": "object",
@@ -5725,6 +5822,12 @@
                         "format": "int32",
                         "nullable": true
                     },
+                    "ringDuration": {
+                        "type": "integer",
+                        "description": "How long the phone rang, in seconds: before the pickup on an outbound call, or in total when nobody answered. `null` for an inbound call Pearl answered, when the ringing couldn't be measured, and until the call has ended.",
+                        "format": "int32",
+                        "nullable": true
+                    },
                     "creditDebited": {
                         "type": "integer",
                         "description": "The total amount of credits debited for the entire conversation.",
@@ -5749,6 +5852,22 @@
                     "audioQuality": {
                         "type": "string",
                         "description": "The audio quality of the call: `phone` for telephone quality (8 kHz), `hd` for high-definition audio (24 kHz). Always `phone` for phone calls.",
+                        "nullable": true
+                    },
+                    "eventLogs": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CallEventApiView"
+                        },
+                        "description": "The events of the call, in time order: API calls, SMS, emails, Slack messages, transfers, bookings, callbacks, handoffs and the recording. Webhook deliveries are not listed. Empty until the call has ended. The values masked in the call are always masked here. See [Event Logs](/pages/webhooks#event-logs).",
+                        "nullable": true
+                    },
+                    "files": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CallFileView"
+                        },
+                        "description": "The images and documents the customer sent in a text conversation, each with its download link. An empty list when they sent none, `null` for a voice call.",
                         "nullable": true
                     }
                 },
@@ -5886,6 +6005,12 @@
                         "format": "int32",
                         "nullable": true
                     },
+                    "ringDuration": {
+                        "type": "integer",
+                        "description": "How long the phone rang, in seconds: before the pickup on an outbound call, or in total when nobody answered. `null` for an inbound call Pearl answered, when the ringing couldn't be measured, and until the call has ended.",
+                        "format": "int32",
+                        "nullable": true
+                    },
                     "transferCallDuration": {
                         "type": "integer",
                         "description": "The duration of the transferred call in seconds, if applicable.",
@@ -5969,6 +6094,48 @@
                 },
                 "additionalProperties": false
             },
+            "CallEventApiView": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "description": "The type of the event: `api`, `sms`, `email`, `slack`, `transfer`, `booking`, `callback`, `handoff` or `recording`.",
+                        "nullable": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "The name of the action, as set in the Pearl's flow. `null` for a booking and for the recording.",
+                        "nullable": true
+                    },
+                    "timestamp": {
+                        "type": "string",
+                        "description": "The date and time of the event (UTC).",
+                        "format": "date-time"
+                    },
+                    "time": {
+                        "type": "number",
+                        "description": "The moment of the event in the call, in seconds, on the same scale as the transcript. `null` for an API call made before the call, for a post-call action and for a handoff.",
+                        "format": "float",
+                        "nullable": true
+                    },
+                    "isSuccess": {
+                        "type": "boolean",
+                        "description": "Indicates whether the action succeeded. `null` for a handoff and for the recording.",
+                        "nullable": true
+                    },
+                    "errorMessage": {
+                        "type": "string",
+                        "description": "The reason why the action failed, if it did.",
+                        "nullable": true
+                    },
+                    "details": {
+                        "description": "The fields that belong to the type of the event. `null` for the recording.\r\n            \r\n- `api`: `stage` (`preCall`, `inCall` or `endCall`), `method`, `url`, `statusCode`, `requestHeaders`, `requestBody`, `response`.\r\n- `sms`: `from`, `to`, `body`, `creditsConsumed`.\r\n- `email`: `to`, `cc`, `subject`, `body`.\r\n- `slack`: `channelsIds`, `body`.\r\n- `transfer`: `phoneNumber`, `warmTransferMessage`.\r\n- `booking`: `action` (`search`, `add`, `edit` or `delete`), `fromDate`, `toDate`, `availableSpots`, `startDateAndTime`, `newDate`, `userEmail`, `userFullName`, `eventId`.\r\n- `callback`: `requestedTime`, `callbackAtUtc`, `timeZoneId`, `note`, `cancelled`.\r\n- `handoff`: `reason` (`MaxTurnsReached`, `AgentHandoff` or `Risk`), `riskReason`.\r\n            \r\nThe API keys, tokens and authorization headers of an API call are always replaced with `***`.\r\nSee [Event Logs](/pages/webhooks#event-logs).",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false,
+                "description": "One event of a call. Every type of event has the same fields, and the ones that only belong to its type are in `details`."
+            },
             "CallEventsCount": {
                 "type": "object",
                 "properties": {
@@ -6000,6 +6167,34 @@
                 },
                 "additionalProperties": false,
                 "description": "Summary of events that occurred during calls."
+            },
+            "CallFileView": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "The identifier of the file. A [File variable](/pages/variables#file-variables) of the conversation holds this identifier.",
+                        "nullable": true
+                    },
+                    "url": {
+                        "type": "string",
+                        "description": "The link to download the file, with an API key of your account. It works as long as the conversation exists. See [Get Conversation File](/api-reference/v2/call/get-conversation-file).",
+                        "nullable": true
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "The media type of the file, such as `image/jpeg` or `application/pdf`.",
+                        "nullable": true
+                    },
+                    "sentAt": {
+                        "type": "string",
+                        "description": "The date and time when the customer sent the file (UTC).",
+                        "format": "date-time",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false,
+                "description": "An image or a document the customer sent in a text conversation. Voice notes are not listed."
             },
             "CallLabelApi": {
                 "type": "object",
@@ -6275,7 +6470,7 @@
                         "items": {
                             "type": "string"
                         },
-                        "description": "Optional list selecting which additional fields are included in each returned call. Only the requested fields are populated; all others are omitted. Allowed values: Tags, Name, Summary, Recording, Transcript, CollectedInfo, OverallSentiment, IsCallTransferred, IsMachineDetected, QueueDuration, TransferCallDuration, CreditDebited, SmsCreditDebited, LeadId, PearlVersion.",
+                        "description": "Optional list selecting which additional fields are included in each returned call. Only the requested fields are populated; all others are omitted. Allowed values: Tags, Name, Summary, Recording, Transcript, CollectedInfo, OverallSentiment, IsCallTransferred, IsMachineDetected, QueueDuration, RingDuration, TransferCallDuration, CreditDebited, SmsCreditDebited, LeadId, PearlVersion.",
                         "nullable": true
                     }
                 },
@@ -6874,7 +7069,7 @@
                                 "$ref": "#/components/schemas/eStateDataType"
                             }
                         ],
-                        "description": "The data type of the value.\n\n`1 - String`\n\n`2 - Long`\n\n`3 - Double`\n\n`4 - Boolean`\n\n`5 - DateOnly`\n\n`6 - TimeOnly`\n\n`7 - DateTime`\n\n"
+                        "description": "The data type of the value.\n\n`File` is an image or a document the customer sent in the conversation. It is for text Pearls only, on in-call variables. See [File variables](/pages/variables#file-variables).\n\n`1 - String`\n\n`2 - Long`\n\n`3 - Double`\n\n`4 - Boolean`\n\n`5 - DateOnly`\n\n`6 - TimeOnly`\n\n`7 - DateTime`\n\n`8 - File`\n\n"
                     },
                     "isList": {
                         "type": "boolean",
@@ -6932,7 +7127,7 @@
                                 "$ref": "#/components/schemas/eStateDataType"
                             }
                         ],
-                        "description": "The data type of the value.\n\n`1 - String`\n\n`2 - Long`\n\n`3 - Double`\n\n`4 - Boolean`\n\n`5 - DateOnly`\n\n`6 - TimeOnly`\n\n`7 - DateTime`\n\n"
+                        "description": "The data type of the value.\n\n`File` is an image or a document the customer sent in the conversation. It is for text Pearls only, on in-call variables. See [File variables](/pages/variables#file-variables).\n\n`1 - String`\n\n`2 - Long`\n\n`3 - Double`\n\n`4 - Boolean`\n\n`5 - DateOnly`\n\n`6 - TimeOnly`\n\n`7 - DateTime`\n\n`8 - File`\n\n"
                     },
                     "isList": {
                         "type": "boolean",
@@ -7219,6 +7414,15 @@
                         ],
                         "description": "Defines how the conversation transcript is kept: in full, with sensitive information removed, or not at all.\n\n`1 - FullTranscript`\n\n`2 - SensitiveInfoRemoved`\n\n`3 - NoTranscript`\n\n"
                     },
+                    "piiSettings": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/PIISettingsApi"
+                            }
+                        ],
+                        "description": "The masking of sensitive information in the conversations: what is masked, and where.\r\nIt only applies when `transcriptOptions` is `SensitiveInfoRemoved`. When updating the settings, leave it out to keep the current masking.\r\n            \r\nSee [Mask Sensitive Info](/pages/inbound#mask-sensitive-info).",
+                        "nullable": true
+                    },
                     "callWebhookUrl": {
                         "type": "string",
                         "description": "Optional webhook URL to receive call events (for example call started and call ended).",
@@ -7277,6 +7481,15 @@
                             }
                         ],
                         "description": "Transcript generation mode (full transcript, sensitive info removed, or no transcript)."
+                    },
+                    "piiSettings": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/PIISettingsApi"
+                            }
+                        ],
+                        "description": "The masking of sensitive information in the conversations: what is masked, and where.\r\nIt only applies when `transcriptOptions` is `SensitiveInfoRemoved`. When updating the settings, leave it out to keep the current masking.\r\n            \r\nSee [Mask Sensitive Info](/pages/inbound#mask-sensitive-info).",
+                        "nullable": true
                     },
                     "callWebhookUrl": {
                         "allOf": [
@@ -7346,6 +7559,15 @@
                         ],
                         "description": "Defines how the conversation transcript is kept: in full, with sensitive information removed, or not at all.\n\n`1 - FullTranscript`\n\n`2 - SensitiveInfoRemoved`\n\n`3 - NoTranscript`\n\n"
                     },
+                    "piiSettings": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/PIISettingsApi"
+                            }
+                        ],
+                        "description": "The masking of sensitive information in the conversations: what is masked, and where.\r\nIt only applies when `transcriptOptions` is `SensitiveInfoRemoved`. When updating the settings, leave it out to keep the current masking.\r\n            \r\nSee [Mask Sensitive Info](/pages/inbound#mask-sensitive-info).",
+                        "nullable": true
+                    },
                     "callWebhookUrl": {
                         "type": "string",
                         "description": "Optional webhook URL to receive call events (for example call started and call ended).",
@@ -7402,6 +7624,15 @@
                             }
                         ],
                         "description": "Transcript generation mode (full transcript, sensitive info removed, or no transcript)."
+                    },
+                    "piiSettings": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/PIISettingsApi"
+                            }
+                        ],
+                        "description": "The masking of sensitive information in the conversations: what is masked, and where.\r\nIt only applies when `transcriptOptions` is `SensitiveInfoRemoved`. When updating the settings, leave it out to keep the current masking.\r\n            \r\nSee [Mask Sensitive Info](/pages/inbound#mask-sensitive-info).",
+                        "nullable": true
                     },
                     "callWebhookUrl": {
                         "allOf": [
@@ -7713,6 +7944,42 @@
                 },
                 "additionalProperties": false
             },
+            "LeadPriority": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/eLeadPriorityType"
+                            }
+                        ],
+                        "description": "The criterion the leads are ordered by.\n\n`1 - CreationDate`\n\n`2 - TimeZone`\n\n`3 - Status`\n\n"
+                    },
+                    "isAscending": {
+                        "type": "boolean",
+                        "description": "The direction of the order. Defaults to `true`.\r\n            \r\n- `CreationDate`: `true` puts the oldest leads first, `false` the newest.\r\n- `TimeZone`: `true` puts first the time zones whose calling hours end the soonest, `false` the ones whose calling hours end the latest.\r\n- `Status`: `true` puts the `New` leads before the `NeedRetry` ones, `false` the opposite."
+                    }
+                },
+                "additionalProperties": false,
+                "description": "One criterion of the order in which the leads are contacted, with its direction."
+            },
+            "LeadPriorityListOptionalType": {
+                "type": "object",
+                "properties": {
+                    "hasValue": {
+                        "type": "boolean",
+                        "readOnly": true
+                    },
+                    "value": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/LeadPriority"
+                        },
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false
+            },
             "LeadSearch": {
                 "type": "object",
                 "properties": {
@@ -7789,6 +8056,7 @@
                 "properties": {
                     "leadId": {
                         "type": "string",
+                        "description": "The unique identifier of the added lead.",
                         "nullable": true
                     }
                 },
@@ -8043,6 +8311,14 @@
                         ],
                         "description": "Optional SMTP configuration used to send the email.\r\nIf not provided, the email is sent using the default platform email sender.",
                         "nullable": true
+                    },
+                    "attachments": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "List of the ids of the [File variables](/pages/variables#file-variables) whose files are attached to the email. Use `files` for every file the customer sent.\r\nText Pearls only.\r\n            \r\nConstraints:\r\n- Max 10 variables.\r\n- Max 20 files and 10 MB for the whole email. A file that does not fit is added to the email as a link.",
+                        "nullable": true
                     }
                 },
                 "additionalProperties": false,
@@ -8109,6 +8385,15 @@
                         ],
                         "description": "Defines how the conversation transcript is kept: in full, with sensitive information removed, or not at all.\n\n`1 - FullTranscript`\n\n`2 - SensitiveInfoRemoved`\n\n`3 - NoTranscript`\n\n"
                     },
+                    "piiSettings": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/PIISettingsApi"
+                            }
+                        ],
+                        "description": "The masking of sensitive information in the conversations: what is masked, and where.\r\nIt only applies when `transcriptOptions` is `SensitiveInfoRemoved`. When updating the settings, leave it out to keep the current masking.\r\n            \r\nSee [Mask Sensitive Info](/pages/outbound#mask-sensitive-info).",
+                        "nullable": true
+                    },
                     "budgetTotal": {
                         "type": "integer",
                         "description": "Total budget allocated for the outbound activity.\r\nIf null, the outbound activity runs without a budget limit.\r\n            \r\nWhen the whole budget is used, no new call is started and the Pearl's status becomes `Paused`. Calls already in progress are not cut.\r\nRaising the budget does not restart the Pearl: run it again with [Set Activity State](/api-reference/v2/pearl/set-activity-state).",
@@ -8136,6 +8421,14 @@
                     "leadWebhookUrl": {
                         "type": "string",
                         "description": "Optional webhook URL to receive lead events (for example lead created/updated).",
+                        "nullable": true
+                    },
+                    "leadPriorities": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/LeadPriority"
+                        },
+                        "description": "The order in which the leads are contacted. An empty list means no order.\r\nWhen updating the settings, leave it out to keep the current order, and send an empty list to remove it.\r\n            \r\nThe first entry decides, and each next one only sorts the leads that the previous ones leave equal.\r\nWhen another entry follows `CreationDate`, the leads are compared by day of creation, in the time zone of the outbound activity.\r\nWithout a `Status` entry, the `New` and `NeedRetry` leads are mixed.\r\n            \r\nConstraints:\r\n- Max 10 entries.\r\n- Each type can only be used once.\r\n            \r\nSee [Lead Priority](/pages/outbound#lead-priority).",
                         "nullable": true
                     },
                     "textChannelId": {
@@ -8192,6 +8485,15 @@
                         ],
                         "description": "Transcript generation mode (full transcript, sensitive info removed, or no transcript)."
                     },
+                    "piiSettings": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/PIISettingsApi"
+                            }
+                        ],
+                        "description": "The masking of sensitive information in the conversations: what is masked, and where.\r\nIt only applies when `transcriptOptions` is `SensitiveInfoRemoved`. When updating the settings, leave it out to keep the current masking.\r\n            \r\nSee [Mask Sensitive Info](/pages/outbound#mask-sensitive-info).",
+                        "nullable": true
+                    },
                     "budgetTotal": {
                         "allOf": [
                             {
@@ -8231,6 +8533,14 @@
                             }
                         ],
                         "description": "Webhook URL to receive lead events (for example lead created/updated). Send null to remove the webhook."
+                    },
+                    "leadPriorities": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/LeadPriorityListOptionalType"
+                            }
+                        ],
+                        "description": "The order in which the leads are contacted. The provided list replaces the current one. Send null or an empty list to remove the order.\r\n            \r\nThe first entry decides, and each next one only sorts the leads that the previous ones leave equal.\r\nWhen another entry follows `CreationDate`, the leads are compared by day of creation, in the time zone of the outbound activity.\r\nWithout a `Status` entry, the `New` and `NeedRetry` leads are mixed.\r\n            \r\nConstraints:\r\n- Max 10 entries.\r\n- Each type can only be used once.\r\n            \r\nSee [Lead Priority](/pages/outbound#lead-priority)."
                     },
                     "textChannelId": {
                         "allOf": [
@@ -8292,6 +8602,15 @@
                         ],
                         "description": "Defines how the conversation transcript is kept: in full, with sensitive information removed, or not at all.\n\n`1 - FullTranscript`\n\n`2 - SensitiveInfoRemoved`\n\n`3 - NoTranscript`\n\n"
                     },
+                    "piiSettings": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/PIISettingsApi"
+                            }
+                        ],
+                        "description": "The masking of sensitive information in the conversations: what is masked, and where.\r\nIt only applies when `transcriptOptions` is `SensitiveInfoRemoved`. When updating the settings, leave it out to keep the current masking.\r\n            \r\nSee [Mask Sensitive Info](/pages/outbound#mask-sensitive-info).",
+                        "nullable": true
+                    },
                     "budgetTotal": {
                         "type": "integer",
                         "description": "Total budget allocated for the outbound activity.\r\nIf null, the outbound activity runs without a budget limit.\r\n            \r\nWhen the whole budget is used, no new call is started and the Pearl's status becomes `Paused`. Calls already in progress are not cut.\r\nRaising the budget does not restart the Pearl: run it again with [Set Activity State](/api-reference/v2/pearl/set-activity-state).",
@@ -8319,6 +8638,14 @@
                     "leadWebhookUrl": {
                         "type": "string",
                         "description": "Optional webhook URL to receive lead events (for example lead created/updated).",
+                        "nullable": true
+                    },
+                    "leadPriorities": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/LeadPriority"
+                        },
+                        "description": "The order in which the leads are contacted. An empty list means no order.\r\nWhen updating the settings, leave it out to keep the current order, and send an empty list to remove it.\r\n            \r\nThe first entry decides, and each next one only sorts the leads that the previous ones leave equal.\r\nWhen another entry follows `CreationDate`, the leads are compared by day of creation, in the time zone of the outbound activity.\r\nWithout a `Status` entry, the `New` and `NeedRetry` leads are mixed.\r\n            \r\nConstraints:\r\n- Max 10 entries.\r\n- Each type can only be used once.\r\n            \r\nSee [Lead Priority](/pages/outbound#lead-priority).",
                         "nullable": true
                     },
                     "phoneNumberId": {
@@ -8406,6 +8733,15 @@
                         ],
                         "description": "Transcript generation mode (full transcript, sensitive info removed, or no transcript)."
                     },
+                    "piiSettings": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/PIISettingsApi"
+                            }
+                        ],
+                        "description": "The masking of sensitive information in the conversations: what is masked, and where.\r\nIt only applies when `transcriptOptions` is `SensitiveInfoRemoved`. When updating the settings, leave it out to keep the current masking.\r\n            \r\nSee [Mask Sensitive Info](/pages/outbound#mask-sensitive-info).",
+                        "nullable": true
+                    },
                     "budgetTotal": {
                         "allOf": [
                             {
@@ -8445,6 +8781,14 @@
                             }
                         ],
                         "description": "Webhook URL to receive lead events (for example lead created/updated). Send null to remove the webhook."
+                    },
+                    "leadPriorities": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/LeadPriorityListOptionalType"
+                            }
+                        ],
+                        "description": "The order in which the leads are contacted. The provided list replaces the current one. Send null or an empty list to remove the order.\r\n            \r\nThe first entry decides, and each next one only sorts the leads that the previous ones leave equal.\r\nWhen another entry follows `CreationDate`, the leads are compared by day of creation, in the time zone of the outbound activity.\r\nWithout a `Status` entry, the `New` and `NeedRetry` leads are mixed.\r\n            \r\nConstraints:\r\n- Max 10 entries.\r\n- Each type can only be used once.\r\n            \r\nSee [Lead Priority](/pages/outbound#lead-priority)."
                     },
                     "phoneNumberId": {
                         "allOf": [
@@ -8521,6 +8865,48 @@
                 },
                 "additionalProperties": false,
                 "description": "Partial update of the outbound settings of a voice Pearl: only the fields present in the JSON are applied."
+            },
+            "PIISettingsApi": {
+                "type": "object",
+                "properties": {
+                    "detectionMode": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/ePIIModeApi"
+                            }
+                        ],
+                        "description": "How the information to mask is chosen.\n\nWith `Auto`, the default, the AI detects the personal information, such as names, phone numbers or card numbers. With `Manual`, only the values of the variables listed in `variableIds` are masked.\n\n`1 - Auto`\n\n`2 - Manual`\n\n",
+                        "nullable": true
+                    },
+                    "variableIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "The ids of the variables whose values are masked, wherever they appear. Only used when `detectionMode` is `Manual`, which needs at least one variable.\r\n            \r\nConstraints:\r\n- Max 200 variables, without duplicates.\r\n- Each one must be a variable of the Pearl.",
+                        "nullable": true
+                    },
+                    "maskedParts": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ePIIMaskedPart"
+                        },
+                        "description": "The parts of the conversation where the information is masked. The other parts keep the original values. By default, all of them are masked.\r\n            \r\n`Variables` are the values collected during the conversation, `ActionLogs` the logs of the actions Pearl ran, and `Leads` the values saved on the lead.\r\n            \r\nConstraints:\r\n- At least one part, without duplicates. To mask nothing, change `transcriptOptions`.\r\n- `Leads` is for outbound Pearls only.",
+                        "nullable": true
+                    },
+                    "showCredentialsInLogs": {
+                        "type": "boolean",
+                        "description": "Whether the action logs of a call show your API keys, tokens and authorization headers on the platform. Defaults to `false`: they are replaced with `***`.\r\nThe API calls themselves always send the real values, and `eventLogs` never shows them.",
+                        "nullable": true
+                    },
+                    "sendMaskedPayloads": {
+                        "type": "boolean",
+                        "description": "Whether the webhooks and the post-call actions receive the masked values (`****`). Defaults to `false`: they receive the original values.",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false,
+                "description": "The masking of sensitive information in the conversations: what is masked, and where. The masked values are replaced with `****`.\r\nIt only applies when `transcriptOptions` is `SensitiveInfoRemoved`. When updating the settings, a field left out keeps its current value."
             },
             "PearlSettingsApi": {
                 "type": "object",
@@ -9387,7 +9773,7 @@
                                 "$ref": "#/components/schemas/eTextMessageChannel"
                             }
                         ],
-                        "description": "The messaging channel connected to the text Pearl.\n\n`1 - TwilioSMS`\n\n`2 - WhatsApp`\n\n`3 - Telegram`\n\n`5 - TestBrowser`\n\n`6 - Generic`\n\n`7 - Glassix`\n\n"
+                        "description": "The messaging channel connected to the text Pearl.\n\n`1 - TwilioSMS`\n\n`2 - WhatsApp`\n\n`3 - Telegram`\n\n`5 - TestBrowser`\n\n`6 - Generic`\n\n`7 - Glassix`\n\n`8 - Web`\n\n"
                     },
                     "channelId": {
                         "type": "string",
@@ -9860,6 +10246,11 @@
                 "description": "Variable group.\n\n- PreCall: Variables available before the call (used in pre-call contexts such as opening sentence or pre-call API).\n- InCall: Variables collected or updated during the call.\n- PostCall: Variables generated after the call by the platform (cannot be created via the API).\n\n`1 - PreCall`\n\n`2 - InCall`\n\n`3 - PostCall`\n\n`4 - Environment`\n\n",
                 "format": "int32"
             },
+            "eLeadPriorityType": {
+                "type": "integer",
+                "description": "The criterion the leads are ordered by.\n\n`1 - CreationDate`\n\n`2 - TimeZone`\n\n`3 - Status`\n\n",
+                "format": "int32"
+            },
             "eLeadStatusInputApi": {
                 "type": "integer",
                 "description": "The new status to assign to the lead.\n\nThis can be used to update the lead's progression or interaction result.\n\nFor example, if you want the outbound campaign to stop calling this lead, you can set the status to `Completed`.\nOr, if the lead already converted successfully in an external CRM, you can mark it directly as `Success`.\n\nIf the lead is waiting for a callback it asked for (status `CallbackScheduled`), setting a new status cancels that callback.\n\n`1 - New`\n\n`10 - NeedRetry`\n\n`100 - Success`\n\n`110 - NotSuccessful`\n\n`130 - Completed`\n\n",
@@ -9908,6 +10299,16 @@
                 "description": "Represents the overall emotional tone detected from the client during the conversation.\n\n`1 - Negative`\n\n`2 - SlightlyNegative`\n\n`3 - Neutral`\n\n`4 - SlightlyPositive`\n\n`5 - Positive`\n\n",
                 "format": "int32"
             },
+            "ePIIMaskedPart": {
+                "type": "integer",
+                "description": "A part of the conversation where sensitive information is masked.\n\n`1 - Transcript`\n\n`2 - Summary`\n\n`3 - Variables`\n\n`4 - ActionLogs`\n\n`5 - Leads`\n\n",
+                "format": "int32"
+            },
+            "ePIIModeApi": {
+                "type": "integer",
+                "description": "How the information to mask is chosen.\n\nWith `Auto`, the default, the AI detects the personal information, such as names, phone numbers or card numbers. With `Manual`, only the values of the variables listed in `variableIds` are masked.\n\n`1 - Auto`\n\n`2 - Manual`\n\n",
+                "format": "int32"
+            },
             "ePhoneNumberDirection": {
                 "type": "integer",
                 "description": "Phone number direction (supported call capabilities).\n\n- InboundOutbound: Supports both inbound and outbound calls.\n- Inbound: Supports inbound calls only.\n- Outbound: Supports outbound calls only.\n- NotSet: Direction is not set.\n\n`1 - InboundOutbound`\n\n`2 - Inbound`\n\n`3 - Outbound`\n\n`10 - NotSet`\n\n",
@@ -9953,12 +10354,12 @@
             },
             "eStateDataType": {
                 "type": "integer",
-                "description": "The data type of the value.\n\n`1 - String`\n\n`2 - Long`\n\n`3 - Double`\n\n`4 - Boolean`\n\n`5 - DateOnly`\n\n`6 - TimeOnly`\n\n`7 - DateTime`\n\n",
+                "description": "The data type of the value.\n\n`File` is an image or a document the customer sent in the conversation. It is for text Pearls only, on in-call variables. See [File variables](/pages/variables#file-variables).\n\n`1 - String`\n\n`2 - Long`\n\n`3 - Double`\n\n`4 - Boolean`\n\n`5 - DateOnly`\n\n`6 - TimeOnly`\n\n`7 - DateTime`\n\n`8 - File`\n\n",
                 "format": "int32"
             },
             "eTextMessageChannel": {
                 "type": "integer",
-                "description": "The messaging channel connected to the text Pearl.\n\n`1 - TwilioSMS`\n\n`2 - WhatsApp`\n\n`3 - Telegram`\n\n`5 - TestBrowser`\n\n`6 - Generic`\n\n`7 - Glassix`\n\n",
+                "description": "The messaging channel connected to the text Pearl.\n\n`1 - TwilioSMS`\n\n`2 - WhatsApp`\n\n`3 - Telegram`\n\n`5 - TestBrowser`\n\n`6 - Generic`\n\n`7 - Glassix`\n\n`8 - Web`\n\n",
                 "format": "int32"
             },
             "eTranscriptOptions": {
