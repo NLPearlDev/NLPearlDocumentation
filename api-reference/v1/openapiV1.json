@@ -787,6 +787,26 @@
                                 }
                             }
                         }
+                    },
+                    "429": {
+                        "description": "Too many failed attempts from this address",
+                        "content": {
+                            "text/plain": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OAuthErrorResponse"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OAuthErrorResponse"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OAuthErrorResponse"
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -2626,6 +2646,12 @@
                         "format": "int32",
                         "nullable": true
                     },
+                    "ringDuration": {
+                        "type": "integer",
+                        "description": "How long the phone rang, in seconds: before the pickup on an outbound call, or in total when nobody answered. `null` for an inbound call Pearl answered, when the ringing couldn't be measured, and until the call has ended.",
+                        "format": "int32",
+                        "nullable": true
+                    },
                     "creditDebited": {
                         "type": "integer",
                         "description": "The total amount of credits debited for the entire conversation.",
@@ -2651,9 +2677,67 @@
                         "type": "string",
                         "description": "The audio quality of the call: `phone` for telephone quality (8 kHz), `hd` for high-definition audio (24 kHz). Always `phone` for phone calls.",
                         "nullable": true
+                    },
+                    "eventLogs": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CallEventApiView"
+                        },
+                        "description": "The events of the call, in time order: API calls, SMS, emails, Slack messages, transfers, bookings, callbacks, handoffs and the recording. Webhook deliveries are not listed. Empty until the call has ended. The values masked in the call are always masked here. See [Event Logs](/pages/webhooks#event-logs).",
+                        "nullable": true
+                    },
+                    "files": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CallFileView"
+                        },
+                        "description": "The images and documents the customer sent in a text conversation, each with its download link. An empty list when they sent none, `null` for a voice call.",
+                        "nullable": true
                     }
                 },
                 "additionalProperties": false
+            },
+            "CallEventApiView": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "description": "The type of the event: `api`, `sms`, `email`, `slack`, `transfer`, `booking`, `callback`, `handoff` or `recording`.",
+                        "nullable": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "The name of the action, as set in the Pearl's flow. `null` for a booking and for the recording.",
+                        "nullable": true
+                    },
+                    "timestamp": {
+                        "type": "string",
+                        "description": "The date and time of the event (UTC).",
+                        "format": "date-time"
+                    },
+                    "time": {
+                        "type": "number",
+                        "description": "The moment of the event in the call, in seconds, on the same scale as the transcript. `null` for an API call made before the call, for a post-call action and for a handoff.",
+                        "format": "float",
+                        "nullable": true
+                    },
+                    "isSuccess": {
+                        "type": "boolean",
+                        "description": "Indicates whether the action succeeded. `null` for a handoff and for the recording.",
+                        "nullable": true
+                    },
+                    "errorMessage": {
+                        "type": "string",
+                        "description": "The reason why the action failed, if it did.",
+                        "nullable": true
+                    },
+                    "details": {
+                        "description": "The fields that belong to the type of the event. `null` for the recording.\r\n            \r\n- `api`: `stage` (`preCall`, `inCall` or `endCall`), `method`, `url`, `statusCode`, `requestHeaders`, `requestBody`, `response`.\r\n- `sms`: `from`, `to`, `body`, `creditsConsumed`.\r\n- `email`: `to`, `cc`, `subject`, `body`.\r\n- `slack`: `channelsIds`, `body`.\r\n- `transfer`: `phoneNumber`, `warmTransferMessage`.\r\n- `booking`: `action` (`search`, `add`, `edit` or `delete`), `fromDate`, `toDate`, `availableSpots`, `startDateAndTime`, `newDate`, `userEmail`, `userFullName`, `eventId`.\r\n- `callback`: `requestedTime`, `callbackAtUtc`, `timeZoneId`, `note`, `cancelled`.\r\n- `handoff`: `reason` (`MaxTurnsReached`, `AgentHandoff` or `Risk`), `riskReason`.\r\n            \r\nThe API keys, tokens and authorization headers of an API call are always replaced with `***`.\r\nSee [Event Logs](/pages/webhooks#event-logs).",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false,
+                "description": "One event of a call. Every type of event has the same fields, and the ones that only belong to its type are in `details`."
             },
             "CallEventsCount": {
                 "type": "object",
@@ -2686,6 +2770,34 @@
                 },
                 "additionalProperties": false,
                 "description": "Summary of events that occurred during calls."
+            },
+            "CallFileView": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "The identifier of the file. A [File variable](/pages/variables#file-variables) of the conversation holds this identifier.",
+                        "nullable": true
+                    },
+                    "url": {
+                        "type": "string",
+                        "description": "The link to download the file, with an API key of your account. It works as long as the conversation exists. See [Get Conversation File](/api-reference/v2/call/get-conversation-file).",
+                        "nullable": true
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "The media type of the file, such as `image/jpeg` or `application/pdf`.",
+                        "nullable": true
+                    },
+                    "sentAt": {
+                        "type": "string",
+                        "description": "The date and time when the customer sent the file (UTC).",
+                        "format": "date-time",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false,
+                "description": "An image or a document the customer sent in a text conversation. Voice notes are not listed."
             },
             "CallLabelCount": {
                 "type": "object",
@@ -3344,6 +3456,7 @@
                     },
                     "creditUsed": {
                         "type": "integer",
+                        "description": "The total amount of credits used by the inbound activity.",
                         "format": "int32"
                     }
                 },
@@ -3632,6 +3745,7 @@
                 "properties": {
                     "leadId": {
                         "type": "string",
+                        "description": "The unique identifier of the added lead.",
                         "nullable": true
                     }
                 },
@@ -3681,10 +3795,12 @@
                 "properties": {
                     "error": {
                         "type": "string",
+                        "description": "The code of the error: `invalid_request`, `invalid_client`, `invalid_scope`, `unsupported_grant_type`, `too_many_requests` or `server_error`.",
                         "nullable": true
                     },
                     "error_description": {
                         "type": "string",
+                        "description": "The explanation of the error.",
                         "nullable": true
                     }
                 },
@@ -3695,18 +3811,22 @@
                 "properties": {
                     "access_token": {
                         "type": "string",
+                        "description": "The access token to send in the `Authorization` header of your requests, as `Bearer` followed by the token.",
                         "nullable": true
                     },
                     "token_type": {
                         "type": "string",
+                        "description": "The type of the access token. Always `Bearer`.",
                         "nullable": true
                     },
                     "expires_in": {
                         "type": "integer",
+                        "description": "How long the access token is valid, in seconds.",
                         "format": "int32"
                     },
                     "scope": {
                         "type": "string",
+                        "description": "The scopes granted to the access token.",
                         "nullable": true
                     }
                 },
@@ -3867,7 +3987,8 @@
                 "properties": {
                     "to": {
                         "minLength": 1,
-                        "type": "string"
+                        "type": "string",
+                        "description": "The phone number to which the call will be made."
                     },
                     "callData": {
                         "type": "object",

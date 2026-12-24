@@ -173,7 +173,7 @@ The **API** section shown below is for inbound Pearls only.
 Configure your campaign from the **Outbound Settings** tab of your Pearl, in the [PearlVibe](/pages/pearl_vibe) flow editor. Each setting is saved automatically in your Pearl's draft: publish the Pearl to apply it to live calls.
 
 <Note>
-**Budget**, **Mask Sensitive Info**, **Default Timezone**, **Calling Hours**, and **Webhooks** apply to every Pearl. The other settings on this page apply to **voice** Pearls only: a Text Pearl has its own outbound options (message limit, auto-close after inactivity, response delay, inactivity follow-up).
+**Budget**, **Mask Sensitive Info**, **Default Timezone**, **Calling Hours**, **Lead Priority**, and **Webhooks** apply to every Pearl. The other settings on this page apply to **voice** Pearls only: a Text Pearl has its own outbound options (message limit, auto-close after inactivity, response delay, inactivity follow-up).
 </Note>
 
 ### Budget
@@ -340,6 +340,22 @@ Define the working hours during which Pearl is allowed to place calls. By defaul
 
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/outbound-calling-hours.png" alt="Calling Hours, Monday to Friday" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/outbound-calling-hours.png" alt="Calling Hours, Monday to Friday" className="rounded-[14px]" /></Frame></div>
+
+### Lead Priority
+
+Choose which leads Pearl calls first. Add one or more criteria, choose the direction of each, and drag them into the order you want: the first one decides, and each next one only sorts the leads that the previous ones leave equal.
+
+| Criterion | Direction | Description |
+| --- | --- | --- |
+| **Time zone** | **Closing soonest** or **Closing latest** | When the calling hours end today in the lead's time zone. **Closing soonest** starts with the leads that can be reached for the least time: New York before Los Angeles. |
+| **Status** | **New** or **Need Retry** | **New** leads haven't been contacted yet. **Need Retry** leads are called again once their [retry interval](#retry-call-attempts) has passed. Without this criterion, both are mixed. |
+| **Creation date** | **Oldest** or **Newest** | When the lead was added to the campaign. If another criterion follows it, leads are compared by day. |
+
+With no criterion (the default), every time zone gets its fair share of the calls. Whatever the order, leads are only called within the [Calling Hours](#calling-hours).
+
+<Note>
+A callback booked through [Callback Requests](#callback-requests) is made at the requested time, ahead of this order.
+</Note>
 
 ### Webhooks
 

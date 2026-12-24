@@ -169,6 +169,18 @@ Define the hours during which Pearl is allowed to send outbound messages. By def
 <div className="block dark:hidden"><Frame><img src="/images/light_mode/text-outbound-calling-hours.png" alt="Calling Hours, set day by day" className="rounded-[14px]" /></Frame></div>
 <div className="hidden dark:block"><Frame><img src="/images/dark_mode/text-outbound-calling-hours.png" alt="Calling Hours, set day by day" className="rounded-[14px]" /></Frame></div>
 
+### Lead Priority
+
+Choose which leads Pearl contacts first. Add one or more criteria, choose the direction of each, and drag them into the order you want: the first one decides, and each next one only sorts the leads that the previous ones leave equal.
+
+| Criterion | Direction | Description |
+| --- | --- | --- |
+| **Time zone** | **Closing soonest** or **Closing latest** | When the calling hours end today in the lead's time zone. **Closing soonest** starts with the leads that can be reached for the least time: New York before Los Angeles. |
+| **Status** | **New** or **Need Retry** | **New** leads haven't been contacted yet. **Need Retry** leads are the ones whose opening message couldn't be sent: Pearl tries them again later. Without this criterion, both are mixed. |
+| **Creation date** | **Oldest** or **Newest** | When the lead was added to the campaign. If another criterion follows it, leads are compared by day. |
+
+With no criterion (the default), every time zone gets its fair share of the conversations. Whatever the order, leads are only contacted within the [Calling Hours](#calling-hours).
+
 ### Webhooks
 
 Send conversation and lead events to an external endpoint, useful for tracking performance and keeping your CRM in sync. Turn **Webhooks** **On** (default **Off**), then fill in the **Calls** and **Leads** lines (labelled as on voice Pearls):
