@@ -185,14 +185,13 @@ It is the same connection everywhere: only the place where you put the address c
 
     The coding agent connects with an [API key](/api-reference/api_secret_key). Put `YOUR_ACCOUNT_ID:YOUR_SECRET_KEY` in an environment variable, here `NLPEARL_API_KEY`, then add NLPearl to its configuration file:
 
-    <CodeGroup>
-    ```toml Terminal (~/.grok/config.toml)
+    ```toml Terminal: ~/.grok/config.toml lines
     [mcp_servers.nlpearl]
     url = "https://api.nlpearl.ai/mcp"
     headers = { "Authorization" = "Bearer ${NLPEARL_API_KEY}" }
     ```
 
-    ```json App (~/.cursor/mcp.json)
+    ```json App: ~/.cursor/mcp.json lines
     {
       "mcpServers": {
         "nlpearl": {
@@ -204,7 +203,6 @@ It is the same connection everywhere: only the place where you put the address c
       }
     }
     ```
-    </CodeGroup>
 
     Its cloud agents do not read these files: add the same address and the same header from the MCP menu of the [Grok Build web app](https://cursor.com/agents).
 
@@ -238,7 +236,7 @@ It is the same connection everywhere: only the place where you put the address c
 
     It connects with an [API key](/api-reference/api_secret_key). Put `YOUR_ACCOUNT_ID:YOUR_SECRET_KEY` in an environment variable, here `NLPEARL_API_KEY`, then add to `~/.gemini/settings.json`:
 
-    ```json
+    ```json lines
     {
       "mcpServers": {
         "nlpearl": {
@@ -254,7 +252,7 @@ It is the same connection everywhere: only the place where you put the address c
   <Tab title="Codex">
     The Codex app, its command line and its editor extension share the same configuration file, `~/.codex/config.toml`. Add:
 
-    ```toml
+    ```toml lines
     [mcp_servers.nlpearl]
     url = "https://api.nlpearl.ai/mcp"
     ```
@@ -276,8 +274,7 @@ It is the same connection everywhere: only the place where you put the address c
 
     Put `YOUR_ACCOUNT_ID:YOUR_SECRET_KEY` in an environment variable, here `NLPEARL_API_KEY`, so that the key is not written in the file.
 
-    <CodeGroup>
-    ```json Cursor (~/.cursor/mcp.json)
+    ```json Cursor: ~/.cursor/mcp.json lines
     {
       "mcpServers": {
         "nlpearl": {
@@ -290,7 +287,7 @@ It is the same connection everywhere: only the place where you put the address c
     }
     ```
 
-    ```json VS Code (.mcp.json)
+    ```json VS Code: .mcp.json lines
     {
       "mcpServers": {
         "nlpearl": {
@@ -303,7 +300,6 @@ It is the same connection everywhere: only the place where you put the address c
       }
     }
     ```
-    </CodeGroup>
   </Tab>
 </Tabs>
 

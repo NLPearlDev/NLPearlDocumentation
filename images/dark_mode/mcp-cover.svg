@@ -46,46 +46,34 @@
 
 <!-- flows: AI assistants -> NLPearl -> your Pearls -->
 <g stroke-width="3" stroke-linecap="round">
-  <path d="M232 180C340 180 370 360 470 360" stroke="url(#flow)"/>
-  <path d="M232 252C340 252 370 360 470 360" stroke="url(#flow)"/>
-  <path d="M232 324C340 324 370 360 470 360" stroke="url(#flow)"/>
-  <path d="M232 396C340 396 370 360 470 360" stroke="url(#flow)"/>
-  <path d="M232 468C340 468 370 360 470 360" stroke="url(#flow)"/>
-  <path d="M232 540C340 540 370 360 470 360" stroke="url(#flow)"/>
+  <path d="M232 219C340 219 370 360 470 360" stroke="url(#flow)"/>
+  <path d="M232 313C340 313 370 360 470 360" stroke="url(#flow)"/>
+  <path d="M232 407C340 407 370 360 470 360" stroke="url(#flow)"/>
+  <path d="M232 501C340 501 370 360 470 360" stroke="url(#flow)"/>
 </g>
 <path d="M578 360H652" stroke="#98BC5D" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 7"/>
 
 <!-- AI assistants -->
 <g filter="url(#shadow)">
   <g>
-    <rect x="86" y="156" width="146" height="48" rx="14" fill="#FFFCFB"/>
-    <circle cx="112" cy="180" r="7" fill="#98BC5D"/>
-    <text x="130" y="186" font-family="Roboto, Arial, sans-serif" font-size="16" font-weight="500" fill="#252423">Claude</text>
+    <rect x="86" y="195" width="146" height="48" rx="14" fill="#FFFCFB"/>
+    <circle cx="112" cy="219" r="7" fill="#98BC5D"/>
+    <text x="130" y="225" font-family="Roboto, Arial, sans-serif" font-size="16" font-weight="500" fill="#252423">Claude</text>
   </g>
   <g>
-    <rect x="86" y="228" width="146" height="48" rx="14" fill="#FFFCFB"/>
-    <circle cx="112" cy="252" r="7" fill="#98BC5D"/>
-    <text x="130" y="258" font-family="Roboto, Arial, sans-serif" font-size="16" font-weight="500" fill="#252423">ChatGPT</text>
+    <rect x="86" y="289" width="146" height="48" rx="14" fill="#FFFCFB"/>
+    <circle cx="112" cy="313" r="7" fill="#98BC5D"/>
+    <text x="130" y="319" font-family="Roboto, Arial, sans-serif" font-size="16" font-weight="500" fill="#252423">ChatGPT</text>
   </g>
   <g>
-    <rect x="86" y="300" width="146" height="48" rx="14" fill="#FFFCFB"/>
-    <circle cx="112" cy="324" r="7" fill="#98BC5D"/>
-    <text x="130" y="330" font-family="Roboto, Arial, sans-serif" font-size="16" font-weight="500" fill="#252423">Grok</text>
+    <rect x="86" y="383" width="146" height="48" rx="14" fill="#FFFCFB"/>
+    <circle cx="112" cy="407" r="7" fill="#98BC5D"/>
+    <text x="130" y="413" font-family="Roboto, Arial, sans-serif" font-size="16" font-weight="500" fill="#252423">Gemini</text>
   </g>
   <g>
-    <rect x="86" y="372" width="146" height="48" rx="14" fill="#FFFCFB"/>
-    <circle cx="112" cy="396" r="7" fill="#98BC5D"/>
-    <text x="130" y="402" font-family="Roboto, Arial, sans-serif" font-size="16" font-weight="500" fill="#252423">Gemini</text>
-  </g>
-  <g>
-    <rect x="86" y="444" width="146" height="48" rx="14" fill="#FFFCFB"/>
-    <circle cx="112" cy="468" r="7" fill="#98BC5D"/>
-    <text x="130" y="474" font-family="Roboto, Arial, sans-serif" font-size="16" font-weight="500" fill="#252423">Codex</text>
-  </g>
-  <g>
-    <rect x="86" y="516" width="146" height="48" rx="14" fill="#FFFCFB"/>
-    <circle cx="112" cy="540" r="7" fill="#98BC5D"/>
-    <text x="130" y="546" font-family="Roboto, Arial, sans-serif" font-size="16" font-weight="500" fill="#252423">Cursor</text>
+    <rect x="86" y="477" width="146" height="48" rx="14" fill="#FFFCFB"/>
+    <circle cx="112" cy="501" r="7" fill="#98BC5D"/>
+    <text x="130" y="507" font-family="Roboto, Arial, sans-serif" font-size="16" font-weight="500" fill="#252423">Grok</text>
   </g>
 </g>
 
