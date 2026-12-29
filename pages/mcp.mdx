@@ -1,0 +1,433 @@
+---
+title: Connect an AI Assistant (MCP)
+sidebarTitle: "AI Assistants (MCP)"
+description: "Connect Claude, ChatGPT, Grok, Gemini or any other AI assistant to your workspace, and manage your Pearls, calls and leads by asking."
+icon: "/icons/hugeicons/plug-01.svg"
+iconType: "light"
+---
+
+<div className="block dark:hidden">
+  <Frame>
+    <div className="p-1">
+      <img
+        src="/images/dark_mode/mcp-cover.svg"
+        alt="AI assistants connected to the Pearls of a workspace through the NLPearl MCP server"
+        className="rounded-[14px]"
+      />
+    </div>
+  </Frame>
+</div>
+
+<div className="hidden dark:block">
+  <Frame>
+    <div className="p-1">
+      <img
+        src="/images/dark_mode/mcp-cover.svg"
+        alt="AI assistants connected to the Pearls of a workspace through the NLPearl MCP server"
+        className="rounded-[14px]"
+      />
+    </div>
+  </Frame>
+</div>
+
+## Overview
+
+NLPearl has an **MCP server**. MCP is the standard that lets an AI assistant use another product: once your assistant is connected to NLPearl, you ask for something in your own words, and it does it in your workspace.
+
+<Columns cols={2}>
+  <Card
+    title="Ask"
+    icon="/icons/hugeicons/bubble-chat.svg"
+    iconType="light"
+  >
+    "Which of my Pearls are paused?" "Why did yesterday's calls fail?" "Summarize the last ten conversations."
+  </Card>
+  <Card
+    title="Act"
+    icon="/icons/hugeicons/ai-magic.svg"
+    iconType="light"
+  >
+    "Add these leads to my recall campaign." "Pause the after-hours line." "Change the opening sentence."
+  </Card>
+</Columns>
+
+There is one address, the same for every assistant:
+
+```text
+https://api.nlpearl.ai/mcp
+```
+
+Connecting always takes the same four steps: give this address to your assistant, sign in to NLPearl, choose what it can do, click **Authorize**. This page shows them with Claude Code, then says [where to put the address in the other assistants](#other-ai-assistants).
+
+<Info>
+You need an NLPearl account with a subscription. The assistant works on your behalf: it can only do what you allow, and never more than your own role allows.
+</Info>
+
+## Example with Claude Code
+
+<Note>
+You don't use a terminal? Claude, ChatGPT, Grok and Gemini are connected from their own settings, without any command. Go to [Other AI Assistants](#other-ai-assistants), then come back to step 3.
+</Note>
+
+<Steps>
+  <Step title="Add NLPearl to Claude Code">
+    Run this command in your terminal:
+
+    ```bash wrap
+    claude mcp add --transport http nlpearl https://api.nlpearl.ai/mcp
+    ```
+
+    NLPearl is added for the folder you are in. To have it in all your projects, add `--scope user` after `add`.
+  </Step>
+
+  <Step title="Sign in">
+    ```bash
+    claude mcp login nlpearl
+    ```
+
+    Your browser opens on NLPearl. Sign in if you are not signed in yet.
+
+    You can also do it from a Claude Code session: type `/mcp`, select **nlpearl**, then **Authenticate**.
+  </Step>
+
+  <Step title="Choose the workspace and what the assistant can do">
+    Select the **Workspace** to connect. A connection gives access to this workspace only.
+
+    Then tick what the assistant can do. Viewing your Pearls is always included, and calls, analytics and leads are ticked for you. The rest is up to you, one by one or with **Select all**. See [Permissions](#permissions) for what each one covers.
+
+    <div className="block dark:hidden"><Frame><img src="/images/light_mode/mcp-authorize.png" alt="NLPearl page that connects Claude Code, with the workspace and the list of permissions" className="rounded-[14px]" /></Frame></div>
+    <div className="hidden dark:block"><Frame><img src="/images/dark_mode/mcp-authorize.png" alt="NLPearl page that connects Claude Code, with the workspace and the list of permissions" className="rounded-[14px]" /></Frame></div>
+  </Step>
+
+  <Step title="Click Authorize">
+    <div className="block dark:hidden"><Frame><img src="/images/light_mode/mcp-authorize-button.png" alt="Bottom of the same page, with the Authorize button" className="rounded-[14px]" /></Frame></div>
+    <div className="hidden dark:block"><Frame><img src="/images/dark_mode/mcp-authorize-button.png" alt="Bottom of the same page, with the Authorize button" className="rounded-[14px]" /></Frame></div>
+
+    You are sent back to Claude Code, which confirms the connection:
+
+    ```text wrap
+    Authenticated with "nlpearl". Its tools are now available in Claude Code.
+    ```
+  </Step>
+
+  <Step title="Ask">
+    Start Claude Code and ask your question. It finds by itself which NLPearl tool to use.
+
+    <div className="block dark:hidden"><Frame><img src="/images/light_mode/mcp-conversation.png" alt="Conversation where Claude Code lists the paused Pearls, then asks for confirmation before it adds a lead" className="rounded-[14px]" /></Frame></div>
+    <div className="hidden dark:block"><Frame><img src="/images/dark_mode/mcp-conversation.png" alt="Conversation where Claude Code lists the paused Pearls, then asks for confirmation before it adds a lead" className="rounded-[14px]" /></Frame></div>
+  </Step>
+</Steps>
+
+You connect once. The assistant stays connected until someone [disconnects it](#disconnect-an-assistant).
+
+## Other AI Assistants
+
+It is the same connection everywhere: only the place where you put the address changes. After that, the same NLPearl page opens, with the same permissions and the same **Authorize** button. A few developer tools connect with an API key instead: their tab says so.
+
+<Tabs>
+  <Tab title="Claude">
+    On the web and in Claude Desktop, on every plan:
+
+    1. Open the [Connectors page](https://claude.ai/customize/connectors).
+    2. Click **+ Add**, then **Add custom connector**.
+    3. Paste `https://api.nlpearl.ai/mcp`, then click **Continue**.
+    4. Keep **OAuth** as the sign-in method, click **Add**, then **Connect**.
+    5. On the NLPearl page, choose the permissions and click **Authorize**.
+
+    In a conversation, turn NLPearl on from the **+** button, under **Connectors**.
+
+    On a Team or Enterprise plan, an owner first adds it in **Organization settings → Connectors**. Each member then clicks **Connect** and authorizes with their own NLPearl account.
+
+    See [Claude's guide to custom connectors](https://support.claude.com/en/articles/11175166).
+  </Tab>
+  <Tab title="ChatGPT">
+    On ChatGPT web, with a Business, Enterprise or Edu plan. An admin or an owner of the ChatGPT workspace does it:
+
+    1. Open the [Plugins page](https://chatgpt.com/plugins).
+    2. Click the plus button, then **Add custom MCP server**.
+    3. Enter the name `NLPearl` and the address `https://api.nlpearl.ai/mcp`.
+    4. Choose OAuth as the authentication, tick **I understand and want to continue**, then click **Create as a plugin**.
+    5. On the NLPearl page, choose the permissions and click **Authorize**.
+
+    In a new conversation, type `@` and select NLPearl.
+
+    See [ChatGPT's guide to custom MCP servers](https://help.openai.com/en/articles/12584461).
+  </Tab>
+  <Tab title="Grok">
+    On [grok.com](https://grok.com), on every plan:
+
+    1. Open the [Connectors page](https://grok.com/connectors).
+    2. Click **New Connector**, then select **Custom**.
+    3. Enter `https://api.nlpearl.ai/mcp`.
+    4. On the NLPearl page, choose the permissions and click **Authorize**.
+
+    Grok then uses NLPearl by itself when your question is about your Pearls, calls or leads.
+
+    On a Business or Enterprise plan, a team admin first adds it in the [xAI console](https://console.x.ai): **Grok Business → Connectors → + Add Connector → Other**. Each member then connects with their own NLPearl account.
+
+    See [Grok's guide to connectors](https://docs.grok.com/grok/connectors).
+  </Tab>
+  <Tab title="Grok Agents">
+    ### Grok Bot
+
+    In the desktop app:
+
+    1. Open **Connect apps** from the sidebar, then choose **Add a custom connector** at the bottom.
+    2. Enter the name `NLPearl`, pick the type **Remote HTTPS**, and enter the server URL `https://api.nlpearl.ai/mcp`. Leave the other fields empty.
+    3. Click **Add plugin**, then **Authenticate** when Grok Bot asks for it.
+    4. On the NLPearl page, choose the permissions and click **Authorize**.
+
+    NLPearl is then available to every Bot you run. In a chat, type `@` to select it.
+
+    See [Grok Bot's guide to apps](https://docs.grok.com/grok-bot/computer-and-apps).
+
+    ### Grok Build
+
+    The coding agent connects with an [API key](/api-reference/api_secret_key). Put `YOUR_ACCOUNT_ID:YOUR_SECRET_KEY` in an environment variable, here `NLPEARL_API_KEY`, then add NLPearl to its configuration file:
+
+    <CodeGroup>
+    ```toml Terminal (~/.grok/config.toml)
+    [mcp_servers.nlpearl]
+    url = "https://api.nlpearl.ai/mcp"
+    headers = { "Authorization" = "Bearer ${NLPEARL_API_KEY}" }
+    ```
+
+    ```json App (~/.cursor/mcp.json)
+    {
+      "mcpServers": {
+        "nlpearl": {
+          "url": "https://api.nlpearl.ai/mcp",
+          "headers": {
+            "Authorization": "Bearer ${env:NLPEARL_API_KEY}"
+          }
+        }
+      }
+    }
+    ```
+    </CodeGroup>
+
+    Its cloud agents do not read these files: add the same address and the same header from the MCP menu of the [Grok Build web app](https://cursor.com/agents).
+
+    See [Grok Build's guide to MCP](https://docs.grok.com/build/features/mcp-servers).
+  </Tab>
+  <Tab title="Gemini">
+    ### Gemini App
+
+    Google opens custom apps to adults in the United States, in English, with a personal Google Account and **History** turned on.
+
+    1. On your computer, open [gemini.google.com](https://gemini.google.com), then **Settings → Connected Apps**.
+    2. Under **Custom apps**, enter `https://api.nlpearl.ai/mcp`, then click **Next**.
+    3. On the NLPearl page, choose the permissions and click **Authorize**.
+
+    In a chat, type `@` and select NLPearl. Once connected, it also works in the Gemini mobile app.
+
+    See [Google's guide to custom apps](https://support.google.com/gemini/answer/17209137).
+
+    ### Antigravity
+
+    In Google's coding agent:
+
+    1. Open **Plugins → Installed**. Under **MCP Servers**, click **+**, then **+ Custom**.
+    2. Enter the server URL `https://api.nlpearl.ai/mcp`, click **Continue**, keep **OAuth client** on **Automatic**, then click **Add**.
+    3. Click **Authenticate**. On the NLPearl page, choose the permissions and click **Authorize**.
+    4. Copy the authorization code that is displayed, paste it in Antigravity, then click **Submit**.
+
+    See [Antigravity's guide to MCP](https://antigravity.google/docs/mcp).
+
+    ### Gemini CLI
+
+    It connects with an [API key](/api-reference/api_secret_key). Put `YOUR_ACCOUNT_ID:YOUR_SECRET_KEY` in an environment variable, here `NLPEARL_API_KEY`, then add to `~/.gemini/settings.json`:
+
+    ```json
+    {
+      "mcpServers": {
+        "nlpearl": {
+          "httpUrl": "https://api.nlpearl.ai/mcp",
+          "headers": {
+            "Authorization": "Bearer ${NLPEARL_API_KEY}"
+          }
+        }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Codex">
+    The Codex app, its command line and its editor extension share the same configuration file, `~/.codex/config.toml`. Add:
+
+    ```toml
+    [mcp_servers.nlpearl]
+    url = "https://api.nlpearl.ai/mcp"
+    ```
+
+    Then sign in, and authorize on the NLPearl page:
+
+    ```bash
+    codex mcp login nlpearl
+    ```
+
+    See [Codex's guide to MCP](https://learn.chatgpt.com/docs/extend/mcp).
+  </Tab>
+  <Tab title="Others">
+    Cursor, VS Code and any other app that supports remote MCP servers work with an [API key](/api-reference/api_secret_key) instead of the **Authorize** button. Give your app the address and this header:
+
+    ```text
+    Authorization: Bearer YOUR_ACCOUNT_ID:YOUR_SECRET_KEY
+    ```
+
+    Put `YOUR_ACCOUNT_ID:YOUR_SECRET_KEY` in an environment variable, here `NLPEARL_API_KEY`, so that the key is not written in the file.
+
+    <CodeGroup>
+    ```json Cursor (~/.cursor/mcp.json)
+    {
+      "mcpServers": {
+        "nlpearl": {
+          "url": "https://api.nlpearl.ai/mcp",
+          "headers": {
+            "Authorization": "Bearer ${env:NLPEARL_API_KEY}"
+          }
+        }
+      }
+    }
+    ```
+
+    ```json VS Code (.mcp.json)
+    {
+      "mcpServers": {
+        "nlpearl": {
+          "type": "http",
+          "url": "https://api.nlpearl.ai/mcp",
+          "headers": {
+            "Authorization": "Bearer ${NLPEARL_API_KEY}"
+          }
+        }
+      }
+    }
+    ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+<Warning>
+An API key has no permission to tick: the assistant gets every tool, on the whole workspace. Whenever your app offers it, prefer the **Authorize** button.
+</Warning>
+
+## Permissions
+
+These are the permissions of the **Authorize** page. You only see the ones that your role has in this workspace.
+
+| Permission | What the assistant can do | Good to know |
+| --- | --- | --- |
+| **View your Pearls** | See their name, status, phone number, agents, leads and credits used | Always included |
+| **View and delete calls and chats** | Read transcripts and summaries, get recordings and files, delete conversations | Ticked for you. Deleted calls and chats cannot be recovered |
+| **View analytics** | Read the statistics and results of your Pearls | Ticked for you |
+| **View and manage leads** | Search, add, change and delete leads | Ticked for you. Leads added to an active Pearl are called and use credits |
+| **Create and edit Pearls** | Change scripts, voices, knowledge base, API actions, inbound and outbound settings | A change applies at once, even to an active Pearl |
+| **Activate and pause Pearls** | Also hang up a call in progress and reset what a Pearl remembers | An active outbound Pearl calls its leads and uses credits |
+| **Manage phone numbers** | View your numbers and text channels, connect, change and delete numbers | Deleting a number pauses the Pearls that use it |
+| **Generate speech and clone voices** | Turn a text into audio, make a voice from a recording | Generated speech uses credits |
+| **Start stream calls** | Start calls through a WebSocket, for developers | Stream calls use credits |
+| **Manage the blacklist** | View, add and remove blocked phone numbers | |
+| **View members** | See the emails and roles of the members of the workspace | |
+| **View your credit balance** | See the remaining credits, the number of agents and the account status | |
+| **View the audit log** | See what each member did in the workspace | |
+
+If your role changes later, the assistant follows: it loses what you can no longer do. If you leave the workspace, it loses its access.
+
+To change what you allowed, connect again and make a new choice on the same page. In Claude Code, type `/mcp`, select **nlpearl**, then **Re-authenticate**. The previous connection stays in the list of your workspace: [disconnect it](#disconnect-an-assistant) there.
+
+## What You Can Ask
+
+<AccordionGroup>
+  <Accordion title="Follow your results">
+    - "How did my 6-Month Cleaning Recall Pearl do this week, compared with last week?"
+    - "Which Pearls used the most credits?"
+    - "How many calls are in progress right now?"
+  </Accordion>
+  <Accordion title="Understand your conversations">
+    - "Read yesterday's failed calls and tell me why they failed."
+    - "What questions do patients ask most on the Front Desk line?"
+    - "Did anyone ask for a refund this week? Give me the calls."
+  </Accordion>
+  <Accordion title="Work on your leads">
+    - "Add the people of this spreadsheet to my recall campaign."
+    - "Which leads still need a retry?"
+    - "Mark Dana Miller as completed, she has booked."
+  </Accordion>
+  <Accordion title="Improve a Pearl">
+    - "Suggest a shorter opening sentence for Front Desk Receptionist, then apply it once I agree."
+    - "Add our new price list to its knowledge base."
+    - "Pause the After-hours Line until Monday." The assistant pauses it now: ask it again on Monday to run it.
+  </Accordion>
+</AccordionGroup>
+
+## Before You Let It Act
+
+<Warning>
+The assistant works on your live workspace. Adding leads to an active Pearl, or activating an outbound Pearl, really calls people and uses credits.
+</Warning>
+
+- **Read before you agree.** NLPearl tells assistants to say what will happen, and to wait for your agreement, before they change a live service, use credits or delete data. An assistant can still make a mistake: keep the confirmations of your app turned on.
+- **Allow what you need.** To only follow your results, leave the other permissions unticked. You can add them later.
+- **Know where your data goes.** What the assistant reads, such as transcripts and lead data, is sent to the company that provides it.
+- **Mind the rate limit.** The requests of your assistants count in the [rate limit](/api-reference/api_quickstart#rate-limits) of your account, with those of your API keys.
+
+## Disconnect an Assistant
+
+Members who can manage the API keys of the workspace see every connected assistant, with the name of the member who connected it and what it can do.
+
+<Steps>
+  <Step title="Open API Access">
+    Go to [**Settings → API Access**](https://platform.nlpearl.ai/app/settings/api).
+
+    <div className="block dark:hidden"><Frame><img src="/images/light_mode/mcp-api-access.png" alt="API Access settings, with Claude Code and ChatGPT in the list of connections" className="rounded-[14px]" /></Frame></div>
+    <div className="hidden dark:block"><Frame><img src="/images/dark_mode/mcp-api-access.png" alt="API Access settings, with Claude Code and ChatGPT in the list of connections" className="rounded-[14px]" /></Frame></div>
+  </Step>
+
+  <Step title="Disconnect it">
+    Click the red button at the end of its line, then **Disconnect**. The assistant loses access to the workspace at once.
+
+    <div className="block dark:hidden"><Frame><img src="/images/light_mode/mcp-disconnect.png" alt="Confirmation before an AI assistant is disconnected" className="rounded-[14px]" /></Frame></div>
+    <div className="hidden dark:block"><Frame><img src="/images/dark_mode/mcp-disconnect.png" alt="Confirmation before an AI assistant is disconnected" className="rounded-[14px]" /></Frame></div>
+  </Step>
+</Steps>
+
+An assistant connected with an API key appears in the list as that key: to stop it, delete the key.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The assistant says that it cannot do something">
+    It only sees the tools that you allowed. Connect again and tick the missing permission. If the permission is not in the list, your role does not have it: ask an administrator of the workspace.
+  </Accordion>
+  <Accordion title="This authorization request has expired">
+    The page stays valid for 15 minutes. Start the connection again from your assistant to open a new one.
+  </Accordion>
+  <Accordion title="Connecting an AI assistant requires a subscription">
+    Choose a plan in **Settings → Subscriptions & Payments**, then connect again.
+  </Accordion>
+  <Accordion title="I have several workspaces">
+    A connection gives access to one workspace. To work on another one, connect again and select it.
+  </Accordion>
+  <Accordion title="The assistant asks to sign in, but no NLPearl page opens">
+    Your app is not one of those that use the **Authorize** button. Connect it with an API key, as in the **Others** tab.
+  </Accordion>
+</AccordionGroup>
+
+<Columns cols={2}>
+  <Card
+    title="PearlVibe"
+    icon="/icons/hugeicons/ai-magic.svg"
+    iconType="light"
+    href="/pages/pearl_vibe"
+  >
+    Build a Pearl by describing it, inside the platform.
+  </Card>
+  <Card
+    title="API Quick Start"
+    icon="/icons/hugeicons/source-code.svg"
+    iconType="light"
+    href="/api-reference/api_quickstart"
+  >
+    Connect your own software to NLPearl with the API.
+  </Card>
+</Columns>

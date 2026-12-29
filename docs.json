@@ -71,6 +71,7 @@
               "pages/variables",
               "pages/credentials",
               "pages/webhooks",
+              "pages/mcp",
               "pages/ip_whitelist",
               "pages/pearl_groups"
             ]
